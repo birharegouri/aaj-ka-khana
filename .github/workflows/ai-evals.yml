@@ -1,0 +1,24 @@
+name: ai-evals
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r requirements.txt
+      - run: python evals/run_ai_evals.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Save the results on their own branch
+        run: |
+          git config user.name "ai-evals"
+          git config user.email "actions@github.com"
+          git checkout -B ai-results
+          git add -f evals/ai_results.json evals/ai_log.json
+          git commit -m "AI test results"
+          git push -f origin ai-results
