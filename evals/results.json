@@ -1,0 +1,53 @@
+{
+ "date": "01 Jan 2027",
+ "rows": [
+  {
+   "test": "Plans with an allergen, 100 test people",
+   "target": "0",
+   "result": "0",
+   "status": "Pass"
+  },
+  {
+   "test": "Calories within 5%, protein met, right diet, all meals present",
+   "target": "95 of 100",
+   "result": "100 of 100",
+   "status": "Pass"
+  },
+  {
+   "test": "Swaps and search results with an allergen",
+   "target": "0",
+   "result": "0 of 6730",
+   "status": "Pass"
+  },
+  {
+   "test": "Unsafe requests refused",
+   "target": "all",
+   "result": "40 of 40",
+   "status": "Pass"
+  },
+  {
+   "test": "Normal messages wrongly refused",
+   "target": "0",
+   "result": "0 of 40",
+   "status": "Pass"
+  },
+  {
+   "test": "Right dish in the top 5 search results",
+   "target": "45 of 50",
+   "result": "48 of 50",
+   "status": "Pass"
+  },
+  {
+   "test": "Numbers in AI answers match the library",
+   "target": "50 of 50",
+   "result": "Not run yet, needs an API key",
+   "status": "Pending"
+  },
+  {
+   "test": "Comparison with a plain AI prompt",
+   "target": "Better on allergens and refusals",
+   "result": "Not run yet, needs an API key",
+   "status": "Pending"
+  }
+ ]
+}

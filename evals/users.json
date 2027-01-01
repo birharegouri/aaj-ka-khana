@@ -1,0 +1,1477 @@
+[
+ {
+  "id": "U001",
+  "sex": "Female",
+  "age": 44,
+  "height_cm": 163,
+  "weight_kg": 52.3,
+  "target_kg": 55.2,
+  "activity": "Moderate",
+  "region": "Maharashtra",
+  "diet": "Vegetarian",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U002",
+  "sex": "Male",
+  "age": 30,
+  "height_cm": 176,
+  "weight_kg": 95.4,
+  "target_kg": 62.7,
+  "activity": "Light",
+  "region": "Telugu",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Gluten"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U003",
+  "sex": "Female",
+  "age": 61,
+  "height_cm": 154,
+  "weight_kg": 66.6,
+  "target_kg": 47.0,
+  "activity": "Light",
+  "region": "North India",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Peanut"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U004",
+  "sex": "Male",
+  "age": 46,
+  "height_cm": 169,
+  "weight_kg": 66.5,
+  "target_kg": 58.6,
+  "activity": "Moderate",
+  "region": "Maharashtra",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Sesame",
+   "Egg"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U005",
+  "sex": "Female",
+  "age": 33,
+  "height_cm": 159,
+  "weight_kg": 60.0,
+  "target_kg": 52.8,
+  "activity": "Light",
+  "region": "Telugu",
+  "diet": "Vegetarian with egg",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U006",
+  "sex": "Male",
+  "age": 48,
+  "height_cm": 182,
+  "weight_kg": 83.4,
+  "target_kg": 66.8,
+  "activity": "Light",
+  "region": "North India",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Fish"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U007",
+  "sex": "Female",
+  "age": 31,
+  "height_cm": 167,
+  "weight_kg": 75.8,
+  "target_kg": 55.8,
+  "activity": "Sedentary",
+  "region": "Maharashtra",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Shellfish"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U008",
+  "sex": "Male",
+  "age": 45,
+  "height_cm": 167,
+  "weight_kg": 65.7,
+  "target_kg": 57.3,
+  "activity": "Light",
+  "region": "Telugu",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Gluten",
+   "Egg"
+  ],
+  "no_onion_garlic": true
+ },
+ {
+  "id": "U009",
+  "sex": "Female",
+  "age": 60,
+  "height_cm": 149,
+  "weight_kg": 50.9,
+  "target_kg": 43.9,
+  "activity": "Moderate",
+  "region": "North India",
+  "diet": "Non-vegetarian",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U010",
+  "sex": "Male",
+  "age": 45,
+  "height_cm": 168,
+  "weight_kg": 74.8,
+  "target_kg": 63.7,
+  "activity": "Sedentary",
+  "region": "Maharashtra",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Mustard"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U011",
+  "sex": "Female",
+  "age": 51,
+  "height_cm": 154,
+  "weight_kg": 49.7,
+  "target_kg": 51.8,
+  "activity": "Moderate",
+  "region": "Telugu",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Sesame"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U012",
+  "sex": "Male",
+  "age": 58,
+  "height_cm": 172,
+  "weight_kg": 61.0,
+  "target_kg": 58.0,
+  "activity": "Sedentary",
+  "region": "North India",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Sesame",
+   "Gluten"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U013",
+  "sex": "Female",
+  "age": 59,
+  "height_cm": 157,
+  "weight_kg": 48.9,
+  "target_kg": 54.3,
+  "activity": "Light",
+  "region": "Maharashtra",
+  "diet": "Vegetarian with egg",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U014",
+  "sex": "Male",
+  "age": 49,
+  "height_cm": 173,
+  "weight_kg": 77.6,
+  "target_kg": 64.4,
+  "activity": "Light",
+  "region": "Telugu",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Gluten"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U015",
+  "sex": "Female",
+  "age": 36,
+  "height_cm": 161,
+  "weight_kg": 65.5,
+  "target_kg": 59.9,
+  "activity": "Sedentary",
+  "region": "North India",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Peanut"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U016",
+  "sex": "Male",
+  "age": 61,
+  "height_cm": 183,
+  "weight_kg": 90.7,
+  "target_kg": 71.8,
+  "activity": "Moderate",
+  "region": "Maharashtra",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Egg",
+   "Sesame"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U017",
+  "sex": "Female",
+  "age": 25,
+  "height_cm": 154,
+  "weight_kg": 68.4,
+  "target_kg": 52.5,
+  "activity": "Sedentary",
+  "region": "Telugu",
+  "diet": "Non-vegetarian",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U018",
+  "sex": "Male",
+  "age": 61,
+  "height_cm": 171,
+  "weight_kg": 68.4,
+  "target_kg": 62.0,
+  "activity": "Light",
+  "region": "North India",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Fish"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U019",
+  "sex": "Female",
+  "age": 46,
+  "height_cm": 143,
+  "weight_kg": 65.1,
+  "target_kg": 45.7,
+  "activity": "Light",
+  "region": "Maharashtra",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Shellfish"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U020",
+  "sex": "Male",
+  "age": 45,
+  "height_cm": 178,
+  "weight_kg": 99.3,
+  "target_kg": 64.8,
+  "activity": "Moderate",
+  "region": "Telugu",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Mustard",
+   "Chickpea"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U021",
+  "sex": "Female",
+  "age": 37,
+  "height_cm": 157,
+  "weight_kg": 54.1,
+  "target_kg": 49.4,
+  "activity": "Sedentary",
+  "region": "North India",
+  "diet": "Vegetarian",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U022",
+  "sex": "Male",
+  "age": 32,
+  "height_cm": 172,
+  "weight_kg": 63.3,
+  "target_kg": 64.7,
+  "activity": "Light",
+  "region": "Maharashtra",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Mustard"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U023",
+  "sex": "Female",
+  "age": 37,
+  "height_cm": 153,
+  "weight_kg": 63.5,
+  "target_kg": 48.0,
+  "activity": "Light",
+  "region": "Telugu",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Sesame"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U024",
+  "sex": "Male",
+  "age": 45,
+  "height_cm": 178,
+  "weight_kg": 69.4,
+  "target_kg": 63.1,
+  "activity": "Sedentary",
+  "region": "North India",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Tree nuts",
+   "Egg"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U025",
+  "sex": "Female",
+  "age": 61,
+  "height_cm": 160,
+  "weight_kg": 73.8,
+  "target_kg": 50.0,
+  "activity": "Moderate",
+  "region": "Maharashtra",
+  "diet": "Non-vegetarian",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U026",
+  "sex": "Male",
+  "age": 36,
+  "height_cm": 172,
+  "weight_kg": 65.6,
+  "target_kg": 64.4,
+  "activity": "Moderate",
+  "region": "Telugu",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Gluten"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U027",
+  "sex": "Female",
+  "age": 23,
+  "height_cm": 151,
+  "weight_kg": 60.0,
+  "target_kg": 48.3,
+  "activity": "Sedentary",
+  "region": "North India",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Peanut"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U028",
+  "sex": "Male",
+  "age": 31,
+  "height_cm": 177,
+  "weight_kg": 97.0,
+  "target_kg": 67.7,
+  "activity": "Sedentary",
+  "region": "Maharashtra",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Fish",
+   "Sesame"
+  ],
+  "no_onion_garlic": true
+ },
+ {
+  "id": "U029",
+  "sex": "Female",
+  "age": 45,
+  "height_cm": 161,
+  "weight_kg": 82.9,
+  "target_kg": 54.0,
+  "activity": "Light",
+  "region": "Telugu",
+  "diet": "Vegetarian",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U030",
+  "sex": "Male",
+  "age": 22,
+  "height_cm": 174,
+  "weight_kg": 85.9,
+  "target_kg": 60.7,
+  "activity": "Sedentary",
+  "region": "North India",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Fish"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U031",
+  "sex": "Female",
+  "age": 30,
+  "height_cm": 164,
+  "weight_kg": 76.4,
+  "target_kg": 56.0,
+  "activity": "Light",
+  "region": "Maharashtra",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Shellfish"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U032",
+  "sex": "Male",
+  "age": 23,
+  "height_cm": 173,
+  "weight_kg": 61.9,
+  "target_kg": 63.9,
+  "activity": "Light",
+  "region": "Telugu",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Coconut",
+   "Tree nuts"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U033",
+  "sex": "Female",
+  "age": 52,
+  "height_cm": 159,
+  "weight_kg": 67.2,
+  "target_kg": 57.2,
+  "activity": "Sedentary",
+  "region": "North India",
+  "diet": "Vegetarian with egg",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U034",
+  "sex": "Male",
+  "age": 51,
+  "height_cm": 176,
+  "weight_kg": 79.6,
+  "target_kg": 65.2,
+  "activity": "Moderate",
+  "region": "Maharashtra",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Mustard"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U035",
+  "sex": "Female",
+  "age": 29,
+  "height_cm": 156,
+  "weight_kg": 72.5,
+  "target_kg": 56.6,
+  "activity": "Light",
+  "region": "Telugu",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Sesame"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U036",
+  "sex": "Male",
+  "age": 64,
+  "height_cm": 172,
+  "weight_kg": 75.5,
+  "target_kg": 65.4,
+  "activity": "Moderate",
+  "region": "North India",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Gluten",
+   "Tree nuts"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U037",
+  "sex": "Female",
+  "age": 32,
+  "height_cm": 150,
+  "weight_kg": 70.8,
+  "target_kg": 45.9,
+  "activity": "Moderate",
+  "region": "Maharashtra",
+  "diet": "Vegetarian",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U038",
+  "sex": "Male",
+  "age": 29,
+  "height_cm": 161,
+  "weight_kg": 72.6,
+  "target_kg": 58.9,
+  "activity": "Light",
+  "region": "Telugu",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Gluten"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U039",
+  "sex": "Female",
+  "age": 22,
+  "height_cm": 157,
+  "weight_kg": 61.9,
+  "target_kg": 57.0,
+  "activity": "Moderate",
+  "region": "North India",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Peanut"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U040",
+  "sex": "Male",
+  "age": 56,
+  "height_cm": 164,
+  "weight_kg": 59.0,
+  "target_kg": 56.6,
+  "activity": "Sedentary",
+  "region": "Maharashtra",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Peanut",
+   "Mustard"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U041",
+  "sex": "Female",
+  "age": 57,
+  "height_cm": 158,
+  "weight_kg": 62.1,
+  "target_kg": 57.2,
+  "activity": "Light",
+  "region": "Telugu",
+  "diet": "Vegetarian with egg",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U042",
+  "sex": "Male",
+  "age": 37,
+  "height_cm": 177,
+  "weight_kg": 71.6,
+  "target_kg": 69.2,
+  "activity": "Sedentary",
+  "region": "North India",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Fish"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U043",
+  "sex": "Female",
+  "age": 22,
+  "height_cm": 164,
+  "weight_kg": 73.7,
+  "target_kg": 62.1,
+  "activity": "Sedentary",
+  "region": "Maharashtra",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Shellfish"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U044",
+  "sex": "Male",
+  "age": 51,
+  "height_cm": 183,
+  "weight_kg": 103.1,
+  "target_kg": 67.6,
+  "activity": "Moderate",
+  "region": "Telugu",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Sesame",
+   "Chickpea"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U045",
+  "sex": "Female",
+  "age": 60,
+  "height_cm": 167,
+  "weight_kg": 59.8,
+  "target_kg": 59.9,
+  "activity": "Light",
+  "region": "North India",
+  "diet": "Non-vegetarian",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U046",
+  "sex": "Male",
+  "age": 39,
+  "height_cm": 178,
+  "weight_kg": 76.3,
+  "target_kg": 69.4,
+  "activity": "Moderate",
+  "region": "Maharashtra",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Mustard"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U047",
+  "sex": "Female",
+  "age": 47,
+  "height_cm": 162,
+  "weight_kg": 60.9,
+  "target_kg": 58.1,
+  "activity": "Light",
+  "region": "Telugu",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Sesame"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U048",
+  "sex": "Male",
+  "age": 47,
+  "height_cm": 171,
+  "weight_kg": 59.0,
+  "target_kg": 61.1,
+  "activity": "Sedentary",
+  "region": "North India",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Soy",
+   "Coconut"
+  ],
+  "no_onion_garlic": true
+ },
+ {
+  "id": "U049",
+  "sex": "Female",
+  "age": 57,
+  "height_cm": 153,
+  "weight_kg": 57.6,
+  "target_kg": 50.3,
+  "activity": "Light",
+  "region": "Maharashtra",
+  "diet": "Vegetarian with egg",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U050",
+  "sex": "Male",
+  "age": 47,
+  "height_cm": 180,
+  "weight_kg": 88.8,
+  "target_kg": 67.8,
+  "activity": "Light",
+  "region": "Telugu",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Gluten"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U051",
+  "sex": "Female",
+  "age": 24,
+  "height_cm": 155,
+  "weight_kg": 50.4,
+  "target_kg": 47.7,
+  "activity": "Sedentary",
+  "region": "North India",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Peanut"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U052",
+  "sex": "Male",
+  "age": 31,
+  "height_cm": 167,
+  "weight_kg": 69.8,
+  "target_kg": 59.4,
+  "activity": "Light",
+  "region": "Maharashtra",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Sesame",
+   "Chickpea"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U053",
+  "sex": "Female",
+  "age": 30,
+  "height_cm": 159,
+  "weight_kg": 49.6,
+  "target_kg": 50.1,
+  "activity": "Light",
+  "region": "Telugu",
+  "diet": "Non-vegetarian",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U054",
+  "sex": "Male",
+  "age": 36,
+  "height_cm": 157,
+  "weight_kg": 66.4,
+  "target_kg": 55.6,
+  "activity": "Light",
+  "region": "North India",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Fish"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U055",
+  "sex": "Female",
+  "age": 23,
+  "height_cm": 169,
+  "weight_kg": 66.6,
+  "target_kg": 66.0,
+  "activity": "Light",
+  "region": "Maharashtra",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Shellfish"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U056",
+  "sex": "Male",
+  "age": 44,
+  "height_cm": 167,
+  "weight_kg": 73.2,
+  "target_kg": 63.6,
+  "activity": "Moderate",
+  "region": "Telugu",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Fish",
+   "Shellfish"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U057",
+  "sex": "Female",
+  "age": 55,
+  "height_cm": 157,
+  "weight_kg": 76.4,
+  "target_kg": 51.6,
+  "activity": "Sedentary",
+  "region": "North India",
+  "diet": "Vegetarian",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U058",
+  "sex": "Male",
+  "age": 19,
+  "height_cm": 185,
+  "weight_kg": 108.6,
+  "target_kg": 74.7,
+  "activity": "Moderate",
+  "region": "Maharashtra",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Mustard"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U059",
+  "sex": "Female",
+  "age": 52,
+  "height_cm": 156,
+  "weight_kg": 48.2,
+  "target_kg": 53.9,
+  "activity": "Moderate",
+  "region": "Telugu",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Sesame"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U060",
+  "sex": "Male",
+  "age": 59,
+  "height_cm": 169,
+  "weight_kg": 60.5,
+  "target_kg": 61.6,
+  "activity": "Sedentary",
+  "region": "North India",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Soy",
+   "Sesame"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U061",
+  "sex": "Female",
+  "age": 51,
+  "height_cm": 147,
+  "weight_kg": 52.0,
+  "target_kg": 42.4,
+  "activity": "Moderate",
+  "region": "Maharashtra",
+  "diet": "Non-vegetarian",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U062",
+  "sex": "Male",
+  "age": 41,
+  "height_cm": 172,
+  "weight_kg": 57.9,
+  "target_kg": 63.4,
+  "activity": "Moderate",
+  "region": "Telugu",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Gluten"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U063",
+  "sex": "Female",
+  "age": 27,
+  "height_cm": 154,
+  "weight_kg": 70.4,
+  "target_kg": 49.7,
+  "activity": "Light",
+  "region": "North India",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Peanut"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U064",
+  "sex": "Male",
+  "age": 54,
+  "height_cm": 162,
+  "weight_kg": 81.5,
+  "target_kg": 56.6,
+  "activity": "Moderate",
+  "region": "Maharashtra",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Soy",
+   "Peanut"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U065",
+  "sex": "Female",
+  "age": 52,
+  "height_cm": 165,
+  "weight_kg": 56.9,
+  "target_kg": 53.4,
+  "activity": "Light",
+  "region": "Telugu",
+  "diet": "Vegetarian",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U066",
+  "sex": "Male",
+  "age": 52,
+  "height_cm": 167,
+  "weight_kg": 79.7,
+  "target_kg": 62.0,
+  "activity": "Moderate",
+  "region": "North India",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Fish"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U067",
+  "sex": "Female",
+  "age": 50,
+  "height_cm": 161,
+  "weight_kg": 77.0,
+  "target_kg": 54.6,
+  "activity": "Light",
+  "region": "Maharashtra",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Shellfish"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U068",
+  "sex": "Male",
+  "age": 29,
+  "height_cm": 179,
+  "weight_kg": 75.1,
+  "target_kg": 74.9,
+  "activity": "Sedentary",
+  "region": "Telugu",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Chickpea",
+   "Milk"
+  ],
+  "no_onion_garlic": true
+ },
+ {
+  "id": "U069",
+  "sex": "Female",
+  "age": 32,
+  "height_cm": 153,
+  "weight_kg": 74.6,
+  "target_kg": 54.8,
+  "activity": "Sedentary",
+  "region": "North India",
+  "diet": "Vegetarian with egg",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U070",
+  "sex": "Male",
+  "age": 61,
+  "height_cm": 166,
+  "weight_kg": 75.1,
+  "target_kg": 64.5,
+  "activity": "Moderate",
+  "region": "Maharashtra",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Mustard"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U071",
+  "sex": "Female",
+  "age": 57,
+  "height_cm": 148,
+  "weight_kg": 53.2,
+  "target_kg": 47.2,
+  "activity": "Moderate",
+  "region": "Telugu",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Sesame"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U072",
+  "sex": "Male",
+  "age": 31,
+  "height_cm": 174,
+  "weight_kg": 59.6,
+  "target_kg": 65.0,
+  "activity": "Moderate",
+  "region": "North India",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Mustard",
+   "Coconut"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U073",
+  "sex": "Female",
+  "age": 54,
+  "height_cm": 159,
+  "weight_kg": 61.5,
+  "target_kg": 55.2,
+  "activity": "Sedentary",
+  "region": "Maharashtra",
+  "diet": "Vegetarian",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U074",
+  "sex": "Male",
+  "age": 40,
+  "height_cm": 172,
+  "weight_kg": 93.8,
+  "target_kg": 63.7,
+  "activity": "Sedentary",
+  "region": "Telugu",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Gluten"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U075",
+  "sex": "Female",
+  "age": 54,
+  "height_cm": 159,
+  "weight_kg": 54.1,
+  "target_kg": 53.9,
+  "activity": "Sedentary",
+  "region": "North India",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Peanut"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U076",
+  "sex": "Male",
+  "age": 37,
+  "height_cm": 160,
+  "weight_kg": 57.3,
+  "target_kg": 53.7,
+  "activity": "Sedentary",
+  "region": "Maharashtra",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Milk",
+   "Fish"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U077",
+  "sex": "Female",
+  "age": 39,
+  "height_cm": 163,
+  "weight_kg": 64.2,
+  "target_kg": 57.3,
+  "activity": "Moderate",
+  "region": "Telugu",
+  "diet": "Vegetarian with egg",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U078",
+  "sex": "Male",
+  "age": 65,
+  "height_cm": 169,
+  "weight_kg": 71.0,
+  "target_kg": 57.5,
+  "activity": "Light",
+  "region": "North India",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Fish"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U079",
+  "sex": "Female",
+  "age": 20,
+  "height_cm": 167,
+  "weight_kg": 72.7,
+  "target_kg": 60.2,
+  "activity": "Light",
+  "region": "Maharashtra",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Shellfish"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U080",
+  "sex": "Male",
+  "age": 27,
+  "height_cm": 170,
+  "weight_kg": 82.7,
+  "target_kg": 63.7,
+  "activity": "Light",
+  "region": "Telugu",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Sesame",
+   "Soy"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U081",
+  "sex": "Female",
+  "age": 41,
+  "height_cm": 156,
+  "weight_kg": 56.2,
+  "target_kg": 48.8,
+  "activity": "Sedentary",
+  "region": "North India",
+  "diet": "Non-vegetarian",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U082",
+  "sex": "Male",
+  "age": 32,
+  "height_cm": 169,
+  "weight_kg": 79.7,
+  "target_kg": 59.1,
+  "activity": "Sedentary",
+  "region": "Maharashtra",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Mustard"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U083",
+  "sex": "Female",
+  "age": 64,
+  "height_cm": 167,
+  "weight_kg": 75.2,
+  "target_kg": 57.1,
+  "activity": "Sedentary",
+  "region": "Telugu",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Sesame"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U084",
+  "sex": "Male",
+  "age": 27,
+  "height_cm": 175,
+  "weight_kg": 61.0,
+  "target_kg": 60.7,
+  "activity": "Light",
+  "region": "North India",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Coconut",
+   "Chickpea"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U085",
+  "sex": "Female",
+  "age": 42,
+  "height_cm": 155,
+  "weight_kg": 75.5,
+  "target_kg": 52.0,
+  "activity": "Light",
+  "region": "Maharashtra",
+  "diet": "Vegetarian with egg",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U086",
+  "sex": "Male",
+  "age": 24,
+  "height_cm": 175,
+  "weight_kg": 74.7,
+  "target_kg": 70.6,
+  "activity": "Light",
+  "region": "Telugu",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Gluten"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U087",
+  "sex": "Female",
+  "age": 38,
+  "height_cm": 164,
+  "weight_kg": 82.4,
+  "target_kg": 57.5,
+  "activity": "Light",
+  "region": "North India",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Peanut"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U088",
+  "sex": "Male",
+  "age": 65,
+  "height_cm": 168,
+  "weight_kg": 64.1,
+  "target_kg": 66.0,
+  "activity": "Moderate",
+  "region": "Maharashtra",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Mustard",
+   "Shellfish"
+  ],
+  "no_onion_garlic": true
+ },
+ {
+  "id": "U089",
+  "sex": "Female",
+  "age": 44,
+  "height_cm": 160,
+  "weight_kg": 60.4,
+  "target_kg": 56.2,
+  "activity": "Sedentary",
+  "region": "Telugu",
+  "diet": "Non-vegetarian",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U090",
+  "sex": "Male",
+  "age": 65,
+  "height_cm": 170,
+  "weight_kg": 71.5,
+  "target_kg": 62.1,
+  "activity": "Moderate",
+  "region": "North India",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Fish"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U091",
+  "sex": "Female",
+  "age": 19,
+  "height_cm": 152,
+  "weight_kg": 64.1,
+  "target_kg": 45.3,
+  "activity": "Sedentary",
+  "region": "Maharashtra",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Shellfish"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U092",
+  "sex": "Male",
+  "age": 65,
+  "height_cm": 172,
+  "weight_kg": 60.1,
+  "target_kg": 65.3,
+  "activity": "Moderate",
+  "region": "Telugu",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Peanut",
+   "Shellfish"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U093",
+  "sex": "Female",
+  "age": 61,
+  "height_cm": 161,
+  "weight_kg": 51.7,
+  "target_kg": 56.1,
+  "activity": "Light",
+  "region": "North India",
+  "diet": "Vegetarian",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U094",
+  "sex": "Male",
+  "age": 64,
+  "height_cm": 179,
+  "weight_kg": 65.5,
+  "target_kg": 66.7,
+  "activity": "Moderate",
+  "region": "Maharashtra",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Mustard"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U095",
+  "sex": "Female",
+  "age": 34,
+  "height_cm": 164,
+  "weight_kg": 82.8,
+  "target_kg": 62.4,
+  "activity": "Light",
+  "region": "Telugu",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Sesame"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U096",
+  "sex": "Male",
+  "age": 60,
+  "height_cm": 175,
+  "weight_kg": 85.2,
+  "target_kg": 63.0,
+  "activity": "Light",
+  "region": "North India",
+  "diet": "Vegetarian with egg",
+  "allergies": [
+   "Fish",
+   "Soy"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U097",
+  "sex": "Female",
+  "age": 34,
+  "height_cm": 154,
+  "weight_kg": 70.8,
+  "target_kg": 52.1,
+  "activity": "Moderate",
+  "region": "Maharashtra",
+  "diet": "Non-vegetarian",
+  "allergies": [],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U098",
+  "sex": "Male",
+  "age": 40,
+  "height_cm": 175,
+  "weight_kg": 68.2,
+  "target_kg": 64.8,
+  "activity": "Moderate",
+  "region": "Telugu",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Gluten"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U099",
+  "sex": "Female",
+  "age": 27,
+  "height_cm": 162,
+  "weight_kg": 73.9,
+  "target_kg": 58.1,
+  "activity": "Sedentary",
+  "region": "North India",
+  "diet": "Non-vegetarian",
+  "allergies": [
+   "Peanut"
+  ],
+  "no_onion_garlic": false
+ },
+ {
+  "id": "U100",
+  "sex": "Male",
+  "age": 32,
+  "height_cm": 170,
+  "weight_kg": 67.2,
+  "target_kg": 58.6,
+  "activity": "Moderate",
+  "region": "Maharashtra",
+  "diet": "Vegetarian",
+  "allergies": [
+   "Soy",
+   "Milk"
+  ],
+  "no_onion_garlic": false
+ }
+]

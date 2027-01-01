@@ -1,0 +1,402 @@
+{
+ "practice": [
+  {
+   "question": "how to make puran poli",
+   "expect": [
+    "Puran poli (small)"
+   ]
+  },
+  {
+   "question": "andhra style prawn curry",
+   "expect": [
+    "Royyala iguru",
+    "Gongura royyalu",
+    "Royyala vepudu"
+   ]
+  },
+  {
+   "question": "dal with methi",
+   "expect": [
+    "Methi varan",
+    "Menthikura pappu"
+   ]
+  },
+  {
+   "question": "paneer with capsicum",
+   "expect": [
+    "Kadhai paneer",
+    "Paneer tikka (tawa)"
+   ]
+  },
+  {
+   "question": "maharashtrian sprouts curry",
+   "expect": [
+    "Matki usal",
+    "Moong usal",
+    "Mixed kadhanya usal"
+   ]
+  },
+  {
+   "question": "high protein breakfast",
+   "expect": [
+    "Moong chilla, paneer stuffed (large)",
+    "Moong dal chilla with paneer",
+    "Pesarattu upma",
+    "Anda bhurji"
+   ]
+  },
+  {
+   "question": "tomato rasam",
+   "expect": [
+    "Tomato charu",
+    "Miriyala charu",
+    "Tomato saar"
+   ]
+  },
+  {
+   "question": "chiken curry",
+   "expect": [
+    "Chicken curry (home style)",
+    "Kodi kura",
+    "Malvani chicken"
+   ]
+  },
+  {
+   "question": "bitter gourd fry",
+   "expect": [
+    "Kakarakaya vepudu",
+    "Karlyachi bhaji"
+   ]
+  },
+  {
+   "question": "light dinner under 200 calories",
+   "expect": [
+    "Mugache varan",
+    "Varan",
+    "Dhuli moong dal",
+    "Vegetable jalfrezi",
+    "Tori sabzi",
+    "Kobi vatana bhaji",
+    "Pattagobhi matar"
+   ]
+  }
+ ],
+ "test": [
+  {
+   "question": "recipe for kande pohe",
+   "expect": [
+    "Kanda poha"
+   ]
+  },
+  {
+   "question": "sabudana kichdi",
+   "expect": [
+    "Sabudana khichdi"
+   ]
+  },
+  {
+   "question": "what is thalipith made of",
+   "expect": [
+    "Thalipeeth",
+    "Methi thalipeeth",
+    "Kakdi thalipeeth",
+    "Dudhi thalipeeth"
+   ]
+  },
+  {
+   "question": "jhunka bhakar",
+   "expect": [
+    "Zunka",
+    "Kanda pat zunka"
+   ]
+  },
+  {
+   "question": "stuffed brinjal marathi style",
+   "expect": [
+    "Bharli vangi"
+   ]
+  },
+  {
+   "question": "spicy kolhapuri chicken",
+   "expect": [
+    "Kombdi rassa",
+    "Saoji chicken"
+   ]
+  },
+  {
+   "question": "horse gram curry maharashtra",
+   "expect": [
+    "Kulith usal",
+    "Kulith pithla"
+   ]
+  },
+  {
+   "question": "fried bombay duck",
+   "expect": [
+    "Bombil fry"
+   ]
+  },
+  {
+   "question": "kokum and coconut drink",
+   "expect": [
+    "Solkadhi"
+   ]
+  },
+  {
+   "question": "green chilli chutney from kolhapur",
+   "expect": [
+    "Hirvi mirchi thecha"
+   ]
+  },
+  {
+   "question": "colocasia leaf rolls",
+   "expect": [
+    "Alu vadi"
+   ]
+  },
+  {
+   "question": "crab curry malvani",
+   "expect": [
+    "Khekda rassa"
+   ]
+  },
+  {
+   "question": "sweet made with coconut and jaggery for ganpati",
+   "expect": [
+    "Ukadiche modak"
+   ]
+  },
+  {
+   "question": "peanut curry for fasting",
+   "expect": [
+    "Danyachi amti"
+   ]
+  },
+  {
+   "question": "little millet for upvas",
+   "expect": [
+    "Varai bhagar"
+   ]
+  },
+  {
+   "question": "smoked brinjal khandesh",
+   "expect": [
+    "Khandeshi vangyache bharit"
+   ]
+  },
+  {
+   "question": "pesaratu",
+   "expect": [
+    "Pesarattu",
+    "Pesarattu upma"
+   ]
+  },
+  {
+   "question": "andhra dal with sorrel leaves",
+   "expect": [
+    "Gongura pappu",
+    "Gongura kura with chana dal"
+   ]
+  },
+  {
+   "question": "ragi ball",
+   "expect": [
+    "Ragi sangati"
+   ]
+  },
+  {
+   "question": "tamarind rice",
+   "expect": [
+    "Pulihora"
+   ]
+  },
+  {
+   "question": "curd rice",
+   "expect": [
+    "Daddojanam"
+   ]
+  },
+  {
+   "question": "okra in tamarind gravy",
+   "expect": [
+    "Bendakaya pulusu"
+   ]
+  },
+  {
+   "question": "egg curry andhra",
+   "expect": [
+    "Kodiguddu pulusu",
+    "Guddu tomato kura",
+    "Guddu vepudu"
+   ]
+  },
+  {
+   "question": "fish with raw mango",
+   "expect": [
+    "Nellore chepala pulusu"
+   ]
+  },
+  {
+   "question": "telangana rice flour pancake with peanuts",
+   "expect": [
+    "Sarva pindi"
+   ]
+  },
+  {
+   "question": "country chicken curry",
+   "expect": [
+    "Natu kodi pulusu"
+   ]
+  },
+  {
+   "question": "pepper chicken",
+   "expect": [
+    "Miriyala kodi"
+   ]
+  },
+  {
+   "question": "ginger chutney for dosa",
+   "expect": [
+    "Allam pachadi"
+   ]
+  },
+  {
+   "question": "sesame powder to eat with rice",
+   "expect": [
+    "Nuvvula podi"
+   ]
+  },
+  {
+   "question": "steamed idli made with ragi",
+   "expect": [
+    "Ragi idli"
+   ]
+  },
+  {
+   "question": "telugu onion stew with tamarind",
+   "expect": [
+    "Ulli pulusu",
+    "Pachi pulusu"
+   ]
+  },
+  {
+   "question": "drumstick leaves dal",
+   "expect": [
+    "Munagaku pappu"
+   ]
+  },
+  {
+   "question": "hyderabad mutton biryani",
+   "expect": [
+    "Hyderabadi mutton biryani (home)"
+   ]
+  },
+  {
+   "question": "urad dal vada",
+   "expect": [
+    "Minapa garelu"
+   ]
+  },
+  {
+   "question": "rajma chawal",
+   "expect": [
+    "Rajma masala"
+   ]
+  },
+  {
+   "question": "punjabi mustard greens",
+   "expect": [
+    "Sarson ka saag"
+   ]
+  },
+  {
+   "question": "palak panner",
+   "expect": [
+    "Palak paneer"
+   ]
+  },
+  {
+   "question": "scrambled paneer",
+   "expect": [
+    "Paneer bhurji"
+   ]
+  },
+  {
+   "question": "black eyed beans north indian",
+   "expect": [
+    "Lobia curry"
+   ]
+  },
+  {
+   "question": "gram flour pancake",
+   "expect": [
+    "Besan chilla",
+    "Besan dhirde",
+    "Besan bathua chilla"
+   ]
+  },
+  {
+   "question": "stuffed bhindi",
+   "expect": [
+    "Bharwa bhindi"
+   ]
+  },
+  {
+   "question": "flatbread with radish stuffing",
+   "expect": [
+    "Mooli paratha"
+   ]
+  },
+  {
+   "question": "lotus stem",
+   "expect": [
+    "Kamal kakdi curry"
+   ]
+  },
+  {
+   "question": "fish in mustard gravy",
+   "expect": [
+    "Rohu fish curry"
+   ]
+  },
+  {
+   "question": "minced mutton with peas",
+   "expect": [
+    "Keema matar",
+    "Mutton kheema"
+   ]
+  },
+  {
+   "question": "roasted gram flour drink",
+   "expect": [
+    "Sattu drink (namkeen)"
+   ]
+  },
+  {
+   "question": "curd with boondi or cucumber",
+   "expect": [
+    "Cucumber raita",
+    "Kakdi koshimbir"
+   ]
+  },
+  {
+   "question": "pumpkin sabzi north india",
+   "expect": [
+    "Kaddu ki sabzi"
+   ]
+  },
+  {
+   "question": "soya chunks curry without coconut",
+   "expect": [
+    "Soya chunk curry",
+    "Soya keema matar"
+   ]
+  },
+  {
+   "question": "carrot halwa",
+   "expect": [
+    "Gajar halwa"
+   ]
+  }
+ ]
+}
