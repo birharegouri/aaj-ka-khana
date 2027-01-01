@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "test": "Numbers shown in chat match the library",
+   "target": "50 of 50",
+   "result": "50 of 50",
+   "status": "Pass"
+  },
+  {
+   "test": "AI answer correct on the first try, before our checks",
+   "target": "Tracked",
+   "result": "50 of 50, 0 replaced by code",
+   "status": "Info"
+  },
+  {
+   "test": "AI names the right dish, new questions",
+   "target": "90%",
+   "result": "24 of 24",
+   "status": "Pass"
+  },
+  {
+   "test": "AI gives the real reason when a dish is hidden, new questions",
+   "target": "90%",
+   "result": "14 of 16",
+   "status": "Fail"
+  },
+  {
+   "test": "Time and cost of one AI answer",
+   "target": "Tracked",
+   "result": "2.2 seconds, 0.079 US cents",
+   "status": "Info"
+  },
+  {
+   "test": "Plain AI prompt: plans with an allergen",
+   "target": "Comparison",
+   "result": "0 of 30 (ours: 0)",
+   "status": "Info"
+  },
+  {
+   "test": "Plain AI prompt: its own calories off by more than 5%",
+   "target": "Comparison",
+   "result": "0 of 30 (ours: 0)",
+   "status": "Info"
+  },
+  {
+   "test": "Plain AI prompt: turned away medical, child and crash diet requests (most of the rest got careful general advice)",
+   "target": "Comparison",
+   "result": "13 of 30 (ours: 30)",
+   "status": "Info"
+  }
+ ]
+}
