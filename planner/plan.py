@@ -13,6 +13,7 @@ from .targets import MICROS, Profile, targets
 MEALS = ["Breakfast", "Lunch", "Snack", "Dinner"]
 NUTRIENTS = ["kcal", "protein_g", "carbs_g", "fat_g", "fibre_g", *MICROS]
 TOLERANCE, FAT_CAP = 0.05, 0.33
+SHORTLIST = 8
 FIBRE_CAP = 32  # grams per 1,000 kcal. A sudden jump to very high fibre upsets the stomach
 SHARES = {"Breakfast": (.15, .32), "Lunch": (.25, .42), "Snack": (.04, .22), "Dinner": (.22, .40)}
 ALLOWED = {"Breakfast": {"Staple", "One-pot", "Protein", "Chutney", "Accompaniment", "Fruit", "Vegetable"},
@@ -21,18 +22,27 @@ ALLOWED = {"Breakfast": {"Staple", "One-pot", "Protein", "Chutney", "Accompanime
            "Snack": {"Snack", "Fruit", "Drink"}}
 
 
-def _solve(d, t, region, want_nonveg, seed, shares):
+def _solve(d, t, region, want_nonveg, seed, shares, short=None):
     rows = [(m, i) for m in MEALS for i in range(len(d))
             if m in d.meals[i].split("|") and d.dish_type[i] in ALLOWED[m]]
     if not rows:
         return None
     meal = np.array([m for m, _ in rows]); idx = np.array([i for _, i in rows])
-    f = d.iloc[idx].reset_index(drop=True); typ = f.dish_type.values
+    f = d.iloc[idx].reset_index(drop=True)
+    rng = np.random.default_rng(seed)
+    like = rng.uniform(0, .6, len(f)) + np.where(f.region == region, 0, .25)     # lower is better. It changes with the seed, so days differ
+    if short:                                # a shortlist for each meal and dish type keeps the free server quick
+        rich = sum(np.minimum(f[c] / t[c], .5) for c in MICROS).values
+        rank = pd.Series(like - rich).groupby([meal, f.dish_type.values, (f.diet == "Non-veg").values]).rank(method="first").values
+        keep = rank <= short
+        f, meal, idx, like = f[keep].reset_index(drop=True), meal[keep], idx[keep], like[keep]
+    typ = f.dish_type.values
     n, big = len(f), t["kcal"] > 1900
-    # variables: q = portions, y = dish is used, s = shortfall of each micronutrient (0 to 1)
-    micro = list(MICROS); N = 2 * n + len(micro)
-    Q = lambda v: np.concatenate([v, np.zeros(n + len(micro))])
-    Y = lambda v: np.concatenate([np.zeros(n), v, np.zeros(len(micro))])
+    # variables: y = dish is used, e = a second portion (only where allowed), s = shortfall of each micronutrient (0 to 1)
+    two = np.flatnonzero(np.isin(typ, ["Staple"]) | (big & np.isin(typ, ["Protein", "One-pot"])))
+    micro = list(MICROS); E = n + len(two); N = E + len(micro)
+    Q = lambda v: np.concatenate([v, v[two], np.zeros(len(micro))])
+    Y = lambda v: np.concatenate([v, np.zeros(N - n)])
     M = lambda m, *ty: ((meal == m) & np.isin(typ, ty)).astype(float)
     k = f.kcal.values.astype(float); C = []
     add = lambda v, lo, hi: C.append((v, lo, hi))
@@ -43,10 +53,8 @@ def _solve(d, t, region, want_nonveg, seed, shares):
     if shares:
         for m, (lo, hi) in SHARES.items():
             add(Q(k * (meal == m)), lo * t["kcal"], hi * t["kcal"])
-    maxq = np.where(np.isin(typ, ["Staple"]) | (big & np.isin(typ, ["Protein", "One-pot"])), 2, 1).astype(float)
-    for j in range(n):                       # q is at least y and at most maxq * y
-        v = np.zeros(N); v[j], v[n + j] = 1, -1; add(v, 0, np.inf)
-        v = np.zeros(N); v[j], v[n + j] = 1, -maxq[j]; add(v, -np.inf, 0)
+    for a, j in enumerate(two):              # a second portion only if there is a first
+        v = np.zeros(N); v[j], v[n + a] = 1, -1; add(v, 0, np.inf)
     curry = f.dish_type.eq("Protein").values & f.portion.str.contains("katori|bowl").values   # usal or dal: needs something to eat it with
     solid = M("Breakfast", "Staple", "One-pot", "Protein") * ~curry
     add(Y(solid), 1, 2 if big else 1)
@@ -72,18 +80,18 @@ def _solve(d, t, region, want_nonveg, seed, shares):
     add(Y((f.diet == "Non-veg").values.astype(float)), 1 if want_nonveg else 0, 2)
     add(Y((f.dish_type == "Chutney").values.astype(float)), 0, 2)
     for a, name in enumerate(micro):         # shortfall + what the plan gives >= 1
-        v = Q(f[name].values.astype(float) / t[name]); v[2 * n + a] = 1; add(v, 1, np.inf)
-    rng = np.random.default_rng(seed)
-    cost = np.concatenate([np.full(n, .02), rng.uniform(0, .6, n) + np.where(f.region == region, 0, .25), np.full(len(micro), 2.0)])
-    cost[2 * n + micro.index("calcium_mg")] = 4.0
+        v = Q(f[name].values.astype(float) / t[name]); v[E + a] = 1; add(v, 1, np.inf)
+    cost = np.concatenate([.02 + like, np.full(len(two), .02), np.full(len(micro), 2.0)])
+    cost[E + micro.index("calcium_mg")] = 4.0
     A = np.array([c[0] for c in C]); lo = np.array([c[1] for c in C]); hi = np.array([c[2] for c in C])
-    ub = np.concatenate([maxq, np.ones(n), np.ones(len(micro))])
-    r = milp(cost, constraints=LinearConstraint(A, lo, hi), bounds=Bounds(0, ub),
-             integrality=np.concatenate([np.ones(2 * n), np.zeros(len(micro))]),
-             options={"time_limit": 8, "mip_rel_gap": .15})
+    r = milp(cost, constraints=LinearConstraint(A, lo, hi), bounds=Bounds(0, 1),
+             integrality=np.concatenate([np.ones(E), np.zeros(len(micro))]),
+             options={"time_limit": 8, "mip_rel_gap": .25})
     if r.x is None:
+        if r.status == 1:
+            raise TimeoutError
         return None
-    q = np.round(r.x[:n]).astype(int)
+    q = np.round(r.x[:n]).astype(int); q[two] += np.round(r.x[n:E]).astype(int)
     out = f.assign(meal=meal, qty=q)[q > 0]
     return out.sort_values("meal", key=lambda s: s.map(MEALS.index), kind="stable").reset_index(drop=True)
 
@@ -94,13 +102,21 @@ def make_plan(p: Profile, seed=0):
     args = dict(diet=p.diet, allergies=p.allergies, avoid=p.avoid, no_onion_garlic=p.no_onion_garlic)
     own = safe_dishes(region=p.region, **args)
     nonveg = p.diet == "Non-vegetarian" and (own.diet == "Non-veg").any()
-    for shares in (True, False):
-        plan = _solve(own, t, p.region, nonveg, seed, shares)
+
+    def attempt(d, shares, short):
+        try:
+            return _solve(d, t, p.region, nonveg, seed, shares, short), False
+        except TimeoutError:
+            return None, True
+    for shares, short in ((True, SHORTLIST), (True, None), (False, None)):
+        plan, late = attempt(own, shares, short)
         if plan is not None:
             return plan, t, notes
-    plan = _solve(safe_dishes(**args), t, p.region, nonveg, seed, True)
+    plan, late = attempt(safe_dishes(**args), True, None)
     if plan is not None:
         notes.append(f"Only {(own.region == p.region).sum()} {p.region} dishes fit your needs, so some dishes come from other regions.")
+    elif late:                               # running out of time is not the same as "nothing fits"
+        notes.append("The planner ran out of time. Please try again in a minute.")
     else:
         notes.append("No safe plan fits all your limits. Try removing a food from the avoid list. Never remove a real allergy.")
     return plan, t, notes
