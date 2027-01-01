@@ -42,8 +42,11 @@ a{color:inherit;text-underline-offset:.2em}
 .pick.two{grid-template-columns:1fr 1fr}.pick.three{grid-template-columns:1.15fr .8fr 1.05fr}
 .pick label{position:relative;display:grid;background:var(--paper);border:1px solid var(--haldi-line);margin-left:-1px;cursor:pointer}
 .pick label:first-of-type{margin-left:0;border-radius:3px 0 0 3px}.pick label:last-of-type{border-radius:0 3px 3px 0}
+.pick.list{grid-template-columns:1fr}.pick.list label{margin:-1px 0 0}
+.pick.list label:first-of-type{border-radius:3px 3px 0 0}.pick.list label:last-of-type{border-radius:0 0 3px 3px}
 .pick input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 .pick span{display:grid;place-items:center;height:2.75rem;padding:0 .25rem;white-space:nowrap}
+.pick.list span{height:2.5rem;place-items:center start;padding:0 .75rem}
 .pick input:checked+span{background:var(--ink);color:var(--paper);font-weight:500}
 .pick input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
 .ticks>div{display:grid;grid-template-columns:1fr 1fr;column-gap:.75rem}.ticks.one>div{grid-template-columns:1fr}

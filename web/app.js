@@ -23,9 +23,14 @@ function read() {
     const i = form.elements[name], v = i.valueAsNumber, ok = v >= lo && v <= hi && (name !== "age" || Number.isInteger(v));
     i.setAttribute("aria-invalid", !ok); if (!ok) bad.push(`Enter your ${word} as a number from ${lo} to ${hi}.`);
   }
+  const own = form.elements.kcal_by.value === "me", k = form.elements.own_kcal, low = f.get("sex") === "Male" ? 1500 : 1200;
+  if (own) {
+    const v = k.valueAsNumber, ok = Number.isInteger(v) && v >= low && v <= 3500; k.min = low; k.setAttribute("aria-invalid", !ok);
+    if (!ok) bad.push(`Enter a daily target from ${low.toLocaleString("en-IN")} to 3,500 kcal. Below ${low.toLocaleString("en-IN")} is not safe for a ${low === 1500 ? "man" : "woman"} without a doctor.`);
+  }
   if (bad.length) throw bad;
   return { sex: f.get("sex"), age: +f.get("age"), height_cm: +f.get("height_cm"), weight_kg: +f.get("weight_kg"), target_kg: +f.get("target_kg"), activity: f.get("activity"), region: f.get("region"),
-    diet: f.get("diet"), allergies: f.getAll("allergies"), avoid: [...avoid], no_onion_garlic: f.has("no_onion_garlic"), conditions: f.getAll("conditions") };
+    diet: f.get("diet"), allergies: f.getAll("allergies"), avoid: [...avoid], no_onion_garlic: f.has("no_onion_garlic"), conditions: f.getAll("conditions"), own_kcal: own ? k.valueAsNumber : null };
 }
 
 const busy = on => { document.body.classList.toggle("busy", on); $("day").setAttribute("aria-busy", on); if (on) $("lead").textContent = "Working out the meals…"; };
@@ -47,9 +52,10 @@ const items = () => day.meals.flatMap(m => m.dishes.map(d => ({ id: d.id, meal: 
 
 function show(d, open) {
   day = d; busy(false); $("plan").hidden = $("to-ask").hidden = false; notes(d.notes);
+  suggested = d.target.suggested;
   const t = d.target, p = person, go = p.target_kg === p.weight_kg ? `to stay at ${p.weight_kg}\u00a0kg` : `to go from ${p.weight_kg}\u00a0kg to ${p.target_kg}\u00a0kg`;
   $("title").textContent = mine ? "Your day" : "An example day";
-  $("lead").textContent = mine ? `${t.kcal.toLocaleString("en-IN")} kcal and at least ${t.protein_g} g protein a day, ${go}. Tap a dish for its recipe.`
+  $("lead").textContent = mine ? `${t.kcal.toLocaleString("en-IN")} kcal${p.own_kcal ? ` (your own target, we suggest ${t.suggested.toLocaleString("en-IN")})` : ""} and at least ${t.protein_g} g protein a day, ${go}. Tap a dish for its recipe.`
     : `For a woman of ${p.age} who is ${p.height_cm} cm tall and wants ${go}. Put in your own details to change it.`;
   const head = el("div", { className: "heads" }, el("span"), el("span", { className: "n", textContent: "kcal" }), el("span", { className: "n", textContent: "Protein" })); head.ariaHidden = "true";
   const sum = el("div", { className: "sum" }, el("span", { textContent: "Whole day" }), el("span", { className: "n", textContent: Math.round(d.totals.kcal).toLocaleString("en-IN") }), el("span", { className: "n", textContent: say(d.totals.protein_g, "g") }),
@@ -132,6 +138,13 @@ $("avoid").addEventListener("input", e => { e.stopPropagation(); addAvoid(false)
 $("avoid").addEventListener("change", e => { e.stopPropagation(); addAvoid(true); });
 $("avoid").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addAvoid(true); } });
 
+let suggested = null;
+form.addEventListener("input", e => {
+  if (e.target.name === "kcal_by") {       // start from our number, so the box is never empty
+    const own = e.target.value === "me"; $("own").hidden = !own;
+    if (own && !form.elements.own_kcal.value) form.elements.own_kcal.value = suggested || 1600;
+  }
+});
 form.addEventListener("input", e => changed(e.target.type === "number" ? 800 : 150));
 form.onsubmit = async e => {
   e.preventDefault(); if (!addAvoid(true)) return $("avoid").focus();

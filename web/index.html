@@ -37,16 +37,24 @@
         <option value="Moderate">Exercise, 3 to 5 days a week</option>
       </select></label>
 
+    <fieldset class="pick two"><legend>Daily calories</legend>
+      <label><input type="radio" name="kcal_by" value="app" checked><span>Work it out</span></label>
+      <label><input type="radio" name="kcal_by" value="me"><span>Set my own</span></label>
+    </fieldset>
+    <label class="field" id="own" hidden>My daily target<span class="unit"><input name="own_kcal" type="number" inputmode="numeric" min="1200" max="3500" step="1"><i>kcal</i></span></label>
+
     <fieldset class="pick three"><legend>Food from</legend>
       <label><input type="radio" name="region" value="Maharashtra" checked><span>Maharashtra</span></label>
       <label><input type="radio" name="region" value="Telugu"><span>Telugu</span></label>
       <label><input type="radio" name="region" value="North India"><span>North India</span></label>
     </fieldset>
 
-    <label class="field">Diet
-      <select name="diet">
-        <option>Vegetarian</option><option>Vegetarian with egg</option><option>Non-vegetarian</option>
-      </select></label>
+    <fieldset class="pick list"><legend>What do you eat?</legend>
+      <label><input type="radio" name="diet" value="Vegetarian" checked><span>Veg only</span></label>
+      <label><input type="radio" name="diet" value="Vegetarian + egg"><span>Veg + egg</span></label>
+      <label><input type="radio" name="diet" value="Vegetarian + non-veg"><span>Veg + non-veg, no egg</span></label>
+      <label><input type="radio" name="diet" value="Vegetarian + egg + non-veg"><span>Veg + egg + non-veg</span></label>
+    </fieldset>
 
     <fieldset class="ticks"><legend>Allergies</legend><div id="allergies"></div></fieldset>
 
