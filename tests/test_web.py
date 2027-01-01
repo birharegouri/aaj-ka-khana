@@ -104,3 +104,10 @@ def test_the_ready_made_example_is_what_the_page_asks_for(web, monkeypatch):
 def test_running_out_of_time_is_not_called_impossible(web, monkeypatch):
     def late(*a): raise TimeoutError
     monkeypatch.setattr(planning, "_solve", late); r = plan(web, seed=99); assert r.status_code == 409 and "ran out of time" in r.json()["detail"][0]
+
+
+def test_own_target_through_the_server(web):
+    d = plan(web, own_kcal=1900).json(); assert d["target"]["kcal"] == 1900 and d["target"]["suggested"] == 1560
+    low = plan(web, own_kcal=900); assert low.status_code == 409 and "1,200" in low.json()["detail"][0]
+    assert plan(web, own_kcal="lots").status_code == 422 and plan(web, diet="Non-vegetarian").status_code == 422
+    after = web.post("/api/day", json={"person": {**ME, "own_kcal": 1200}, "items": items(d)}).json(); assert any("big cut" in n for n in after["notes"])      # the warning stays after a swap

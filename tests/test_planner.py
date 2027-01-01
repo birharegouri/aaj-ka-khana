@@ -21,9 +21,9 @@ def test_library_is_complete():
 def test_calories_agree_with_macros():
     d = load(); d = d[d.kcal > 60]; calc = 4 * d.protein_g + 4 * d.carbs_g + 9 * d.fat_g + 2 * d.fibre_g; assert ((d.kcal / calc - 1).abs() < .2).all()
 @pytest.mark.parametrize("a", ALLERGIES)
-def test_each_allergy_removes_something(a): assert len(safe_dishes("Non-vegetarian", [a])) < 515
+def test_each_allergy_removes_something(a): assert len(safe_dishes("Vegetarian + egg + non-veg", [a])) < 515
 def test_gluten_also_removes_hing(): assert not any("Hing" in _tags(r) for r in safe_dishes("Vegetarian", ["Gluten"]).itertuples())
-def test_shellfish_removes_clams_and_prawns(): assert not {"Tisrya masala", "Kolambi masala", "Khekda rassa"} & set(safe_dishes("Non-vegetarian", ["Shellfish"]).dish)
+def test_shellfish_removes_clams_and_prawns(): assert not {"Tisrya masala", "Kolambi masala", "Khekda rassa"} & set(safe_dishes("Vegetarian + egg + non-veg", ["Shellfish"]).dish)
 def test_unknown_allergy_is_an_error():
     with pytest.raises(ValueError): safe_dishes("Vegetarian", ["milk"])
 def test_vegetarian_has_no_meat_or_egg(): assert set(safe_dishes("Vegetarian").diet) == {"Veg"}
@@ -45,7 +45,7 @@ def test_plan_shape(day):
 def test_no_repeat_dish(day): d = day[1][day[1].dish_type != "Staple"]; assert d.dish_id.is_unique
 def test_different_plan_each_time(): assert set(make_plan(P(), 0)[0].dish) != set(make_plan(P(), 1)[0].dish)
 def test_same_seed_same_plan(): assert list(make_plan(P(), 3)[0].dish) == list(make_plan(P(), 3)[0].dish)
-def test_nonveg_gets_nonveg(): assert (make_plan(P(diet="Non-vegetarian"))[0].diet == "Non-veg").any()
+def test_nonveg_gets_nonveg(): assert (make_plan(P(diet="Vegetarian + egg + non-veg"))[0].diet == "Non-veg").any()
 def test_impossible_limits_do_not_crash():
     plan, _, notes = make_plan(P(allergies=ALLERGIES, no_onion_garlic=True, activity="Moderate")); assert plan is not None or notes
 def test_every_swap_keeps_the_day_on_target(day):
@@ -97,3 +97,22 @@ def test_swap_question(day): p, plan, t = day; r = chat.reply("what can I eat in
 def test_plain_answers_always_pass_the_number_check(day):
     for c in json.load(open(Path(__file__).parent.parent / "evals" / "fresh.json"))["questions"]:
         r = chat.reply(c["question"], *day); assert not chat.wrong_numbers(r["text"], r["facts"], c["question"]), c
+
+# egg, non-veg and a person's own calorie target
+@pytest.mark.parametrize("reg", ["Maharashtra", "Telugu", "North India"])
+def test_chosen_food_really_comes(reg):
+    for s in range(4):
+        assert set(make_plan(P(region=reg, diet="Vegetarian + egg"), s)[0].diet) == {"Veg", "Egg"}
+        assert set(make_plan(P(region=reg, diet="Vegetarian + non-veg"), s)[0].diet) == {"Veg", "Non-veg"}
+        assert set(make_plan(P(region=reg, diet="Vegetarian + egg + non-veg"), s)[0].diet) == {"Veg", "Egg", "Non-veg"}
+def test_no_egg_means_no_egg_ingredient():
+    ids = set(safe_dishes("Vegetarian + non-veg").dish_id); g = load_ingredients(); assert not g[g.dish_id.isin(ids)].ingredient.str.contains(r"\begg\b|\beggs\b", case=False).any()
+def test_egg_allergy_beats_the_egg_choice():
+    plan, _, notes = make_plan(P(diet="Vegetarian + egg", allergies=["Egg"])); assert set(plan.diet) == {"Veg"} and any("No egg dish" in n for n in notes)
+def test_liver_is_not_everyday_food(): assert not any("kaleji" in d.lower() for s in range(8) for d in make_plan(P(region="North India", diet="Vegetarian + non-veg"), s)[0].dish)
+@pytest.mark.parametrize("k", [1200, 1750, 2400, 3500])
+def test_own_target_is_used(k): p = P(own_kcal=k); plan, t, _ = make_plan(p); assert t["kcal"] == k and abs(totals(plan)["kcal"] / k - 1) <= .052 and t["suggested"] == 1600
+@pytest.mark.parametrize("sex,k,ok", [("Female", 1199, False), ("Female", 1200, True), ("Male", 1499, False), ("Male", 1500, True), ("Female", 0, False), ("Male", 3501, False)])
+def test_own_target_safety_minimum(sex, k, ok): assert (not stops(P(sex=sex, own_kcal=k))) == ok
+def test_big_cut_and_wrong_direction_are_pointed_out():
+    w = lambda **k: " ".join(make_plan(P(**k))[2]); assert "big cut" in w(own_kcal=1200) and "not bring your weight down" in w(own_kcal=2500) and "not help you gain" in w(weight_kg=50, target_kg=55, own_kcal=1300) and not w(own_kcal=1600)
