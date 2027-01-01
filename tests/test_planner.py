@@ -123,3 +123,10 @@ def test_only_haiku_is_used(day):
     here = Path(__file__).parent.parent; assert not [x for x in [*here.glob("planner/*.py"), *here.glob("evals/*.py"), here / "server.py"] if "claude-" in x.read_text().replace("claude-haiku-5-5", "")]
 def test_ai_is_told_which_meal_a_dish_suits(day):
     facts, _ = chat.gather("which breakfast has more protein than poha?", *day); assert facts["dishes_found"] and all("Breakfast" in d["good_for_meals"] for d in facts["dishes_found"] if "poha" not in d["name"].lower())
+def test_hidden_dish_gets_the_real_reason():
+    say = lambda q, **k: chat.reply(q, P(**k), *make_plan(P(**k))[:2])["text"]
+    assert "Aloo paratha is not in your list because it is tagged with: gluten" in say("aloo ka paratha", allergies=["Gluten"]) and "you chose vegetarian food" in say("fried surmai")
+def test_ai_may_name_a_hidden_dish_only_to_explain_it():
+    p = P(allergies=["Gluten"]); plan, t, _ = make_plan(p); f = Fake("Aloo paratha is hidden for you because it is tagged with gluten."); assert chat.reply("aloo ka paratha", p, plan, t, f)["how"] == "ai"
+    assert "Hyderabadi" not in json.dumps(chat.gather("dal with spinach", *day_args())[0].get("closest_but_hidden"))
+def day_args(): p = P(); plan, t, _ = make_plan(p); return p, plan, t
