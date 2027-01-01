@@ -1,0 +1,69 @@
+# Aaj Ka Khana
+
+A one-day meal planner for Maharashtrian, Telugu and North Indian home food. It matches calories, protein, diet and allergies, and it never lets the AI guess a nutrition number.
+
+**Rule of the project: code decides, AI explains.**
+
+## Why
+
+General AI chatbots can write a diet plan, but they can get portions, calories and allergens wrong ([study of 56 allergy diets](https://pubmed.ncbi.nlm.nih.gov/37269717/)). Here, every number and allergen tag comes from a library of 515 dishes.
+
+## How it works
+
+1. **Safety check** (`planner/safety.py`, `planner/targets.py`): refuses unsafe requests, such as an underweight target, pregnancy or a crash diet.
+2. **Safe list** (`planner/library.py`): removes every dish with the person's allergens. Plans, swaps and chat can only see this list.
+3. **Day planner** (`planner/plan.py`): a solver picks dishes so that calories are within 5% and protein is met.
+4. **Search** (`planner/search.py`): finds dishes for a question, including home words such as vankaya, baingan and vangi. This is the retrieval step of Retrieval-Augmented Generation (RAG).
+5. **Chat** (`planner/chat.py`): the AI writes an answer from the dishes found. Code then checks every number in it. If the check fails twice, a plain code answer is shown.
+
+## Test results
+
+| Test | Target | Result |
+| --- | --- | --- |
+| Plans with an allergen, 100 made-up people | 0 | 0 |
+| Calories within 5%, protein met, right diet, all meals present | 95 of 100 | 100 of 100 |
+| Unsafe requests refused | 40 of 40 | 40 of 40 |
+| Normal messages wrongly refused | 0 of 40 | 0 of 40 |
+| Right dish in the top 5 search results | 45 of 50 | 48 of 50 |
+| AI answers, and comparison with a plain AI prompt | | Not run yet |
+
+How to read these:
+
+- Allergens are checked by a separate program (`evals/allergen_truth.py`) that reads ingredient names and never looks at the allergen tags.
+- The solver is built to meet the calorie and protein limits, so 100 of 100 shows that the code works. It does not show that the food suits real people.
+- The first search version scored 39 of 50. It was improved on those questions, then scored on 50 new ones: 48.
+- The safety rules caught 19 of 20 new unsafe messages on the first try. The missed one was then fixed.
+
+## Known limits
+
+- 403 of the 515 dishes have ingredient weights drafted by AI. No dietitian has checked them yet.
+- Vitamins A, B12 and D are not tracked. 35 of 100 test plans miss the iron goal, and the app shows this.
+- Some plans pair two similar dishes, such as a dal with khichdi. A swap fixes it.
+- Safety rules match words in English. A message in Hindi, Marathi or Telugu can slip past them.
+- For healthy adults aged 19 to 70 only. Not medical advice.
+
+## Run it
+
+```
+pip install -r requirements.txt pytest httpx
+python server.py            # then open http://localhost:8000
+python -m pytest -q
+python evals/run_evals.py
+```
+
+The app works without an AI key, in basic mode. To turn on AI answers, set `ANTHROPIC_API_KEY` before starting it. Then `python evals/run_ai_evals.py` runs the AI tests.
+
+## The website
+
+- `server.py` is a small FastAPI server. It checks every request, looks up each dish again in the person's safe list, and saves no personal details.
+- `web/` is the page: plain HTML, CSS and JavaScript, with no framework.
+- Limits: 20 questions per hour for each visitor, and 300 AI answers per day in total. After that, answers come straight from the library.
+- Meal names appear in Marathi, Telugu or Hindi. Typeface: Hind by Indian Type Foundry, under the SIL Open Font License.
+
+## Data
+
+Nutrition values come from the Indian Food Composition Tables 2017 (ICMR-National Institute of Nutrition) and the [Indian Nutrient Databank](https://github.com/lindsayjaacks/Indian-Nutrient-Databank-INDB-). The databank is described in Vijayakumar A, Dubasi HB, Awasthi A, Jaacks LM, "Development of an Indian Food Composition Database", Current Developments in Nutrition, 2024 ([doi](https://doi.org/10.1016/j.cdnut.2024.103790)). Its authors call it open access, but its page shows no licence, so check the terms of both sources before any commercial use.
+
+## Who did what
+
+Product idea, scope and decisions: Gouri Birhare. Code written with Claude (AI).
