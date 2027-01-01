@@ -168,6 +168,6 @@ new ResizeObserver(stick).observe($("rail")); addEventListener("resize", stick);
   } catch (e) { refuse([].concat(e)); }
   call("/api/tests").then(r => {
     $("test-rows").replaceChildren(...r.rows.map(x => el("tr", {}, ...[x.test, x.target, x.result].map(t => el("td", { textContent: t })))));
-    $("test-date").textContent = `Last run: ${r.date}. All test people are made up. Search was improved on practice questions, then scored on 50 new ones.`;
+    $("test-date").textContent = `Last run: ${r.date}. All test people are made up. Search first scored 48 of 50 on new questions, and one missing word was added after that.`;
   }).catch(() => {});
 })();
