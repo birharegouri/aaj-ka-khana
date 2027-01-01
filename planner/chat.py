@@ -10,7 +10,7 @@ Without an API key, step 3 is skipped and the plain code answer is used.
 import json
 import re
 import time
-from .library import DIETS, _tags, TAGS, load, safe_dishes
+from .library import ALLERGIES, DIETS, _tags, TAGS, load, safe_dishes
 from .plan import NUTRIENTS, serving, swaps, totals
 from .safety import check
 from .search import ingredients_of, search
@@ -97,13 +97,13 @@ def _same(n, values):
 
 def wrong_numbers(answer, facts, message=""):
     """Numbers in the answer that are not in the facts. An empty list means the answer passed."""
-    text = re.sub(r"(?m)^\s*\d+[.)]\s", "", answer.replace(",", "")).lower()
+    text = re.sub(r"(?m)^\s*\d+[.)]\s", "", re.sub(r"(?<=\d),(?=\d{2,3}\b)", "", answer)).lower()     # 1,560 becomes 1560. Other commas stay, so "protein 5 g, carbs 47 g" is not read as "5 g carbs"
     num = r"(\d+(?:\.\d+)?)"
     known = [float(x) for x in re.findall(num, json.dumps(facts, ensure_ascii=False) + " " + message)]
     bad = [n for n in re.findall(num, text) if not _same(float(n), known)]
     for key, w in WORD.items():          # '12 g protein' must match a protein value, not any 12
         vals = []; _collect(facts, key, vals)
-        pats = [rf"{num}\s*k?cal"] if key == "kcal" else [rf"{num}\s*(?:mg|g|µg|mcg)\s*(?:of\s+)?{w}\b", rf"\b{w}\s*[:(]\s*{num}"]
+        pats = [rf"{num}\s*k?cal"] if key == "kcal" else [rf"{num}\s*(?:mg|g|µg|mcg)\s*(?:of\s+)?{w}\b", rf"\b{w}\s*[:(]\s*{num}", rf"(?:^|[,;:(|*\n]|\band)\s*{w}\s+{num}\s*(?:mg|g|µg|mcg)\b"]
         for pat in pats:
             bad += [n for n in re.findall(pat, text) if not _same(float(n), vals + [float(x) for x in re.findall(num, message)])]
     return sorted(set(bad))
@@ -114,7 +114,10 @@ def wrong_dishes(answer, allowed, facts):
     ok = json.dumps(facts.get("not_allowed", []) + facts.get("closest_but_hidden", [])).lower()
     d = load(); d = d[~d.dish_id.isin(allowed.dish_id)]
     safe = " | ".join(allowed.dish).lower()
-    return [n for n in _named(answer, d.dish) if n.lower() not in ok and n.lower().split(" (")[0] not in safe]
+    bad = [n for n in _named(answer, d.dish) if n.lower() not in ok and n.lower().split(" (")[0] not in safe]
+    words = {a.lower() for a in ALLERGIES}       # "tagged with milk" is a reason, "a glass of milk" is a dish
+    offered = lambda b: re.search(rf"\*\*{b}|\b{b} \(|(?:glass|cup|katori|bowl) of (?:\w+ )?{b}|\bdrink (?:\w+ )?{b}|\bhave (?:some )?{b}\b", answer.lower())
+    return [n for n in bad if (b := n.lower().split(" (")[0]) not in words or offered(b)]
 
 
 def plain_answer(facts):
