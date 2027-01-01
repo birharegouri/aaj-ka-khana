@@ -14,9 +14,27 @@
    "status": "Pass"
   },
   {
+   "test": "Egg in the plan when egg is chosen",
+   "target": "all",
+   "result": "90 of 90",
+   "status": "Pass"
+  },
+  {
+   "test": "Non-veg in the plan when non-veg is chosen",
+   "target": "all",
+   "result": "90 of 90",
+   "status": "Pass"
+  },
+  {
+   "test": "Your own calorie target met within 5%",
+   "target": "all",
+   "result": "120 of 120",
+   "status": "Pass"
+  },
+  {
    "test": "Swaps and search results with an allergen",
    "target": "0",
-   "result": "0 of 6725",
+   "result": "0 of 6796",
    "status": "Pass"
   },
   {

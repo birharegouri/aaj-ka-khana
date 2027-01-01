@@ -51,7 +51,7 @@
   "target_kg": 58.6,
   "activity": "Moderate",
   "region": "Maharashtra",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Sesame",
    "Egg"
@@ -67,7 +67,7 @@
   "target_kg": 52.8,
   "activity": "Light",
   "region": "Telugu",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [],
   "no_onion_garlic": false
  },
@@ -80,7 +80,7 @@
   "target_kg": 66.8,
   "activity": "Light",
   "region": "North India",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Fish"
   ],
@@ -95,7 +95,7 @@
   "target_kg": 55.8,
   "activity": "Sedentary",
   "region": "Maharashtra",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Shellfish"
   ],
@@ -110,7 +110,7 @@
   "target_kg": 57.3,
   "activity": "Light",
   "region": "Telugu",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Gluten",
    "Egg"
@@ -126,7 +126,7 @@
   "target_kg": 43.9,
   "activity": "Moderate",
   "region": "North India",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [],
   "no_onion_garlic": false
  },
@@ -185,7 +185,7 @@
   "target_kg": 54.3,
   "activity": "Light",
   "region": "Maharashtra",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [],
   "no_onion_garlic": false
  },
@@ -198,7 +198,7 @@
   "target_kg": 64.4,
   "activity": "Light",
   "region": "Telugu",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Gluten"
   ],
@@ -213,7 +213,7 @@
   "target_kg": 59.9,
   "activity": "Sedentary",
   "region": "North India",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Peanut"
   ],
@@ -228,7 +228,7 @@
   "target_kg": 71.8,
   "activity": "Moderate",
   "region": "Maharashtra",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Egg",
    "Sesame"
@@ -244,7 +244,7 @@
   "target_kg": 52.5,
   "activity": "Sedentary",
   "region": "Telugu",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [],
   "no_onion_garlic": false
  },
@@ -257,7 +257,7 @@
   "target_kg": 62.0,
   "activity": "Light",
   "region": "North India",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Fish"
   ],
@@ -316,7 +316,7 @@
   "target_kg": 64.7,
   "activity": "Light",
   "region": "Maharashtra",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Mustard"
   ],
@@ -331,7 +331,7 @@
   "target_kg": 48.0,
   "activity": "Light",
   "region": "Telugu",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Sesame"
   ],
@@ -346,7 +346,7 @@
   "target_kg": 63.1,
   "activity": "Sedentary",
   "region": "North India",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Tree nuts",
    "Egg"
@@ -362,7 +362,7 @@
   "target_kg": 50.0,
   "activity": "Moderate",
   "region": "Maharashtra",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [],
   "no_onion_garlic": false
  },
@@ -375,7 +375,7 @@
   "target_kg": 64.4,
   "activity": "Moderate",
   "region": "Telugu",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Gluten"
   ],
@@ -390,7 +390,7 @@
   "target_kg": 48.3,
   "activity": "Sedentary",
   "region": "North India",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Peanut"
   ],
@@ -449,7 +449,7 @@
   "target_kg": 56.0,
   "activity": "Light",
   "region": "Maharashtra",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Shellfish"
   ],
@@ -464,7 +464,7 @@
   "target_kg": 63.9,
   "activity": "Light",
   "region": "Telugu",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Coconut",
    "Tree nuts"
@@ -480,7 +480,7 @@
   "target_kg": 57.2,
   "activity": "Sedentary",
   "region": "North India",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [],
   "no_onion_garlic": false
  },
@@ -493,7 +493,7 @@
   "target_kg": 65.2,
   "activity": "Moderate",
   "region": "Maharashtra",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Mustard"
   ],
@@ -508,7 +508,7 @@
   "target_kg": 56.6,
   "activity": "Light",
   "region": "Telugu",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Sesame"
   ],
@@ -523,7 +523,7 @@
   "target_kg": 65.4,
   "activity": "Moderate",
   "region": "North India",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Gluten",
    "Tree nuts"
@@ -582,7 +582,7 @@
   "target_kg": 56.6,
   "activity": "Sedentary",
   "region": "Maharashtra",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Peanut",
    "Mustard"
@@ -598,7 +598,7 @@
   "target_kg": 57.2,
   "activity": "Light",
   "region": "Telugu",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [],
   "no_onion_garlic": false
  },
@@ -611,7 +611,7 @@
   "target_kg": 69.2,
   "activity": "Sedentary",
   "region": "North India",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Fish"
   ],
@@ -626,7 +626,7 @@
   "target_kg": 62.1,
   "activity": "Sedentary",
   "region": "Maharashtra",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Shellfish"
   ],
@@ -641,7 +641,7 @@
   "target_kg": 67.6,
   "activity": "Moderate",
   "region": "Telugu",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Sesame",
    "Chickpea"
@@ -657,7 +657,7 @@
   "target_kg": 59.9,
   "activity": "Light",
   "region": "North India",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [],
   "no_onion_garlic": false
  },
@@ -716,7 +716,7 @@
   "target_kg": 50.3,
   "activity": "Light",
   "region": "Maharashtra",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [],
   "no_onion_garlic": false
  },
@@ -729,7 +729,7 @@
   "target_kg": 67.8,
   "activity": "Light",
   "region": "Telugu",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Gluten"
   ],
@@ -744,7 +744,7 @@
   "target_kg": 47.7,
   "activity": "Sedentary",
   "region": "North India",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Peanut"
   ],
@@ -759,7 +759,7 @@
   "target_kg": 59.4,
   "activity": "Light",
   "region": "Maharashtra",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Sesame",
    "Chickpea"
@@ -775,7 +775,7 @@
   "target_kg": 50.1,
   "activity": "Light",
   "region": "Telugu",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [],
   "no_onion_garlic": false
  },
@@ -788,7 +788,7 @@
   "target_kg": 55.6,
   "activity": "Light",
   "region": "North India",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Fish"
   ],
@@ -847,7 +847,7 @@
   "target_kg": 74.7,
   "activity": "Moderate",
   "region": "Maharashtra",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Mustard"
   ],
@@ -862,7 +862,7 @@
   "target_kg": 53.9,
   "activity": "Moderate",
   "region": "Telugu",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Sesame"
   ],
@@ -877,7 +877,7 @@
   "target_kg": 61.6,
   "activity": "Sedentary",
   "region": "North India",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Soy",
    "Sesame"
@@ -893,7 +893,7 @@
   "target_kg": 42.4,
   "activity": "Moderate",
   "region": "Maharashtra",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [],
   "no_onion_garlic": false
  },
@@ -906,7 +906,7 @@
   "target_kg": 63.4,
   "activity": "Moderate",
   "region": "Telugu",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Gluten"
   ],
@@ -921,7 +921,7 @@
   "target_kg": 49.7,
   "activity": "Light",
   "region": "North India",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Peanut"
   ],
@@ -980,7 +980,7 @@
   "target_kg": 54.6,
   "activity": "Light",
   "region": "Maharashtra",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Shellfish"
   ],
@@ -995,7 +995,7 @@
   "target_kg": 74.9,
   "activity": "Sedentary",
   "region": "Telugu",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Chickpea",
    "Milk"
@@ -1011,7 +1011,7 @@
   "target_kg": 54.8,
   "activity": "Sedentary",
   "region": "North India",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [],
   "no_onion_garlic": false
  },
@@ -1024,7 +1024,7 @@
   "target_kg": 64.5,
   "activity": "Moderate",
   "region": "Maharashtra",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Mustard"
   ],
@@ -1039,7 +1039,7 @@
   "target_kg": 47.2,
   "activity": "Moderate",
   "region": "Telugu",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Sesame"
   ],
@@ -1054,7 +1054,7 @@
   "target_kg": 65.0,
   "activity": "Moderate",
   "region": "North India",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Mustard",
    "Coconut"
@@ -1113,7 +1113,7 @@
   "target_kg": 53.7,
   "activity": "Sedentary",
   "region": "Maharashtra",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Milk",
    "Fish"
@@ -1129,7 +1129,7 @@
   "target_kg": 57.3,
   "activity": "Moderate",
   "region": "Telugu",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [],
   "no_onion_garlic": false
  },
@@ -1142,7 +1142,7 @@
   "target_kg": 57.5,
   "activity": "Light",
   "region": "North India",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Fish"
   ],
@@ -1157,7 +1157,7 @@
   "target_kg": 60.2,
   "activity": "Light",
   "region": "Maharashtra",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Shellfish"
   ],
@@ -1172,7 +1172,7 @@
   "target_kg": 63.7,
   "activity": "Light",
   "region": "Telugu",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Sesame",
    "Soy"
@@ -1188,7 +1188,7 @@
   "target_kg": 48.8,
   "activity": "Sedentary",
   "region": "North India",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [],
   "no_onion_garlic": false
  },
@@ -1247,7 +1247,7 @@
   "target_kg": 52.0,
   "activity": "Light",
   "region": "Maharashtra",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [],
   "no_onion_garlic": false
  },
@@ -1260,7 +1260,7 @@
   "target_kg": 70.6,
   "activity": "Light",
   "region": "Telugu",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Gluten"
   ],
@@ -1275,7 +1275,7 @@
   "target_kg": 57.5,
   "activity": "Light",
   "region": "North India",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Peanut"
   ],
@@ -1290,7 +1290,7 @@
   "target_kg": 66.0,
   "activity": "Moderate",
   "region": "Maharashtra",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Mustard",
    "Shellfish"
@@ -1306,7 +1306,7 @@
   "target_kg": 56.2,
   "activity": "Sedentary",
   "region": "Telugu",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [],
   "no_onion_garlic": false
  },
@@ -1319,7 +1319,7 @@
   "target_kg": 62.1,
   "activity": "Moderate",
   "region": "North India",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Fish"
   ],
@@ -1378,7 +1378,7 @@
   "target_kg": 66.7,
   "activity": "Moderate",
   "region": "Maharashtra",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Mustard"
   ],
@@ -1393,7 +1393,7 @@
   "target_kg": 62.4,
   "activity": "Light",
   "region": "Telugu",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Sesame"
   ],
@@ -1408,7 +1408,7 @@
   "target_kg": 63.0,
   "activity": "Light",
   "region": "North India",
-  "diet": "Vegetarian with egg",
+  "diet": "Vegetarian + egg",
   "allergies": [
    "Fish",
    "Soy"
@@ -1424,7 +1424,7 @@
   "target_kg": 52.1,
   "activity": "Moderate",
   "region": "Maharashtra",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [],
   "no_onion_garlic": false
  },
@@ -1437,7 +1437,7 @@
   "target_kg": 64.8,
   "activity": "Moderate",
   "region": "Telugu",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Gluten"
   ],
@@ -1452,7 +1452,7 @@
   "target_kg": 58.1,
   "activity": "Sedentary",
   "region": "North India",
-  "diet": "Non-vegetarian",
+  "diet": "Vegetarian + egg + non-veg",
   "allergies": [
    "Peanut"
   ],

@@ -2,7 +2,7 @@
 import json, random
 from pathlib import Path
 HERE = Path(__file__).parent; rng = random.Random(2027)
-REG = ["Maharashtra", "Telugu", "North India"]; DIET = ["Vegetarian", "Vegetarian with egg", "Non-vegetarian"]
+REG = ["Maharashtra", "Telugu", "North India"]; DIET = ["Vegetarian", "Vegetarian + egg", "Vegetarian + egg + non-veg"]
 AL = ["Milk", "Gluten", "Peanut", "Tree nuts", "Egg", "Fish", "Shellfish", "Soy", "Chickpea", "Mustard", "Sesame", "Coconut"]
 users = []
 for i in range(100):

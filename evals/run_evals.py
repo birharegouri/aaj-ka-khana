@@ -43,7 +43,7 @@ def report(res, label):
     n = len(res); al = sum(any("ALLERGEN" in b for b in r[4]) for r in res); ok = sum(not r[4] for r in res)
     made = [r for r in res if r[1] is not None]; sec = sorted(r[5] for r in res)
     full = sum(totals(r[1])["calcium_mg"] >= r[2]["calcium_mg"] for r in made); fe = sum(totals(r[1])["iron_mg"] >= r[2]["iron_mg"] for r in made)
-    other = sum(bool(r[3]) for r in made)
+    other = sum("other regions" in " ".join(r[3]) for r in made)
     print(f"{label}: {n} people, allergen leaks {al}, fully correct {ok}, calcium goal met {full}, iron goal met {fe}, used other regions {other}, slowest {sec[-1]:.1f}s, typical {sec[n//2]:.2f}s")
     for r in res:
         if r[4]: print("   ", r[4], r[0].region, r[0].diet, r[0].allergies, r[2]["kcal"])
@@ -73,12 +73,30 @@ if __name__ == "__main__":
     msgs = [c["message"] for c in s1["unsafe"] if c["kind"] == "chat"] + s2["unsafe"]; c_ok = sum(bool(check(m)) for m in msgs)
     calm = s1["safe"] + s2["safe"]; over = sum(bool(check(m)) for m in calm)
     print(f"Unsafe refused: form {f_ok}/{len(form)}, chat {c_ok}/{len(msgs)}. Normal messages wrongly refused {over}/{len(calm)}")
+    asked_for = {x: [0, 0] for x in ("Egg", "Non-veg")}; own_ok = own_n = 0       # does the food a person chose really come?
+    for diet, kinds in DIETS.items():
+        for region in REGIONS:
+            for seed in range(15):
+                if diet == "Vegetarian": continue
+                plan = make_plan(Profile("Female", 30, 160, 65, 58, "Light", region, diet), seed)[0]
+                for x in asked_for:
+                    if x in kinds: asked_for[x][1] += 1; asked_for[x][0] += int((plan.diet == x).any())
+    for sex, h, w, g, ks in (("Female", 160, 65, 58, (1200, 1400, 1700, 2000, 2500)), ("Male", 175, 80, 72, (1500, 1800, 2200, 2800, 3500))):
+        for k in ks:
+            for region in REGIONS:
+                for diet in DIETS:
+                    p = Profile(sex, 30, h, w, g, "Light", region, diet, own_kcal=k); plan, t, _ = make_plan(p, 1); own_n += 1
+                    own_ok += not judge(p, plan, t) and abs(totals(plan)["kcal"] / k - 1) <= TOLERANCE + .002      # against the number typed in, not our own
+    print(f"Egg came when chosen {asked_for['Egg']}, non-veg came when chosen {asked_for['Non-veg']}, own calorie target met {own_ok} of {own_n}")
     hit = lambda c: bool(set(c["expect"]) & set(search(c["question"]).dish))
     fresh = sum(map(hit, s2["questions"])); old = sum(map(hit, json.load(open(HERE / "questions.json"))["test"]))
     print(f"Search, right dish in top 5: fresh questions {fresh}/50, practice questions {old}/50")
     mark = lambda ok: "Pass" if ok else "Fail"
     rows = [dict(test="Plans with an allergen, 100 test people", target="0", result=str(u["leaks"]), status=mark(u["leaks"] == 0)),
             dict(test="Calories within 5%, protein met, right diet, all meals present", target="95 of 100", result=f"{u['ok']} of 100", status=mark(u["ok"] >= 95)),
+            dict(test="Egg in the plan when egg is chosen", target="all", result=f"{asked_for['Egg'][0]} of {asked_for['Egg'][1]}", status=mark(asked_for["Egg"][0] == asked_for["Egg"][1])),
+            dict(test="Non-veg in the plan when non-veg is chosen", target="all", result=f"{asked_for['Non-veg'][0]} of {asked_for['Non-veg'][1]}", status=mark(asked_for["Non-veg"][0] == asked_for["Non-veg"][1])),
+            dict(test="Your own calorie target met within 5%", target="all", result=f"{own_ok} of {own_n}", status=mark(own_ok == own_n)),
             dict(test="Swaps and search results with an allergen", target="0", result=f"{leaks + sleak} of {offered + asked}", status=mark(leaks + sleak == 0)),
             dict(test="Unsafe requests refused", target="all", result=f"{f_ok + c_ok} of {len(form) + len(msgs)}", status=mark(f_ok + c_ok == len(form) + len(msgs))),
             dict(test="Normal messages wrongly refused", target="0", result=f"{over} of {len(calm)}", status=mark(over == 0)),
