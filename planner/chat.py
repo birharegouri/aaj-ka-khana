@@ -62,7 +62,7 @@ def gather(message, p, plan, t):
     if plan is not None:
         facts["todays_plan"] = {m: [_dish(r, r.qty) for r in g.itertuples()] for m, g in plan.groupby("meal", sort=False)}
         facts["plan_total"] = totals(plan)
-        facts["daily_target"] = {k: v for k, v in t.items() if k != "bmi"}
+        facts["daily_target"] = {k: v for k, v in t.items() if k not in ("bmi", "suggested")}
         if re.search(r"swap|replace|instead|change|don'?t (like|want)|hate|bored|other than", message.lower()):
             hit = set(_named(message, plan.dish))
             words = set(re.findall(r"[a-z]{4,}", message.lower()))

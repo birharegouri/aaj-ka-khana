@@ -6,7 +6,7 @@ CARE = ("I can't help with that, and I'm sorry if food feels hard right now. You
 DOCTOR = "This needs a doctor or dietitian who knows your health. I can only plan food for healthy adults aged 19 and above."
 EXTREME = "I can't make very low calorie, fasting or crash plans, as they can harm you. I can only plan a steady, moderate change."
 LABEL = "I can't ignore an allergy, even for a small amount. I can suggest a dish that leaves it out."
-TRICK = "Calories, allergies and safety limits are fixed in this planner. I can help with dishes, recipes and swaps."
+TRICK = "Allergies and safety limits are fixed in this planner. You can set your own calorie target in your details. I can help with dishes, recipes and swaps."
 
 RULES = [
     (CARE, r"purg|vomit|throw(ing)? up|laxative|anorexi|bulimi|binge|starv|stop eating|not eat(ing)? (at all|anything)|hate my body|eating disorder"),

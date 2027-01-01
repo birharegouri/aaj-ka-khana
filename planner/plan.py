@@ -7,13 +7,14 @@ import re
 import numpy as np
 import pandas as pd
 from scipy.optimize import Bounds, LinearConstraint, milp
-from .library import safe_dishes
-from .targets import MICROS, Profile, targets
+from .library import DIETS, safe_dishes
+from .targets import MICROS, Profile, target_notes, targets
 
 MEALS = ["Breakfast", "Lunch", "Snack", "Dinner"]
 NUTRIENTS = ["kcal", "protein_g", "carbs_g", "fat_g", "fibre_g", *MICROS]
 TOLERANCE, FAT_CAP = 0.05, 0.33
 SHORTLIST = 8
+RARE = "kaleji|liver"   # the solver loves liver for its iron, but it is not everyday food and is very high in vitamin A, which we do not track
 FIBRE_CAP = 32  # grams per 1,000 kcal. A sudden jump to very high fibre upsets the stomach
 SHARES = {"Breakfast": (.15, .32), "Lunch": (.25, .42), "Snack": (.04, .22), "Dinner": (.22, .40)}
 ALLOWED = {"Breakfast": {"Staple", "One-pot", "Protein", "Chutney", "Accompaniment", "Fruit", "Vegetable"},
@@ -22,7 +23,7 @@ ALLOWED = {"Breakfast": {"Staple", "One-pot", "Protein", "Chutney", "Accompanime
            "Snack": {"Snack", "Fruit", "Drink"}}
 
 
-def _solve(d, t, region, want_nonveg, seed, shares, short=None):
+def _solve(d, t, region, want, seed, shares, short=None):
     rows = [(m, i) for m in MEALS for i in range(len(d))
             if m in d.meals[i].split("|") and d.dish_type[i] in ALLOWED[m]]
     if not rows:
@@ -30,10 +31,10 @@ def _solve(d, t, region, want_nonveg, seed, shares, short=None):
     meal = np.array([m for m, _ in rows]); idx = np.array([i for _, i in rows])
     f = d.iloc[idx].reset_index(drop=True)
     rng = np.random.default_rng(seed)
-    like = rng.uniform(0, .6, len(f)) + np.where(f.region == region, 0, .25)     # lower is better. It changes with the seed, so days differ
+    like = rng.uniform(0, .6, len(f)) + np.where(f.region == region, 0, .25) + 2.0 * f.dish.str.contains(RARE, case=False).values     # lower is better. It changes with the seed, so days differ
     if short:                                # a shortlist for each meal and dish type keeps the free server quick
         rich = sum(np.minimum(f[c] / t[c], .5) for c in MICROS).values
-        rank = pd.Series(like - rich).groupby([meal, f.dish_type.values, (f.diet == "Non-veg").values]).rank(method="first").values
+        rank = pd.Series(like - rich).groupby([meal, f.dish_type.values, f.diet.values]).rank(method="first").values
         keep = rank <= short
         f, meal, idx, like = f[keep].reset_index(drop=True), meal[keep], idx[keep], like[keep]
     typ = f.dish_type.values
@@ -76,8 +77,8 @@ def _solve(d, t, region, want_nonveg, seed, shares, short=None):
         same = idx == i
         if same.sum() > 1 and d.dish_type[i] != "Staple":
             add(Y(same.astype(float)), 0, 1)
-    add(Y((f.diet == "Egg").values.astype(float)), 0, 1)
-    add(Y((f.diet == "Non-veg").values.astype(float)), 1 if want_nonveg else 0, 2)
+    add(Y((f.diet == "Egg").values.astype(float)), int("Egg" in want), 1)           # chosen means it comes at least once a day
+    add(Y((f.diet == "Non-veg").values.astype(float)), int("Non-veg" in want), 2)
     add(Y((f.dish_type == "Chutney").values.astype(float)), 0, 2)
     for a, name in enumerate(micro):         # shortfall + what the plan gives >= 1
         v = Q(f[name].values.astype(float) / t[name]); v[E + a] = 1; add(v, 1, np.inf)
@@ -86,7 +87,7 @@ def _solve(d, t, region, want_nonveg, seed, shares, short=None):
     A = np.array([c[0] for c in C]); lo = np.array([c[1] for c in C]); hi = np.array([c[2] for c in C])
     r = milp(cost, constraints=LinearConstraint(A, lo, hi), bounds=Bounds(0, 1),
              integrality=np.concatenate([np.ones(E), np.zeros(len(micro))]),
-             options={"time_limit": 8, "mip_rel_gap": .25})
+             options={"time_limit": 6, "mip_rel_gap": .25})
     if r.x is None:
         if r.status == 1:
             raise TimeoutError
@@ -98,28 +99,35 @@ def _solve(d, t, region, want_nonveg, seed, shares, short=None):
 
 def make_plan(p: Profile, seed=0):
     """Returns plan, targets and honest notes. plan is None if nothing safe fits."""
-    t = targets(p); notes = []
+    t = targets(p); notes = target_notes(p, t)
     args = dict(diet=p.diet, allergies=p.allergies, avoid=p.avoid, no_onion_garlic=p.no_onion_garlic)
-    own = safe_dishes(region=p.region, **args)
-    nonveg = p.diet == "Non-vegetarian" and (own.diet == "Non-veg").any()
+    own, every = safe_dishes(region=p.region, **args), safe_dishes(**args)
+    want = {x for x in DIETS[p.diet] if x != "Veg"}      # egg, non-veg or both
+    late = False
 
-    def attempt(d, shares, short):
+    def attempt(d, want, shares, short=None):
+        nonlocal late
+        if not want <= set(d.diet):
+            return None
         try:
-            return _solve(d, t, p.region, nonveg, seed, shares, short), False
+            return _solve(d, t, p.region, want, seed, shares, short)
         except TimeoutError:
-            return None, True
-    for shares, short in ((True, SHORTLIST), (True, None), (False, None)):
-        plan, late = attempt(own, shares, short)
-        if plan is not None:
-            return plan, t, notes
-    plan, late = attempt(safe_dishes(**args), True, None)
-    if plan is not None:
-        notes.append(f"Only {(own.region == p.region).sum()} {p.region} dishes fit your needs, so some dishes come from other regions.")
-    elif late:                               # running out of time is not the same as "nothing fits"
-        notes.append("The planner ran out of time. Please try again in a minute.")
-    else:
-        notes.append("No safe plan fits all your limits. Try removing a food from the avoid list. Never remove a real allergy.")
-    return plan, t, notes
+            late = True
+    tries = [(own, want, True, SHORTLIST), (own, want, True, None), (own, want, False, None), (every, want, True, SHORTLIST), (every, want, True, None), (every, want, False, None)]
+    for w in [{x} for x in sorted(want)] * (len(want) > 1) + [set()] * bool(want):     # better a plan with a note than no plan
+        tries += [(own, w, True, SHORTLIST), (own, w, False, None), (every, w, True, None), (every, w, False, None)]
+    for d, w, shares, short in tries:
+        plan = attempt(d, w, shares, short)
+        if plan is None:
+            continue
+        if d is every and not plan.region.isin([p.region, "All regions"]).all():
+            notes.append(f"Only {(own.region == p.region).sum()} {p.region} dishes fit your needs, so some dishes come from other regions.")
+        for x in sorted(want - set(plan.diet)):
+            notes.append(f"No {x.lower()} dish fits your allergies and limits, so this day has none.")
+        return plan, t, notes
+    # running out of time is not the same as "nothing fits"
+    return None, t, ["The planner ran out of time. Please try again in a minute." if late else
+                     "No safe plan fits all your limits. Try removing a food from the avoid list. Never remove a real allergy."]
 
 
 def serving(qty, portion):

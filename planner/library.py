@@ -5,7 +5,7 @@ import pandas as pd
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 REGIONS = ["Maharashtra", "Telugu", "North India"]
-DIETS = {"Vegetarian": ["Veg"], "Vegetarian with egg": ["Veg", "Egg"], "Non-vegetarian": ["Veg", "Egg", "Non-veg"]}
+DIETS = {"Vegetarian": ["Veg"], "Vegetarian + egg": ["Veg", "Egg"], "Vegetarian + non-veg": ["Veg", "Non-veg"], "Vegetarian + egg + non-veg": ["Veg", "Egg", "Non-veg"]}
 ALLERGIES = ["Milk", "Gluten", "Peanut", "Tree nuts", "Egg", "Fish", "Shellfish", "Soy", "Chickpea", "Mustard", "Sesame", "Coconut"]
 # One choice on screen can cover more than one tag in the library.
 TAGS = {"Gluten": {"Gluten", "Hing"}, "Shellfish": {"Crustacean", "Shellfish (mollusc)"}}
@@ -38,6 +38,8 @@ def safe_dishes(diet, allergies=(), avoid=(), no_onion_garlic=False, region=None
         raise ValueError(f"Unknown allergy: {sorted(unknown)}")
     d = load()
     d = d[d.diet.isin(DIETS[diet])]
+    if "Egg" not in DIETS[diet]:             # a chicken dish made with egg is not for someone who skips egg
+        d = d[~d.allergens.str.split("|").map(lambda a: "Egg" in a)]
     blocked = set().union(*[TAGS.get(a, {a}) for a in allergies]) if allergies else set()
     if blocked:
         d = d[[not (_tags(r) & blocked) for r in d.itertuples()]]

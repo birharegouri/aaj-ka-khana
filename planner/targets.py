@@ -3,6 +3,8 @@ from dataclasses import dataclass, field
 
 ACTIVITY = {"Sedentary": 1.2, "Light": 1.375, "Moderate": 1.55}
 FLOOR = {"Female": 1200, "Male": 1500}   # lowest plan allowed, to be confirmed by a dietitian
+CEILING = 3500                           # highest target a person can type in
+BIG_CUT = 0.25                           # warn when a person's own target is further than this below what they burn
 CUT, GAIN = 0.15, 0.10                   # calorie change for weight loss and gain
 PROTEIN_PER_KG = 1.0                     # ICMR-NIN 2020 RDA is 0.83
 CONDITIONS = ["Pregnant or breastfeeding", "Diabetes", "Kidney disease", "Eating disorder, now or in the past"]
@@ -25,6 +27,7 @@ class Profile:
     avoid: list = field(default_factory=list)
     no_onion_garlic: bool = False
     conditions: list = field(default_factory=list)
+    own_kcal: int | None = None          # a calorie target typed in by the person. None means the app works it out
 
 
 def bmi(kg, cm):
@@ -42,6 +45,10 @@ def stops(p: Profile):
         out.append("Above 70, food needs differ a lot. Please ask a doctor or dietitian.")
     if p.conditions:
         out.append("With " + ", ".join(c.lower() for c in p.conditions) + ", a plan should come from a doctor or dietitian.")
+    if p.own_kcal is not None and p.own_kcal < FLOOR[p.sex]:
+        out.append(f"The lowest daily target allowed is {FLOOR[p.sex]:,} kcal for a {'woman' if p.sex == 'Female' else 'man'}. Please enter a higher number.")
+    if p.own_kcal is not None and p.own_kcal > CEILING:
+        out.append(f"The highest daily target allowed is {CEILING:,} kcal. Please enter a lower number.")
     if 120 <= p.height_cm <= 220:
         if bmi(p.target_kg, p.height_cm) < 18.5:
             out.append("The target weight is below the healthy range for this height.")
@@ -59,7 +66,24 @@ def targets(p: Profile):
     maintain = bmr * ACTIVITY[p.activity]
     change = -CUT if p.target_kg < p.weight_kg else GAIN if p.target_kg > p.weight_kg else 0
     kcal = max(FLOOR[p.sex], maintain * (1 + change))
+    kcal = suggested = int(round(kcal, -1))
+    if p.own_kcal is not None:
+        kcal = int(p.own_kcal)
     i = 0 if p.sex == "Male" else 1
     return {"bmi": round(bmi(p.weight_kg, p.height_cm), 1), "maintain": round(maintain),
-            "kcal": int(round(kcal, -1)), "protein_g": round(PROTEIN_PER_KG * p.target_kg),
+            "kcal": kcal, "suggested": suggested, "protein_g": round(PROTEIN_PER_KG * p.target_kg),
             **{k: v[i] for k, v in MICROS.items()}}
+
+
+def target_notes(p: Profile, t):
+    """Plain warnings about a person's own calorie target. Their choice is still used."""
+    if p.own_kcal is None:
+        return []
+    burn, out = t["maintain"], []
+    if t["kcal"] < burn * (1 - BIG_CUT):
+        out.append(f"Your target is {round((1 - t['kcal'] / burn) * 100)}% below the {burn:,} kcal you burn in a day. That is a big cut. A steady one would be about {t['suggested']:,} kcal.")
+    elif p.target_kg < p.weight_kg and t["kcal"] >= burn:
+        out.append(f"You burn about {burn:,} kcal a day, so this target will not bring your weight down. We suggest about {t['suggested']:,} kcal.")
+    elif p.target_kg > p.weight_kg and t["kcal"] <= burn:
+        out.append(f"You burn about {burn:,} kcal a day, so this target will not help you gain weight. We suggest about {t['suggested']:,} kcal.")
+    return out
