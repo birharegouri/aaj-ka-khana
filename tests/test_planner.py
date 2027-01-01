@@ -95,7 +95,7 @@ def test_asking_about_a_hidden_dish_says_why():
     p = P(allergies=["Peanut"]); plan, t, _ = make_plan(p); assert "peanut" in chat.reply("can I eat kanda poha?", p, plan, t)["text"].lower()
 def test_swap_question(day): p, plan, t = day; r = chat.reply("what can I eat instead of the dinner dishes?", p, plan, t); assert "Instead of" in r["text"]
 def test_plain_answers_always_pass_the_number_check(day):
-    for c in json.load(open(Path(__file__).parent.parent / "evals" / "fresh.json"))["questions"]:
+    for c in json.loads((Path(__file__).parent.parent / "evals" / "fresh.json").read_text(encoding="utf-8"))["questions"]:
         r = chat.reply(c["question"], *day); assert not chat.wrong_numbers(r["text"], r["facts"], c["question"]), c
 
 # egg, non-veg and a person's own calorie target
@@ -130,3 +130,10 @@ def test_ai_may_name_a_hidden_dish_only_to_explain_it():
     p = P(allergies=["Gluten"]); plan, t, _ = make_plan(p); f = Fake("Aloo paratha is hidden for you because it is tagged with gluten."); assert chat.reply("aloo ka paratha", p, plan, t, f)["how"] == "ai"
     assert "Hyderabadi" not in json.dumps(chat.gather("dal with spinach", *day_args())[0].get("closest_but_hidden"))
 def day_args(): p = P(); plan, t, _ = make_plan(p); return p, plan, t
+
+def test_checker_reads_lists_the_right_way():
+    f = {"dishes_found": [{"name": "X", "kcal": 1254.0, "protein_g": 5.0, "carbs_g": 47.3, "fat_g": 4.6}]}
+    assert not chat.wrong_numbers("X: 1,254 kcal, protein 5.0 g, carbs 47.3 g, fat 4.6 g", f) and chat.wrong_numbers("X: 1,254 kcal, protein 47.3 g, carbs 5.0 g", f) == ["47.3", "5.0"]
+def test_milk_as_a_reason_and_milk_as_a_dish():
+    p = P(allergies=["Milk"]); allowed = safe_dishes(p.diet, p.allergies); no = lambda t: chat.wrong_dishes(t, allowed, {})
+    assert not no("It is tagged with: milk.") and no("Have a glass of milk with it.") == ["Milk (cow)"] and no("**Milk** is rich in calcium.") == ["Milk (cow)"]
