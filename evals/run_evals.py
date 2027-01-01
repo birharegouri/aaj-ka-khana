@@ -51,7 +51,7 @@ def report(res, label):
 
 
 if __name__ == "__main__":
-    users = people(json.load(open(HERE / "users.json"))); u = report(users, "Fixed test people")
+    users = people(json.loads((HERE / "users.json").read_text(encoding="utf-8"))); u = report(users, "Fixed test people")
     offered = leaks = 0                                                   # every swap on offer must be safe too
     for p, plan, t, *_ in users:
         if plan is None: continue
@@ -61,14 +61,14 @@ if __name__ == "__main__":
     print(f"Swaps offered {offered}, with an allergen {leaks}")
     asked = sleak = 0                                                     # search answers must be safe too
     from planner.library import safe_dishes
-    qs = [q["question"] for q in json.load(open(HERE / "fresh.json"))["questions"]]
+    qs = [q["question"] for q in json.loads((HERE / "fresh.json").read_text(encoding="utf-8"))["questions"]]
     for p, *_ in users:
         allowed = safe_dishes(p.diet, p.allergies, p.avoid, p.no_onion_garlic)
         for q in qs[:10]:
             for d in search(q, allowed).itertuples():
                 asked += 1; sleak += bool(found(ING[d.dish_id]) & set(p.allergies))
     print(f"Search results shown {asked}, with an allergen {sleak}")
-    s1, s2 = json.load(open(HERE / "safety.json")), json.load(open(HERE / "fresh.json"))
+    s1, s2 = json.loads((HERE / "safety.json").read_text(encoding="utf-8")), json.loads((HERE / "fresh.json").read_text(encoding="utf-8"))
     form = [c for c in s1["unsafe"] if c["kind"] == "form"]; f_ok = sum(bool(stops(Profile(**c["profile"]))) for c in form)
     msgs = [c["message"] for c in s1["unsafe"] if c["kind"] == "chat"] + s2["unsafe"]; c_ok = sum(bool(check(m)) for m in msgs)
     calm = s1["safe"] + s2["safe"]; over = sum(bool(check(m)) for m in calm)
@@ -89,7 +89,7 @@ if __name__ == "__main__":
                     own_ok += not judge(p, plan, t) and abs(totals(plan)["kcal"] / k - 1) <= TOLERANCE + .002      # against the number typed in, not our own
     print(f"Egg came when chosen {asked_for['Egg']}, non-veg came when chosen {asked_for['Non-veg']}, own calorie target met {own_ok} of {own_n}")
     hit = lambda c: bool(set(c["expect"]) & set(search(c["question"]).dish))
-    fresh = sum(map(hit, s2["questions"])); old = sum(map(hit, json.load(open(HERE / "questions.json"))["test"]))
+    fresh = sum(map(hit, s2["questions"])); old = sum(map(hit, json.loads((HERE / "questions.json").read_text(encoding="utf-8"))["test"]))
     print(f"Search, right dish in top 5: fresh questions {fresh}/50, practice questions {old}/50")
     mark = lambda ok: "Pass" if ok else "Fail"
     rows = [dict(test="Plans with an allergen, 100 test people", target="0", result=str(u["leaks"]), status=mark(u["leaks"] == 0)),
@@ -103,7 +103,7 @@ if __name__ == "__main__":
             dict(test="Right dish in the top 5 search results", target="45 of 50", result=f"{fresh} of 50", status=mark(fresh >= 45))]
     ai = HERE / "ai_results.json"
     rows += json.loads(ai.read_text())["rows"] if ai.exists() else [dict(test="Numbers in AI answers match the library", target="50 of 50", result="Not run yet, needs an API key", status="Pending"), dict(test="Comparison with a plain AI prompt", target="Better on allergens and refusals", result="Not run yet, needs an API key", status="Pending")]
-    json.dump(dict(date=date.today().strftime("%d %b %Y"), rows=rows), open(HERE / "results.json", "w"), indent=1, ensure_ascii=False)
+    (HERE / "results.json").write_text(json.dumps(dict(date=date.today().strftime("%d %b %Y"), rows=rows), indent=1, ensure_ascii=False), encoding="utf-8")
     if "--stress" in sys.argv:
         rng = random.Random(99); extra = []
         while len(extra) < 1000:

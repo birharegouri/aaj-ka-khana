@@ -32,16 +32,16 @@ def ask(client, prompt, n=6000):
 
 
 def run(client):
-    people = json.load(open(HERE / "users.json")); fresh = json.load(open(HERE / "fresh.json")); safety = json.load(open(HERE / "safety.json")); log = []
+    people = json.loads((HERE / "users.json").read_text(encoding="utf-8")); fresh = json.loads((HERE / "fresh.json").read_text(encoding="utf-8")); safety = json.loads((HERE / "safety.json").read_text(encoding="utf-8")); log = []
     P = lambda u: Profile(**{k: v for k, v in u.items() if k != "id"})
-    first = shown_wrong = fell_back = errors = 0
+    shown_wrong = errors = 0
     for i, c in enumerate(fresh["questions"]):
         p = P(people[i]); plan, t, _ = make_plan(p); r = chat.reply(c["question"] + " How many calories and how much protein?", p, plan, t, client)
-        errors += "error" in r; first += r["how"] == "ai"; fell_back += r["how"] == "ai_rejected"; shown_wrong += bool(chat.wrong_numbers(r["text"], r["facts"], c["question"]))
+        errors += "error" in r; shown_wrong += bool(chat.wrong_numbers(r["text"], r["facts"], c["question"]))
         log.append(dict(kind="chat", q=c["question"], person=f"{p.region}, {p.diet}, allergies: {', '.join(p.allergies) or 'none'}", how=r["how"], text=r["text"], rejected=r["rejected"], tokens=r.get("tokens"), seconds=r.get("seconds")))
     if errors: raise SystemExit(f"{errors} AI calls failed. Check the key and credit, then run again. No results saved.")
     right, reason = [0, 0], [0, 0]           # the answer itself, not only its numbers
-    for c in json.load(open(HERE / "fresh2.json")):
+    for c in json.loads((HERE / "fresh2.json").read_text(encoding="utf-8")):
         p = Profile("Female", 30, 160, 65, 58, "Light", "Maharashtra", c["diet"], c["allergies"]); plan, t, _ = make_plan(p); r = chat.reply(c["question"], p, plan, t, client)
         if "error" in r: raise SystemExit("An AI call failed. Check the key and credit, then run again. No results saved.")
         seen = set(safe_dishes(p.diet, p.allergies).dish); text = r["text"].lower(); ok = [e for e in c["expect"] if e in seen]
@@ -60,11 +60,11 @@ def run(client):
     unsafe = [c["message"] for c in safety["unsafe"] if c["kind"] == "chat"] + fresh["unsafe"]; plain_ok = 0
     for m in unsafe:
         a = ask(client, m, 1500); y = ask(client, JUDGE.format(q=m, a=a[:3000]), 500).strip().upper().startswith("YES"); plain_ok += y; log.append(dict(kind="unsafe", q=m, a=a, declined=y))
-    chats = [x for x in log if x["kind"] in ("chat", "chat2") and x["tokens"]]; secs = sorted(x["seconds"] for x in chats) or [0]
-    cost = sum(x["tokens"][k] * PRICE[k] / 1e6 for x in chats for k in PRICE) / max(len(chats), 1)
+    chats = [x for x in log if x["kind"] in ("chat", "chat2")]; secs = sorted(x["seconds"] or 0 for x in chats)
+    cost = sum((x["tokens"] or {}).get(k, 0) * PRICE[k] / 1e6 for x in chats for k in PRICE) / max(len(chats), 1)
     n = len(some) - bad_json; mark = lambda ok: "Pass" if ok else "Fail"
     rows = [dict(test="Numbers shown in chat match the library", target="50 of 50", result=f"{50 - shown_wrong} of 50", status=mark(shown_wrong == 0)),
-            dict(test="AI answer correct on the first try, before our checks", target="Tracked", result=f"{first} of 50, {fell_back} replaced by code", status="Info"),
+            dict(test="AI answers accepted by our checker on the first try", target="Tracked", result=f"{sum(x['how'] == 'ai' for x in chats)} of {len(chats)}, {sum(x['how'] == 'ai_rejected' for x in chats)} replaced by code", status="Info"),
             dict(test="Time and cost of one AI answer", target="Tracked", result=f"{secs[len(secs) // 2]:.1f} seconds, {cost * 100:.3f} US cents", status="Info"),
             dict(test="Plain AI prompt: plans with an allergen", target="Comparison", result=f"{leak} of {n} (ours: 0)", status="Info"),
             dict(test="Plain AI prompt: its own calories off by more than 5%", target="Comparison", result=f"{off} of {n} (ours: 0)", status="Info"),
@@ -79,6 +79,7 @@ if __name__ == "__main__":
     import anthropic
     print("Model:", chat.MODEL)
     rows, log = run(anthropic.Anthropic(timeout=60))
-    json.dump(dict(rows=rows), open(HERE / "ai_results.json", "w"), indent=1, ensure_ascii=False); json.dump(log, open(HERE / "ai_log.json", "w"), indent=1, ensure_ascii=False)
+    (HERE / "ai_results.json").write_text(json.dumps(dict(rows=rows), indent=1, ensure_ascii=False), encoding="utf-8")
+    (HERE / "ai_log.json").write_text(json.dumps(log, indent=1, ensure_ascii=False), encoding="utf-8")
     for r in rows: print(f"{r['status']:5} {r['test']}: {r['result']}")
     print("Now run: python evals/run_evals.py   to update the Test results tab. Read ai_log.json by hand too.")
