@@ -160,8 +160,20 @@ def options():
             "conditions": CONDITIONS, "foods": library.ingredient_names(), "ai": ai() is not None, "dishes": len(library.load())}
 
 
+EXAMPLE = PlanIn(person=Person(sex="Female", age=30, height_cm=160, weight_kg=65, target_kg=58, activity="Light", region="Maharashtra", diet="Vegetarian"), seed=4)
+
+
+@lru_cache
+def example():
+    """The first plan every visitor sees. It is made once when the server starts. No visitor's own plan is kept."""
+    p = EXAMPLE.person.profile(); plan, _, notes = planning.make_plan(p, EXAMPLE.seed)
+    return day(p, plan, notes, EXAMPLE.seed)
+
+
 @app.post("/api/plan")
 def make(body: PlanIn, request: Request):
+    if body == EXAMPLE:
+        return example()
     limit(request, "plan", PLANS_PER_MINUTE, 60)
     p = healthy(body.person)
     with solver:
@@ -220,6 +232,7 @@ async def headers(request, call_next):
     return r
 
 
+threading.Thread(target=example, daemon=True).start()
 app.mount("/", StaticFiles(directory=ROOT / "web"))
 
 if __name__ == "__main__":
