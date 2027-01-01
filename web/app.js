@@ -5,7 +5,7 @@ const say = (n, unit) => `${Math.round(n).toLocaleString("en-IN")} ${unit}`;
 const NUTRIENTS = [["Calories", "kcal", "kcal"], ["Protein", "protein_g", "g"], ["Carbohydrates", "carbs_g", "g"], ["Fat", "fat_g", "g"], ["Fibre", "fibre_g", "g"], ["Iron", "iron_mg", "mg"],
   ["Calcium", "calcium_mg", "mg"], ["Zinc", "zinc_mg", "mg"], ["Magnesium", "magnesium_mg", "mg"], ["Folate", "folate_ug", "µg"], ["Vitamin C", "vitamin_c_mg", "mg"]];
 const LIMITS = { age: [10, 100, "age"], height_cm: [100, 230, "height"], weight_kg: [25, 260, "weight"], target_kg: [25, 260, "target weight"] };
-let avoid = [], foods = [], day = null, person = null, seed = 5, turn = 0, timer = 0, mine = false, history = [];
+let avoid = [], foods = [], day = null, person = null, seed = 4, turn = 0, timer = 0, mine = false, history = [];
 
 async function call(path, body) {
   let r;
