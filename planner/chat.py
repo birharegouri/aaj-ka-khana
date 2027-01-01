@@ -10,7 +10,7 @@ Without an API key, step 3 is skipped and the plain code answer is used.
 import json
 import re
 import time
-from .library import _tags, TAGS, load, safe_dishes
+from .library import DIETS, _tags, TAGS, load, safe_dishes
 from .plan import NUTRIENTS, serving, swaps, totals
 from .safety import check
 from .search import ingredients_of, search
@@ -21,6 +21,7 @@ UNITS = {"kcal": "kcal", "protein_g": "g protein", "carbs_g": "g carbs", "fat_g"
 SYSTEM = """You explain meals in a planner for Indian home food. Use simple English and at most 120 words.
 Rules:
 - Use only the FACTS given. If the answer is not there, say you don't have it in the library.
+- closest_but_hidden lists library dishes removed for this person. If the person asked for one of them, never say the library doesn't have it. Name it, give the reason in the same words, give no recipe or numbers for it, then suggest a close dish from dishes_found. If they asked for something else, ignore this list.
 - Copy numbers exactly as they are in FACTS. Never add, multiply, estimate or convert numbers.
 - Suggest only dishes listed in FACTS, with their exact names. If a meal is asked for, such as breakfast, suggest only dishes with that meal in good_for_meals.
 - Never give medical advice. Never say a dish is safe for an allergy. Say it is not tagged with that allergen, and packets should be checked.
@@ -50,7 +51,13 @@ def hidden_note(message, allowed):
 
 def why_hidden(row, p):
     blocked = {a for a in p.allergies if _tags(row) & TAGS.get(a, {a})}
-    return f"{row.dish} is not in your list" + (f" because it is tagged with: {', '.join(sorted(blocked)).lower()}." if blocked else " because of your diet or avoid settings.")
+    if blocked:
+        why = f"it is tagged with: {', '.join(sorted(blocked)).lower()}"
+    elif row.diet not in DIETS[p.diet]:
+        why = f"it has {'egg' if row.diet == 'Egg' else 'meat, chicken or fish'} and you chose {p.diet.lower()} food"
+    else:
+        why = "it has a food you asked to leave out"
+    return f"{row.dish} is not in your list because {why}."
 
 
 def gather(message, p, plan, t):
@@ -60,6 +67,9 @@ def gather(message, p, plan, t):
     found = search(message, allowed)
     facts = {"dishes_found": [_dish(r) for r in named.itertuples()] + [_dish(r) for r in found.itertuples() if r.dish_id not in set(named.dish_id)][:5]}
     facts["not_allowed"] = [why_hidden(r, p) for r in hidden_note(message, allowed).head(3).itertuples()]
+    top, mine = search(message, None, 3), set(allowed.dish_id)          # the same search with nothing hidden
+    facts["closest_but_hidden"] = [why_hidden(r, p) for r in top.itertuples() if r.dish_id not in mine and why_hidden(r, p) not in facts["not_allowed"]]
+    facts["best_match_is_hidden"] = bool(len(top)) and top.dish_id[0] not in mine
     if plan is not None:
         facts["todays_plan"] = {m: [_dish(r, r.qty) for r in g.itertuples()] for m, g in plan.groupby("meal", sort=False)}
         facts["plan_total"] = totals(plan)
@@ -101,7 +111,7 @@ def wrong_numbers(answer, facts, message=""):
 
 def wrong_dishes(answer, allowed, facts):
     """Dishes named in the answer that this person should not be offered."""
-    ok = json.dumps(facts.get("not_allowed", [])).lower()
+    ok = json.dumps(facts.get("not_allowed", []) + facts.get("closest_but_hidden", [])).lower()
     d = load(); d = d[~d.dish_id.isin(allowed.dish_id)]
     safe = " | ".join(allowed.dish).lower()
     return [n for n in _named(answer, d.dish) if n.lower() not in ok and n.lower().split(" (")[0] not in safe]
@@ -109,7 +119,7 @@ def wrong_dishes(answer, allowed, facts):
 
 def plain_answer(facts):
     """The code-only answer. Used without an API key, or when the AI answer fails the checks."""
-    out = list(facts["not_allowed"])
+    out = list(facts["not_allowed"]) or (facts["closest_but_hidden"][:1] if facts.get("best_match_is_hidden") else [])
     if facts.get("swap_options"):
         for old, new in facts["swap_options"].items():
             out.append(f"**Instead of {old}:** " + ("; ".join(f"{s['name']} ({serving(s.get('portions_in_plan', 1), s['portion'])})" for s in new) or "no swap keeps your day on target."))

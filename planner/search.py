@@ -11,7 +11,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from .library import load, load_ingredients
 
 # Home words mapped to the words used in the library
-WORDS = {"dahi": "curd", "yogurt": "curd", "perugu": "curd", "chawal": "rice", "annam": "rice", "bhaat": "rice", "aloo": "potato", "alu": "potato", "batata": "potato",
+WORDS = {"dahi": "curd", "flattened": "poha", "turai": "tori ridge", "turia": "tori ridge", "beerakaya": "ridge", "yogurt": "curd", "perugu": "curd", "chawal": "rice", "annam": "rice", "bhaat": "rice", "aloo": "potato", "alu": "potato", "batata": "potato",
          "bangaladumpa": "potato", "baingan": "brinjal", "vangi": "brinjal", "vankaya": "brinjal", "eggplant": "brinjal", "bhindi": "okra", "bhendi": "okra", "bendakaya": "okra", "ladyfinger": "okra",
          "palak": "spinach", "palakura": "spinach", "gobi": "cauliflower", "gobhi": "cauliflower", "lauki": "bottle gourd", "dudhi": "bottle gourd", "sorakaya": "bottle gourd",
          "karela": "bitter gourd", "karle": "bitter gourd", "kakarakaya": "bitter gourd", "matar": "peas", "anda": "egg", "guddu": "egg", "kodi": "chicken", "murgh": "chicken", "kombdi": "chicken",
