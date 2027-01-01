@@ -116,3 +116,10 @@ def test_own_target_is_used(k): p = P(own_kcal=k); plan, t, _ = make_plan(p); as
 def test_own_target_safety_minimum(sex, k, ok): assert (not stops(P(sex=sex, own_kcal=k))) == ok
 def test_big_cut_and_wrong_direction_are_pointed_out():
     w = lambda **k: " ".join(make_plan(P(**k))[2]); assert "big cut" in w(own_kcal=1200) and "not bring your weight down" in w(own_kcal=2500) and "not help you gain" in w(weight_kg=50, target_kg=55, own_kcal=1300) and not w(own_kcal=1600)
+
+# model and facts sent to the AI
+def test_only_haiku_is_used(day):
+    f = Fake("It is a toor dal with tomato."); chat.reply("tomato pappu recipe", *day, f); assert chat.MODEL == "claude-haiku-5-5" and {c["model"] for c in f.calls} == {"claude-haiku-5-5"}
+    here = Path(__file__).parent.parent; assert not [x for x in [*here.glob("planner/*.py"), *here.glob("evals/*.py"), here / "server.py"] if "claude-" in x.read_text().replace("claude-haiku-5-5", "")]
+def test_ai_is_told_which_meal_a_dish_suits(day):
+    facts, _ = chat.gather("which breakfast has more protein than poha?", *day); assert facts["dishes_found"] and all("Breakfast" in d["good_for_meals"] for d in facts["dishes_found"] if "poha" not in d["name"].lower())
