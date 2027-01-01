@@ -1,0 +1,160 @@
+// Draws the page. All decisions (calories, allergies, dishes) are made on the server.
+const $ = id => document.getElementById(id), form = $("form");
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const say = (n, unit) => `${Math.round(n).toLocaleString("en-IN")} ${unit}`;
+const NUTRIENTS = [["Calories", "kcal", "kcal"], ["Protein", "protein_g", "g"], ["Carbohydrates", "carbs_g", "g"], ["Fat", "fat_g", "g"], ["Fibre", "fibre_g", "g"], ["Iron", "iron_mg", "mg"],
+  ["Calcium", "calcium_mg", "mg"], ["Zinc", "zinc_mg", "mg"], ["Magnesium", "magnesium_mg", "mg"], ["Folate", "folate_ug", "µg"], ["Vitamin C", "vitamin_c_mg", "mg"]];
+const LIMITS = { age: [10, 100, "age"], height_cm: [100, 230, "height"], weight_kg: [25, 260, "weight"], target_kg: [25, 260, "target weight"] };
+let avoid = [], foods = [], day = null, person = null, seed = 5, turn = 0, timer = 0, mine = false, history = [];
+
+async function call(path, body) {
+  let r;
+  try { r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : undefined); }
+  catch { throw ["The planner could not be reached. Check your internet and try again."]; }
+  const data = await r.json().catch(() => null);
+  if (r.ok && data !== null) return data;
+  const d = data?.detail;
+  throw r.status === 422 && Array.isArray(d) ? ["Please check your details. One of them looks wrong."] : d ? [].concat(d) : ["Something went wrong on our side. Please try again."];
+}
+
+function read() {
+  const f = new FormData(form), bad = [];
+  for (const [name, [lo, hi, word]] of Object.entries(LIMITS)) {
+    const i = form.elements[name], v = i.valueAsNumber, ok = v >= lo && v <= hi && (name !== "age" || Number.isInteger(v));
+    i.setAttribute("aria-invalid", !ok); if (!ok) bad.push(`Enter your ${word} as a number from ${lo} to ${hi}.`);
+  }
+  if (bad.length) throw bad;
+  return { sex: f.get("sex"), age: +f.get("age"), height_cm: +f.get("height_cm"), weight_kg: +f.get("weight_kg"), target_kg: +f.get("target_kg"), activity: f.get("activity"), region: f.get("region"),
+    diet: f.get("diet"), allergies: f.getAll("allergies"), avoid: [...avoid], no_onion_garlic: f.has("no_onion_garlic"), conditions: f.getAll("conditions") };
+}
+
+const busy = on => { document.body.classList.toggle("busy", on); $("day").setAttribute("aria-busy", on); if (on) $("lead").textContent = "Working out the meals…"; };
+function notes(lines, stop) { $("notes").className = stop ? "stop" : ""; $("notes").replaceChildren(...lines.map(t => el("p", { textContent: t }))); }
+function refuse(lines) {            // no old plan may stay on screen when the new details are refused
+  day = null; busy(false); $("plan").hidden = $("to-ask").hidden = true; $("title").textContent = "No plan for these details"; $("lead").textContent = ""; notes(lines, true);
+}
+
+async function makePlan() {
+  const now = ++turn; clearTimeout(timer); day = null; busy(true);
+  try {
+    const p = read(), d = await call("/api/plan", { person: p, seed });
+    if (now === turn) { person = p; history = []; $("answers").replaceChildren(); show(d); }
+  } catch (e) { if (now === turn) refuse(Array.isArray(e) ? e : ["Something went wrong. Please reload the page."]); }
+}
+function changed(wait) { mine = true; seed = 0; turn++; day = null; busy(true); clearTimeout(timer); timer = setTimeout(makePlan, wait); }
+
+const items = () => day.meals.flatMap(m => m.dishes.map(d => ({ id: d.id, meal: m.meal, qty: d.qty })));
+
+function show(d, open) {
+  day = d; busy(false); $("plan").hidden = $("to-ask").hidden = false; notes(d.notes);
+  const t = d.target, p = person, go = p.target_kg === p.weight_kg ? `to stay at ${p.weight_kg}\u00a0kg` : `to go from ${p.weight_kg}\u00a0kg to ${p.target_kg}\u00a0kg`;
+  $("title").textContent = mine ? "Your day" : "An example day";
+  $("lead").textContent = mine ? `${t.kcal.toLocaleString("en-IN")} kcal and at least ${t.protein_g} g protein a day, ${go}. Tap a dish for its recipe.`
+    : `For a woman of ${p.age} who is ${p.height_cm} cm tall and wants ${go}. Put in your own details to change it.`;
+  const head = el("div", { className: "heads" }, el("span"), el("span", { className: "n", textContent: "kcal" }), el("span", { className: "n", textContent: "Protein" })); head.ariaHidden = "true";
+  const sum = el("div", { className: "sum" }, el("span", { textContent: "Whole day" }), el("span", { className: "n", textContent: Math.round(d.totals.kcal).toLocaleString("en-IN") }), el("span", { className: "n", textContent: say(d.totals.protein_g, "g") }),
+    el("span", { className: "goal", textContent: "Your goal" }), el("span", { className: "n goal", textContent: t.kcal.toLocaleString("en-IN") }), el("span", { className: "n goal", textContent: say(t.protein_g, "g") }));
+  $("meals").replaceChildren(head, ...d.meals.map(meal), sum);
+  $("nutrients").replaceChildren(...NUTRIENTS.map(([name, k, unit]) => {
+    const got = d.totals[k], goal = t[k]; let text = "", short = false;
+    if (k === "kcal") text = "Within 5%"; else if (goal) { short = got < goal * .97; text = got >= goal ? "Met" : short ? `${say(goal - got, unit)} short` : "Nearly met"; }
+    if (k === "kcal" && Math.abs(got - goal) > goal * .05 + .5) text = "Off by more than 5%";
+    return el("tr", {}, el("td", { textContent: name }), el("td", { className: "n", textContent: say(got, unit) }), el("td", { className: "n", textContent: goal ? say(goal, unit) : "Not set" }), el("td", { className: short ? "short" : "", textContent: text }));
+  }));
+  if (open !== undefined) document.querySelector(`[data-row="${open}"]`)?.focus();
+}
+
+function meal(m) {
+  const local = el("div", { lang: m.lang, textContent: m.local }), h = el("h2", {}, local, el("span", { textContent: m.meal }));
+  return el("div", { className: "meal" }, el("div", { className: "meal-head" }, h), el("div", { className: "dishes" }, ...m.dishes.map(dish)));
+}
+
+function dish(d) {
+  const mark = { Veg: ["veg.svg", "Vegetarian"], Egg: ["nonveg.svg", "Has egg"], "Non-veg": ["nonveg.svg", "Non-vegetarian"] }[d.diet];
+  const b = el("button", { type: "button", className: "row" }, el("img", { src: mark[0], alt: mark[1], width: 14, height: 14 }), el("span", { className: "who" }, el("b", { textContent: d.dish }), el("small", { textContent: d.serving })),
+    el("span", { className: "n", textContent: d.kcal, ariaLabel: `${d.kcal} kcal` }), el("span", { className: "n", textContent: `${d.protein_g} g`, ariaLabel: `${d.protein_g} g protein` }));
+  b.dataset.row = d.row; b.setAttribute("aria-expanded", "false");
+  const box = el("div", { className: "dish" }, el("h3", {}, b)); let inside = null;
+  b.onclick = () => {
+    const open = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", open);
+    if (!inside) box.append(inside = recipe(d)); inside.hidden = !open;
+  };
+  return box;
+}
+
+function recipe(d) {
+  const swaps = el("div", { className: "instead" }, el("span", { textContent: "Looking for dishes that fit…" }));
+  const facts = (d.contains.length ? `Contains ${d.contains.join(", ").toLowerCase()}. ` : "") + (d.checked ? "Published recipe." : "Weights drafted by AI, not yet checked by a dietitian.");
+  const left = el("div", {}, el("h4", { textContent: `For ${d.portion}, raw weight` }), el("ul", {}, ...d.ingredients.map(([n, g]) => el("li", {}, el("span", { textContent: n }), el("span", { textContent: `${g} g` })))));
+  const right = el("div", { className: "how" }, el("h4", { textContent: "How to make it" }), el("p", { textContent: d.method }), el("p", { className: "small", textContent: facts }));
+  const wide = el("div", { className: "wide instead-box" }, el("h4", { textContent: "Or cook this instead" }), swaps);
+  const now = turn, mineDay = day;
+  call("/api/swaps", { person, items: items(), row: d.row }).then(list => {
+    swaps.replaceChildren(...(list.length ? list.map(o => {
+      const b = el("button", { type: "button" }, el("b", { textContent: o.dish }), el("small", { textContent: `${o.serving}, ${o.kcal} kcal` }));
+      b.onclick = async () => {
+        if (day !== mineDay) return;
+        const next = items(); next[d.row] = { id: o.id, meal: next[d.row].meal, qty: o.qty }; b.disabled = true;
+        try { const fresh = await call("/api/day", { person, items: next }); if (now === turn && day === mineDay) show(fresh, d.row); } catch (e) { b.disabled = false; notes([].concat(e)); }
+      };
+      return b;
+    }) : [el("span", { textContent: "Nothing else keeps your day on target." })]));
+  }).catch(e => swaps.replaceChildren(el("span", { textContent: [].concat(e)[0] })));
+  return el("div", { className: "recipe" }, left, right, wide);
+}
+
+function rich(text) {               // the answers use only **bold** and *italic*; everything else is shown as plain text
+  return text.split(/\n{2,}/).map(par => el("p", {}, ...par.split(/\s*\n/).flatMap((line, i) => [...(i ? [el("br")] : []),
+    ...line.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).map(s => s.startsWith("**") && s.length > 4 ? el("b", { textContent: s.slice(2, -2) }) : /^\*[^*]+\*$/.test(s) ? s.slice(1, -1) : s)])));
+}
+
+$("ask-form").onsubmit = async e => {
+  e.preventDefault(); const question = $("q").value.trim(); if (!question || !day) return;
+  const b = e.target.querySelector("button"), now = turn; b.disabled = true; $("q").value = "";
+  const body = el("div", {}, el("p", { textContent: "Looking it up…" })), box = el("div", { className: "qa" }, el("p", { className: "q", textContent: question }), body); $("answers").prepend(box);
+  try {
+    const r = await call("/api/ask", { person, items: items(), question, history: history.slice(-2) });
+    if (now === turn) { body.replaceChildren(...rich(r.text)); history.push({ question, answer: r.text.slice(0, 4000) }); }
+  } catch (x) { body.replaceChildren(el("p", { textContent: [].concat(x)[0] })); }
+  b.disabled = false; $("q").focus();
+};
+
+function showAvoid() {
+  $("avoid-list").replaceChildren(...avoid.map(f => { const b = el("button", { type: "button", textContent: `${f} ×`, ariaLabel: `Allow ${f} again` }); b.onclick = () => { avoid = avoid.filter(x => x !== f); showAvoid(); changed(0); }; return el("li", {}, b); }));
+}
+function addAvoid(sure) {
+  const text = $("avoid").value.trim().toLowerCase(); if (!text) { $("avoid-say").textContent = ""; return true; }
+  const exact = foods.find(f => f.toLowerCase() === text), some = foods.filter(f => f.toLowerCase().includes(text)), f = exact || (sure && some.length === 1 ? some[0] : null);
+  if (!f) { if (sure) $("avoid-say").textContent = some.length ? `Pick one: ${some.slice(0, 6).join(", ")}.` : `No dish here uses "${$("avoid").value.trim()}" by that name. Try another word.`; return false; }
+  $("avoid").value = ""; $("avoid-say").textContent = ""; if (!avoid.includes(f)) { avoid.push(f); showAvoid(); changed(0); } return true;
+}
+$("avoid").addEventListener("input", e => { e.stopPropagation(); addAvoid(false); });
+$("avoid").addEventListener("change", e => { e.stopPropagation(); addAvoid(true); });
+$("avoid").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addAvoid(true); } });
+
+form.addEventListener("input", e => changed(e.target.type === "number" ? 800 : 150));
+form.onsubmit = async e => {
+  e.preventDefault(); if (!addAvoid(true)) return $("avoid").focus();
+  mine = true; await makePlan(); form.querySelector("[aria-invalid=true]")?.focus(); if (!form.querySelector("[aria-invalid=true]")) { $("day").scrollIntoView(); $("day").focus({ preventScroll: true }); }
+};
+$("other").onclick = () => { seed++; makePlan(); };
+$("print").onclick = () => print();
+
+// The details column is taller than most screens, so it scrolls to its end and then stays in view.
+const stick = () => { $("rail").style.top = `${Math.min(0, innerHeight - $("rail").offsetHeight - 40)}px`; };
+new ResizeObserver(stick).observe($("rail")); addEventListener("resize", stick);
+
+(async () => {
+  try {
+    const o = await call("/api/options"); foods = o.foods;
+    const ticks = (name, list) => $(name).replaceChildren(...list.map(a => el("label", {}, el("input", { type: "checkbox", name, value: a }), a)));
+    ticks("allergies", o.allergies); ticks("conditions", o.conditions);
+    $("foods").replaceChildren(...foods.map(f => el("option", { value: f })));
+    $("ask-how").textContent = (o.ai ? "Your question and plan are sent to an AI service, and every number in its answer is checked against the library. " : "Answers come straight from the dish library, without AI. ") + "Please don't type health or personal details.";
+    makePlan();
+  } catch (e) { refuse([].concat(e)); }
+  call("/api/tests").then(r => {
+    $("test-rows").replaceChildren(...r.rows.map(x => el("tr", {}, ...[x.test, x.target, x.result].map(t => el("td", { textContent: t })))));
+    $("test-date").textContent = `Last run: ${r.date}. All test people are made up. Search was improved on practice questions, then scored on 50 new ones.`;
+  }).catch(() => {});
+})();

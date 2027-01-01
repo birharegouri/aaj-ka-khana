@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aaj Ka Khana: a day of home food for your weight</title>
+<meta name="description" content="Plan one day of Maharashtrian, Telugu or North Indian home food that fits your calories, protein and allergies.">
+<link rel="icon" href="veg.svg" type="image/svg+xml">
+<link rel="preload" href="hind-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#day">Skip to the plan</a>
+<div class="page">
+
+<div class="details"><div id="rail">
+  <p class="brand">Aaj Ka Khana</p>
+  <p class="intro">One day of home food that fits your weight, your region and your allergies.</p>
+
+  <form id="form" novalidate autocomplete="off">
+    <fieldset class="pick two"><legend>Sex</legend>
+      <label><input type="radio" name="sex" value="Female" checked><span>Female</span></label>
+      <label><input type="radio" name="sex" value="Male"><span>Male</span></label>
+    </fieldset>
+
+    <div class="numbers">
+      <label class="field">Age<span class="unit"><input name="age" type="number" inputmode="numeric" min="10" max="100" step="1" value="30" required><i>years</i></span></label>
+      <label class="field">Height<span class="unit"><input name="height_cm" type="number" inputmode="decimal" min="100" max="230" step="any" value="160" required><i>cm</i></span></label>
+      <label class="field">Weight now<span class="unit"><input name="weight_kg" type="number" inputmode="decimal" min="25" max="260" step="any" value="65" required><i>kg</i></span></label>
+      <label class="field">Target weight<span class="unit"><input name="target_kg" type="number" inputmode="decimal" min="25" max="260" step="any" value="58" required><i>kg</i></span></label>
+    </div>
+
+    <label class="field">How active are you?
+      <select name="activity">
+        <option value="Sedentary">Mostly sitting</option>
+        <option value="Light" selected>Light exercise, 1 to 3 days a week</option>
+        <option value="Moderate">Exercise, 3 to 5 days a week</option>
+      </select></label>
+
+    <fieldset class="pick three"><legend>Food from</legend>
+      <label><input type="radio" name="region" value="Maharashtra" checked><span>Maharashtra</span></label>
+      <label><input type="radio" name="region" value="Telugu"><span>Telugu</span></label>
+      <label><input type="radio" name="region" value="North India"><span>North India</span></label>
+    </fieldset>
+
+    <label class="field">Diet
+      <select name="diet">
+        <option>Vegetarian</option><option>Vegetarian with egg</option><option>Non-vegetarian</option>
+      </select></label>
+
+    <fieldset class="ticks"><legend>Allergies</legend><div id="allergies"></div></fieldset>
+
+    <div class="field"><label for="avoid">Other foods to leave out</label>
+      <input id="avoid" list="foods" placeholder="Type a food, like brinjal"><datalist id="foods"></datalist>
+      <p class="hint" id="avoid-say" role="status"></p>
+      <ul id="avoid-list"></ul>
+    </div>
+    <label class="tick"><input type="checkbox" name="no_onion_garlic"> No onion and garlic</label>
+
+    <fieldset class="ticks one"><legend>Do any of these apply to you?</legend><div id="conditions"></div></fieldset>
+    <button class="main" type="submit">Show my day</button>
+  </form>
+</div></div>
+
+<main id="day" tabindex="-1">
+  <div class="top">
+    <h1 id="title">An example day</h1>
+    <nav aria-label="On this page"><a href="#ask" id="to-ask">Ask a question</a><a href="#tests">How it is tested</a></nav>
+  </div>
+  <p id="lead" class="lead">Working out the meals&hellip;</p>
+  <div id="notes" role="status"></div>
+  <noscript><p>This planner needs JavaScript.</p></noscript>
+
+  <div id="plan" hidden>
+    <div id="meals"></div>
+    <div class="actions"><button id="other" type="button">Show a different day</button><button id="print" type="button">Print this day</button></div>
+
+    <section aria-labelledby="micro-title" class="micro">
+      <h2 id="micro-title">What the whole day gives you</h2>
+      <table><thead><tr><th scope="col">Nutrient</th><th scope="col" class="n">This day</th><th scope="col" class="n">Daily goal</th><th scope="col">Result</th></tr></thead><tbody id="nutrients"></tbody></table>
+      <p class="small">Vitamins A, B12 and D are not tracked yet. Cooking lowers vitamin C and folate, so the real values are lower.</p>
+    </section>
+
+    <section aria-labelledby="ask" class="ask">
+      <h2 id="ask">Ask about the food</h2>
+      <p>Ask for a recipe, a swap, or what is in a dish.</p>
+      <form id="ask-form"><label class="hide" for="q">Your question</label><input id="q" maxlength="500" autocomplete="off" placeholder="What can I eat instead of the dal at dinner?"><button type="submit">Ask</button></form>
+      <div id="answers" aria-live="polite"></div>
+      <p class="small" id="ask-how"></p>
+    </section>
+  </div>
+
+  <section aria-labelledby="tests" class="tests">
+    <h2 id="tests">How it is tested</h2>
+    <p>A second program checks every plan. It reads the ingredient names and never looks at the allergen tags.</p>
+    <table><thead><tr><th scope="col">Test</th><th scope="col">Target</th><th scope="col">Result</th></tr></thead><tbody id="test-rows"></tbody></table>
+    <p class="small" id="test-date"></p>
+  </section>
+
+  <footer class="small"><p>For healthy adults only. This is not medical advice. Allergen tags cover the listed ingredients, not kitchen contact or packet masalas, so always check labels. Your details are used to make the plan and are not saved.</p></footer>
+</main>
+</div>
+<script src="app.js" type="module"></script>
+</body>
+</html>
