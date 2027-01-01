@@ -1,0 +1,350 @@
+[
+ {
+  "question": "jackfruit bhaji marathi",
+  "expect": [
+   "Phanasachi bhaji"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "drumstick curry",
+  "expect": [
+   "Shevga rassa"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "stir fried cabbage maharashtra",
+  "expect": [
+   "Kobichi bhaji",
+   "Kobi vatana bhaji",
+   "Kobichi pachadi"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "ragi bhakri",
+  "expect": [
+   "Nachni bhakri"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "dry garlic coconut chutney",
+  "expect": [
+   "Lasun khobra chutney"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "spinach khichdi",
+  "expect": [
+   "Palak khichdi"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "mushroom rice",
+  "expect": [
+   "Mushroom pulao"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "kulthi ki dal",
+  "expect": [
+   "Kulthi dal"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "stuffed shimla mirch",
+  "expect": [
+   "Bharwa shimla mirch"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "jeera chawal",
+  "expect": [
+   "Jeera rice"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "okra masala dry with onion",
+  "expect": [
+   "Bhindi masala"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "tinde ki sabji",
+  "expect": [
+   "Tinda sabzi"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "gajar matar sabzi",
+  "expect": [
+   "Gajar matar"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "eggplant fry andhra",
+  "expect": [
+   "Vankaya vepudu"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "plain dosa",
+  "expect": [
+   "Minapattu (plain dosa)"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "horse gram rasam telangana",
+  "expect": [
+   "Ulava charu"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "pumpkin pulusu",
+  "expect": [
+   "Gummadikaya pulusu"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "millet upma",
+  "expect": [
+   "Korralu upma"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "potato curry for poori",
+  "expect": [
+   "Bangaladumpa kura"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "boiled peanuts snack",
+  "expect": [
+   "Palli guggillu"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "bottle gourd with egg",
+  "expect": [
+   "Sorakaya guddu kura"
+  ],
+  "diet": "Vegetarian + egg",
+  "allergies": []
+ },
+ {
+  "question": "mutton with gongura",
+  "expect": [
+   "Gongura mamsam"
+  ],
+  "diet": "Vegetarian + egg + non-veg",
+  "allergies": []
+ },
+ {
+  "question": "prawn rice konkan style",
+  "expect": [
+   "Kolambi bhaat"
+  ],
+  "diet": "Vegetarian + egg + non-veg",
+  "allergies": []
+ },
+ {
+  "question": "sukka chicken",
+  "expect": [
+   "Chicken sukka"
+  ],
+  "diet": "Vegetarian + egg + non-veg",
+  "allergies": []
+ },
+ {
+  "question": "chapati",
+  "expect": [
+   "Phulka / roti"
+  ],
+  "diet": "Vegetarian",
+  "allergies": [
+   "Gluten"
+  ]
+ },
+ {
+  "question": "gobhi ka paratha",
+  "expect": [
+   "Gobi paratha"
+  ],
+  "diet": "Vegetarian",
+  "allergies": [
+   "Gluten"
+  ]
+ },
+ {
+  "question": "semolina idli",
+  "expect": [
+   "Rava idli"
+  ],
+  "diet": "Vegetarian",
+  "allergies": [
+   "Peanut"
+  ]
+ },
+ {
+  "question": "mint rice",
+  "expect": [
+   "Pudina rice"
+  ],
+  "diet": "Vegetarian",
+  "allergies": [
+   "Tree nuts"
+  ]
+ },
+ {
+  "question": "shreekhand",
+  "expect": [
+   "Shrikhand"
+  ],
+  "diet": "Vegetarian",
+  "allergies": [
+   "Milk"
+  ]
+ },
+ {
+  "question": "payasam with vermicelli",
+  "expect": [
+   "Semiya payasam"
+  ],
+  "diet": "Vegetarian",
+  "allergies": [
+   "Milk"
+  ]
+ },
+ {
+  "question": "masala dosai",
+  "expect": [
+   "Masala dosa"
+  ],
+  "diet": "Vegetarian",
+  "allergies": [
+   "Mustard"
+  ]
+ },
+ {
+  "question": "paneer stuffed paratha",
+  "expect": [
+   "Paneer paratha"
+  ],
+  "diet": "Vegetarian",
+  "allergies": [
+   "Milk"
+  ]
+ },
+ {
+  "question": "peanut curd raita",
+  "expect": [
+   "Peanut raita"
+  ],
+  "diet": "Vegetarian",
+  "allergies": [
+   "Peanut"
+  ]
+ },
+ {
+  "question": "nutri nugget rassa",
+  "expect": [
+   "Soya chunk rassa"
+  ],
+  "diet": "Vegetarian",
+  "allergies": [
+   "Soy"
+  ]
+ },
+ {
+  "question": "dry sesame chutney marathi",
+  "expect": [
+   "Tilachi chutney"
+  ],
+  "diet": "Vegetarian",
+  "allergies": [
+   "Sesame"
+  ]
+ },
+ {
+  "question": "fried surmai",
+  "expect": [
+   "Surmai fry"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "goat curry andhra style",
+  "expect": [
+   "Mamsam kura"
+  ],
+  "diet": "Vegetarian",
+  "allergies": []
+ },
+ {
+  "question": "mutton curry north indian",
+  "expect": [
+   "Mutton curry"
+  ],
+  "diet": "Vegetarian + egg",
+  "allergies": []
+ },
+ {
+  "question": "prawn masala",
+  "expect": [
+   "Kolambi masala"
+  ],
+  "diet": "Vegetarian + egg + non-veg",
+  "allergies": [
+   "Shellfish"
+  ]
+ },
+ {
+  "question": "upma",
+  "expect": [
+   "Upma"
+  ],
+  "diet": "Vegetarian",
+  "allergies": [
+   "Gluten"
+  ]
+ }
+]
