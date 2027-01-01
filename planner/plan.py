@@ -1,0 +1,146 @@
+"""Builds one day of meals with a solver (integer programming), and finds swaps.
+
+The solver picks whole portions so that calories are within 5%, protein is met, and each
+meal looks like a real meal: roti or rice, a dal or main dish, and a sabzi.
+"""
+import re
+import numpy as np
+import pandas as pd
+from scipy.optimize import Bounds, LinearConstraint, milp
+from .library import safe_dishes
+from .targets import MICROS, Profile, targets
+
+MEALS = ["Breakfast", "Lunch", "Snack", "Dinner"]
+NUTRIENTS = ["kcal", "protein_g", "carbs_g", "fat_g", "fibre_g", *MICROS]
+TOLERANCE, FAT_CAP = 0.05, 0.33
+FIBRE_CAP = 32  # grams per 1,000 kcal. A sudden jump to very high fibre upsets the stomach
+SHARES = {"Breakfast": (.15, .32), "Lunch": (.25, .42), "Snack": (.04, .22), "Dinner": (.22, .40)}
+ALLOWED = {"Breakfast": {"Staple", "One-pot", "Protein", "Chutney", "Accompaniment", "Fruit", "Vegetable"},
+           "Lunch": {"Staple", "One-pot", "Protein", "Vegetable", "Accompaniment", "Salad", "Chutney"},
+           "Dinner": {"Staple", "One-pot", "Protein", "Vegetable", "Accompaniment", "Salad", "Chutney"},
+           "Snack": {"Snack", "Fruit", "Drink"}}
+
+
+def _solve(d, t, region, want_nonveg, seed, shares):
+    rows = [(m, i) for m in MEALS for i in range(len(d))
+            if m in d.meals[i].split("|") and d.dish_type[i] in ALLOWED[m]]
+    if not rows:
+        return None
+    meal = np.array([m for m, _ in rows]); idx = np.array([i for _, i in rows])
+    f = d.iloc[idx].reset_index(drop=True); typ = f.dish_type.values
+    n, big = len(f), t["kcal"] > 1900
+    # variables: q = portions, y = dish is used, s = shortfall of each micronutrient (0 to 1)
+    micro = list(MICROS); N = 2 * n + len(micro)
+    Q = lambda v: np.concatenate([v, np.zeros(n + len(micro))])
+    Y = lambda v: np.concatenate([np.zeros(n), v, np.zeros(len(micro))])
+    M = lambda m, *ty: ((meal == m) & np.isin(typ, ty)).astype(float)
+    k = f.kcal.values.astype(float); C = []
+    add = lambda v, lo, hi: C.append((v, lo, hi))
+    add(Q(k), t["kcal"] * (1 - TOLERANCE), t["kcal"] * (1 + TOLERANCE))
+    add(Q(f.protein_g.values.astype(float)), t["protein_g"], np.inf)
+    add(Q(9 * f.fat_g.values - FAT_CAP * k), -np.inf, 0)
+    add(Q(f.fibre_g.values.astype(float)), -np.inf, FIBRE_CAP * t["kcal"] / 1000)
+    if shares:
+        for m, (lo, hi) in SHARES.items():
+            add(Q(k * (meal == m)), lo * t["kcal"], hi * t["kcal"])
+    maxq = np.where(np.isin(typ, ["Staple"]) | (big & np.isin(typ, ["Protein", "One-pot"])), 2, 1).astype(float)
+    for j in range(n):                       # q is at least y and at most maxq * y
+        v = np.zeros(N); v[j], v[n + j] = 1, -1; add(v, 0, np.inf)
+        v = np.zeros(N); v[j], v[n + j] = 1, -maxq[j]; add(v, -np.inf, 0)
+    curry = f.dish_type.eq("Protein").values & f.portion.str.contains("katori|bowl").values   # usal or dal: needs something to eat it with
+    solid = M("Breakfast", "Staple", "One-pot", "Protein") * ~curry
+    add(Y(solid), 1, 2 if big else 1)
+    add(Y(M("Breakfast", "Protein") * curry - M("Breakfast", "Staple")), -np.inf, 0)
+    add(Y(M("Breakfast", "Chutney", "Accompaniment", "Fruit", "Vegetable")), 0, 2)
+    add(Y(M("Breakfast", "Chutney", "Accompaniment", "Fruit", "Vegetable") - M("Breakfast", "Staple")), 0, np.inf)  # idli or roti needs a side
+    for m in ("Lunch", "Dinner"):
+        one, sta = M(m, "One-pot"), M(m, "Staple")
+        pro, veg = M(m, "Protein"), M(m, "Vegetable")
+        add(Y(one + sta), 1, 1)              # either a rice dish, or roti / plain rice
+        add(Y(pro), 0, 1); add(Y(veg), 0, 1)
+        add(Y(pro - sta), 0, np.inf)         # roti needs a dal or main dish
+        add(Y(veg - sta), 0, np.inf)         # and a sabzi
+        add(Y(M(m, "Accompaniment", "Salad")), 0, 1)
+        add(Y(M(m, "Chutney")), 0, 1)
+    add(Y(M("Lunch", "One-pot") + M("Dinner", "One-pot")), 0, 1)
+    add(Y((meal == "Snack").astype(float)), 1, 3 if big else 2)
+    for i in np.unique(idx):                 # no dish twice, except roti or rice
+        same = idx == i
+        if same.sum() > 1 and d.dish_type[i] != "Staple":
+            add(Y(same.astype(float)), 0, 1)
+    add(Y((f.diet == "Egg").values.astype(float)), 0, 1)
+    add(Y((f.diet == "Non-veg").values.astype(float)), 1 if want_nonveg else 0, 2)
+    add(Y((f.dish_type == "Chutney").values.astype(float)), 0, 2)
+    for a, name in enumerate(micro):         # shortfall + what the plan gives >= 1
+        v = Q(f[name].values.astype(float) / t[name]); v[2 * n + a] = 1; add(v, 1, np.inf)
+    rng = np.random.default_rng(seed)
+    cost = np.concatenate([np.full(n, .02), rng.uniform(0, .6, n) + np.where(f.region == region, 0, .25), np.full(len(micro), 2.0)])
+    cost[2 * n + micro.index("calcium_mg")] = 4.0
+    A = np.array([c[0] for c in C]); lo = np.array([c[1] for c in C]); hi = np.array([c[2] for c in C])
+    ub = np.concatenate([maxq, np.ones(n), np.ones(len(micro))])
+    r = milp(cost, constraints=LinearConstraint(A, lo, hi), bounds=Bounds(0, ub),
+             integrality=np.concatenate([np.ones(2 * n), np.zeros(len(micro))]),
+             options={"time_limit": 8, "mip_rel_gap": .15})
+    if r.x is None:
+        return None
+    q = np.round(r.x[:n]).astype(int)
+    out = f.assign(meal=meal, qty=q)[q > 0]
+    return out.sort_values("meal", key=lambda s: s.map(MEALS.index), kind="stable").reset_index(drop=True)
+
+
+def make_plan(p: Profile, seed=0):
+    """Returns plan, targets and honest notes. plan is None if nothing safe fits."""
+    t = targets(p); notes = []
+    args = dict(diet=p.diet, allergies=p.allergies, avoid=p.avoid, no_onion_garlic=p.no_onion_garlic)
+    own = safe_dishes(region=p.region, **args)
+    nonveg = p.diet == "Non-vegetarian" and (own.diet == "Non-veg").any()
+    for shares in (True, False):
+        plan = _solve(own, t, p.region, nonveg, seed, shares)
+        if plan is not None:
+            return plan, t, notes
+    plan = _solve(safe_dishes(**args), t, p.region, nonveg, seed, True)
+    if plan is not None:
+        notes.append(f"Only {(own.region == p.region).sum()} {p.region} dishes fit your needs, so some dishes come from other regions.")
+    else:
+        notes.append("No safe plan fits all your limits. Try removing a food from the avoid list. Never remove a real allergy.")
+    return plan, t, notes
+
+
+def serving(qty, portion):
+    """'1 katori' twice is '2 katori', and '2 medium' twice is '4 medium'."""
+    m = re.match(r"(\d+) (?!to\b)(.+)", portion)
+    if qty == 1 or not m:
+        return portion if qty == 1 else f"{qty} x {portion}"
+    return f"{int(m[1]) * qty} " + re.sub(r"\b(bowl|plate|piece|glass)$", lambda w: w[0] + ("es" if w[0] == "glass" else "s"), m[2])
+
+
+def totals(plan: pd.DataFrame):
+    return {c: round(float((plan[c] * plan.qty).sum()), 1) for c in NUTRIENTS}
+
+
+def swaps(plan, p: Profile, t, row, n=3):
+    """Dishes that can replace one line of the plan and still keep the day on target."""
+    old = plan.loc[row]; rest = totals(plan.drop(index=row))
+    d = safe_dishes(p.diet, p.allergies, p.avoid, p.no_onion_garlic, p.region)
+    d = d[(d.dish_type == old.dish_type) & d.meals.str.split("|").map(lambda m: old.meal in m) & ~d.dish_id.isin(plan.dish_id)].copy()
+    is_curry = lambda x: bool(re.search("katori|bowl", x))
+    if old.meal == "Breakfast" and old.dish_type == "Protein":
+        d = d[d.portion.map(is_curry) == is_curry(old.portion)]
+    out = []
+    for qty in range(1, int(old.qty) + 1):
+        c = d.assign(qty=qty, meal=old.meal)
+        kc = rest["kcal"] + c.kcal * qty
+        ok = kc.between(t["kcal"] * (1 - TOLERANCE), t["kcal"] * (1 + TOLERANCE)) & (rest["protein_g"] + c.protein_g * qty >= t["protein_g"])
+        out.append(c[ok])
+    c = pd.concat(out)
+    if c.empty:
+        return c
+    c["gap"] = (c.kcal * c.qty - old.kcal * old.qty).abs() + (c.region != p.region) * 30
+    return c.sort_values("gap").drop_duplicates("dish_id").head(n).reset_index(drop=True)
+
+
+def apply_swap(plan, row, new):
+    plan = plan.copy()
+    for c in plan.columns:
+        plan.at[row, c] = new[c]
+    return plan

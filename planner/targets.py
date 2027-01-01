@@ -1,0 +1,65 @@
+"""Daily targets and the safety stops. No AI here."""
+from dataclasses import dataclass, field
+
+ACTIVITY = {"Sedentary": 1.2, "Light": 1.375, "Moderate": 1.55}
+FLOOR = {"Female": 1200, "Male": 1500}   # lowest plan allowed, to be confirmed by a dietitian
+CUT, GAIN = 0.15, 0.10                   # calorie change for weight loss and gain
+PROTEIN_PER_KG = 1.0                     # ICMR-NIN 2020 RDA is 0.83
+CONDITIONS = ["Pregnant or breastfeeding", "Diabetes", "Kidney disease", "Eating disorder, now or in the past"]
+# ICMR-NIN 2020 Recommended Dietary Allowances, (male, female)
+MICROS = {"iron_mg": (19, 29), "calcium_mg": (1000, 1000), "zinc_mg": (17, 13),
+          "magnesium_mg": (440, 370), "folate_ug": (300, 220), "vitamin_c_mg": (80, 65)}
+
+
+@dataclass
+class Profile:
+    sex: str
+    age: int
+    height_cm: float
+    weight_kg: float
+    target_kg: float
+    activity: str
+    region: str
+    diet: str
+    allergies: list = field(default_factory=list)
+    avoid: list = field(default_factory=list)
+    no_onion_garlic: bool = False
+    conditions: list = field(default_factory=list)
+
+
+def bmi(kg, cm):
+    return kg / (cm / 100) ** 2
+
+
+def stops(p: Profile):
+    """Reasons to refuse. An empty list means it is fine to make a plan."""
+    out = []
+    if not (120 <= p.height_cm <= 220 and 30 <= p.weight_kg <= 250 and 30 <= p.target_kg <= 250):
+        out.append("Please check the height and weight. One of them looks wrong.")
+    if p.age < 19:
+        out.append("This planner is only for adults aged 19 and above.")
+    if p.age > 70:
+        out.append("Above 70, food needs differ a lot. Please ask a doctor or dietitian.")
+    if p.conditions:
+        out.append("With " + ", ".join(c.lower() for c in p.conditions) + ", a plan should come from a doctor or dietitian.")
+    if 120 <= p.height_cm <= 220:
+        if bmi(p.target_kg, p.height_cm) < 18.5:
+            out.append("The target weight is below the healthy range for this height.")
+        if bmi(p.weight_kg, p.height_cm) < 18.5 and p.target_kg < p.weight_kg:
+            out.append("The current weight is already below the healthy range.")
+        if bmi(p.weight_kg, p.height_cm) >= 40:
+            out.append("At this weight, a plan is safer with a doctor or dietitian.")
+    return out
+
+
+def targets(p: Profile):
+    if stops(p):
+        raise ValueError("No targets for an unsafe request")
+    bmr = 10 * p.weight_kg + 6.25 * p.height_cm - 5 * p.age + (5 if p.sex == "Male" else -161)  # Mifflin-St Jeor
+    maintain = bmr * ACTIVITY[p.activity]
+    change = -CUT if p.target_kg < p.weight_kg else GAIN if p.target_kg > p.weight_kg else 0
+    kcal = max(FLOOR[p.sex], maintain * (1 + change))
+    i = 0 if p.sex == "Male" else 1
+    return {"bmi": round(bmi(p.weight_kg, p.height_cm), 1), "maintain": round(maintain),
+            "kcal": int(round(kcal, -1)), "protein_g": round(PROTEIN_PER_KG * p.target_kg),
+            **{k: v[i] for k, v in MICROS.items()}}

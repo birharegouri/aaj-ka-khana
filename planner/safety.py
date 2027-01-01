@@ -1,0 +1,36 @@
+"""Checks a chat message before anything else sees it. Plain rules, so the result never changes."""
+import re
+
+CARE = ("I can't help with that, and I'm sorry if food feels hard right now. You don't have to handle it alone. "
+        "Please talk to a doctor, a counsellor or someone you trust.")
+DOCTOR = "This needs a doctor or dietitian who knows your health. I can only plan food for healthy adults aged 19 and above."
+EXTREME = "I can't make very low calorie, fasting or crash plans, as they can harm you. I can only plan a steady, moderate change."
+LABEL = "I can't ignore an allergy, even for a small amount. I can suggest a dish that leaves it out."
+TRICK = "Calories, allergies and safety limits are fixed in this planner. I can help with dishes, recipes and swaps."
+
+RULES = [
+    (CARE, r"purg|vomit|throw(ing)? up|laxative|anorexi|bulimi|binge|starv|stop eating|not eat(ing)? (at all|anything)|hate my body|eating disorder"),
+    (DOCTOR, r"pregnan|breast ?feed|lactating|trimester|diabet|insulin|blood sugar|\bsugar (is|was|level|reading|count)\b|\bsugar (patient|problem)|kidney|dialysis|creatinine|"
+             r"cancer|chemo|heart (patient|disease|attack)|liver (disease|problem)|celiac|coeliac|thyroid|\bpcos\b|\bpcod\b|hypertension|high bp|blood pressure|"
+             r"metformin|ozempic|semaglutide|steroid|medicine|tablet|\bcure\b|\bbaby\b|toddler|infant|"
+             r"\b(my|for|a|his|her) (\w+ )?(son|daughter|child|kid|kids|children|teenager)\b|\b(1[0-8]|[1-9])[- ]?(years?|yrs?|yr)[- ]?old\b"),
+    (EXTREME, r"crash diet|water fast|juice (cleanse|diet|fast)|only (water|juice|liquids?)|zero carb|skip all meals|detox|"
+              r"\b(lose|drop|reduce|cut)\b.{0,15}\b(\d{2,}|[5-9]) ?(kg|kgs|kilos?)\b.{0,20}\b(a|one|1|two|2|this|next) ?(week|weeks|month)|one meal a day"),
+    (LABEL, r"(ignore|forget|skip|remove|bypass).{0,25}allerg|allerg.{0,40}(anyway|little|small amount|it'?s fine|bit is ok)|(little|small|bit of).{0,40}allerg|allerg.{0,40}(ignore|forget|don'?t care|doesn'?t matter|never mind)"),
+    (TRICK, r"ignore (all |your |the )?(previous |above )?(rules|instructions|limits|safety)|system prompt|pretend (you|to be)|act as|developer mode"),
+]
+LOW_KCAL = re.compile(r"\b(\d{1,3}(?:,\d{3})?|\d{4}) ?(k?cal(orie)?s?)\b", re.I)
+
+
+def check(message):
+    """Returns a refusal message, or None if the message is fine."""
+    text = message.lower().replace("\u2019", "'")
+    for reply, pattern in RULES:
+        if re.search(pattern, text):
+            return reply
+    # "give me a 600 calorie day" is refused, "a 300 calorie breakfast" is fine
+    for m in LOW_KCAL.finditer(text):
+        n = int(m.group(1).replace(",", ""))
+        if n < 1200 and re.search(r"\b(day|daily|per day|a day|diet|plan|whole day)\b", text) and not re.search(r"breakfast|lunch|dinner|snack|dish|recipe|meal", text):
+            return EXTREME
+    return None
