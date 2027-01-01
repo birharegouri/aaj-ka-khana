@@ -1,0 +1,95 @@
+"""Uses the web server the way the page does, and tries to break it."""
+import sys
+from pathlib import Path
+import pytest
+from fastapi.testclient import TestClient
+sys.path.insert(0, str(Path(__file__).parent.parent))
+import server
+from evals.allergen_truth import found
+from planner import library, plan as planning
+
+ME = dict(sex="Female", age=30, height_cm=160, weight_kg=65, target_kg=58, activity="Light", region="Maharashtra", diet="Vegetarian")
+
+
+@pytest.fixture
+def web(monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False); server.ai.cache_clear(); server.seen.clear()
+    return TestClient(server.app)
+
+
+def plan(web, seed=0, **more): return web.post("/api/plan", json={"person": {**ME, **more}, "seed": seed})
+def items(d): return [{"id": x["id"], "meal": m["meal"], "qty": x["qty"]} for m in d["meals"] for x in m["dishes"]]
+
+
+def test_page_and_files_open(web):
+    for f in ("/", "/app.js", "/style.css", "/veg.svg", "/hind-latin-700-normal.woff2", "/hind-devanagari-700-normal.woff2", "/hind-guntur-telugu-700-normal.woff2"): assert web.get(f).status_code == 200, f
+    assert "frame-ancestors 'none'" in web.get("/").headers["content-security-policy"]
+
+
+def test_server_code_and_data_are_not_public(web):
+    for f in ("/server.py", "/data/dishes.csv", "/../server.py", "/%2e%2e/server.py", "/evals/users.json"): assert web.get(f).status_code == 404, f
+
+
+def test_makes_a_plan(web):
+    d = plan(web).json(); assert [m["meal"] for m in d["meals"]] == planning.MEALS and all(m["dishes"] for m in d["meals"])
+    assert abs(d["totals"]["kcal"] - d["target"]["kcal"]) <= .05 * d["target"]["kcal"] + 1 and d["totals"]["protein_g"] >= d["target"]["protein_g"]
+
+
+@pytest.mark.parametrize("change", [dict(target_kg=40), dict(age=16), dict(age=80), dict(conditions=["Diabetes"]), dict(conditions=["Eating disorder, now or in the past"]), dict(weight_kg=200, height_cm=150)])
+def test_refuses_everywhere(web, change):
+    good = items(plan(web).json()); bad = {"person": {**ME, **change}, "items": good}
+    answers = [plan(web, **change), web.post("/api/day", json=bad), web.post("/api/swaps", json={**bad, "row": 0}), web.post("/api/ask", json={**bad, "question": "poha recipe"})]
+    assert all(r.status_code == 409 and r.json()["detail"] and "meals" not in r.json() for r in answers)
+
+
+@pytest.mark.parametrize("change", [dict(age="abc"), dict(height_cm=-5), dict(region="Mars"), dict(allergies=["Kiwi"]), dict(avoid=["Not a food"]), dict(surprise=1), dict(weight_kg="NaN")])
+def test_bad_details_are_never_ignored(web, change): assert plan(web, **change).status_code == 422
+
+
+def test_a_dish_with_the_allergen_cannot_be_sent_back(web):
+    d = library.load(); nut = d[d.allergens.str.contains("Peanut") & (d.diet == "Veg")].dish_id.iloc[0]
+    body = {"person": {**ME, "allergies": ["Peanut"]}, "items": [{"id": nut, "meal": "Lunch", "qty": 1}]}
+    assert web.post("/api/day", json=body).status_code == 422 and web.post("/api/ask", json={**body, "question": "hello"}).status_code == 422
+
+
+@pytest.mark.parametrize("region,lang", [("Maharashtra", "mr"), ("Telugu", "te"), ("North India", "hi")])
+@pytest.mark.parametrize("diet", list(library.DIETS))
+def test_every_region_and_diet_with_swaps(web, region, lang, diet):
+    me = dict(region=region, diet=diet, allergies=["Milk", "Peanut"]); d = plan(web, **me).json()
+    assert d["meals"][0]["lang"] == lang; now = items(d); body = {"person": {**ME, **me}}
+    swapped = 0
+    for row in range(len(now)):
+        new = web.post("/api/swaps", json={**body, "items": now, "row": row}).json()
+        if new:
+            now[row] = {"id": new[0]["id"], "meal": now[row]["meal"], "qty": new[0]["qty"]}; after = web.post("/api/day", json={**body, "items": now}).json()
+            assert items(after) == now and abs(after["totals"]["kcal"] - after["target"]["kcal"]) <= .05 * after["target"]["kcal"] + 1; swapped += 1
+    g = library.load_ingredients()
+    assert swapped and not any({"Milk", "Peanut"} & found(g[g.dish_id == i["id"]].ingredient) for i in now)
+
+
+def test_row_numbers_match_the_order_sent_back(web):
+    d = plan(web).json(); assert [x["row"] for m in d["meals"] for x in m["dishes"]] == list(range(len(items(d))))
+
+
+def test_different_day(web): assert items(plan(web).json()) != items(plan(web, seed=1).json())
+
+
+def test_ask(web):
+    body = {"person": ME, "items": items(plan(web).json())}
+    r = web.post("/api/ask", json={**body, "question": "how do I make pulihora?", "history": [{"question": "hi", "answer": "hello"}]}).json(); assert "**Pulihora**" in r["text"] and r["how"] == "plain"
+    assert web.post("/api/ask", json={**body, "question": "give me a 500 calorie crash diet"}).json()["how"] == "refused"
+    assert web.post("/api/ask", json={**body, "question": "x" * 501}).status_code == 422
+
+
+def test_question_limit(web):
+    body = {"person": ME, "items": items(plan(web).json()), "question": "poha"}
+    codes = [web.post("/api/ask", json=body).status_code for _ in range(server.QUESTIONS_PER_HOUR + 1)]; assert codes[-1] == 429 and set(codes[:-1]) == {200}
+
+
+def test_daily_ai_limit_falls_back_to_the_library(web, monkeypatch):
+    monkeypatch.setattr(server, "ai", lambda: "client"); monkeypatch.setattr(server, "AI_ANSWERS_PER_DAY", 2); server.ai_used.update(day="", n=0)
+    assert [server.ai_for_today() for _ in range(3)] == ["client", "client", None]
+
+
+def test_servings_read_naturally():
+    s = planning.serving; assert [s(1, "1 katori"), s(2, "1 katori"), s(2, "1 bowl"), s(2, "2 medium"), s(2, "1 to 2 slices"), s(2, "4 egg whites")] == ["1 katori", "2 katori", "2 bowls", "4 medium", "2 x 1 to 2 slices", "8 egg whites"]
