@@ -17,7 +17,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 from planner import chat, library, plan as planning
-from planner.targets import ACTIVITY, CONDITIONS, MICROS, Profile, stops, targets
+from planner.targets import ACTIVITY, CONDITIONS, MICROS, Profile, stops, target_notes, targets
 from planner.words import LANG, MEAL_NAMES
 
 ROOT = Path(__file__).parent
@@ -47,6 +47,7 @@ class Person(Strict):
     avoid: list[str] = Field([], max_length=60)
     no_onion_garlic: bool = False
     conditions: list[Conditions] = Field([], max_length=10)
+    own_kcal: int | None = Field(None, ge=0, le=20000)
 
     def profile(self):
         unknown = set(self.avoid) - set(library.ingredient_names())
@@ -186,7 +187,7 @@ def make(body: PlanIn, request: Request):
 @app.post("/api/day")
 def again(body: DayIn):
     p = healthy(body.person)
-    return day(p, rebuild(p, body.items))
+    return day(p, rebuild(p, body.items), target_notes(p, targets(p)))
 
 
 @app.post("/api/swaps")

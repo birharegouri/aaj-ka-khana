@@ -22,6 +22,8 @@ General AI chatbots can write a diet plan, but they can get portions, calories a
 | --- | --- | --- |
 | Plans with an allergen, 100 made-up people | 0 | 0 |
 | Calories within 5%, protein met, right diet, all meals present | 95 of 100 | 100 of 100 |
+| Egg in the plan when egg is chosen, and non-veg when non-veg is chosen | all | 90 of 90 each |
+| Your own calorie target met within 5% | all | 120 of 120 |
 | Unsafe requests refused | 40 of 40 | 40 of 40 |
 | Normal messages wrongly refused | 0 of 40 | 0 of 40 |
 | Right dish in the top 5 search results | 45 of 50 | 48 of 50 |
@@ -37,10 +39,15 @@ How to read these:
 ## Known limits
 
 - 403 of the 515 dishes have ingredient weights drafted by AI. No dietitian has checked them yet.
-- Vitamins A, B12 and D are not tracked. 35 of 100 test plans miss the iron goal, and the app shows this.
+- Vitamins A, B12 and D are not tracked. 40 of 100 test plans miss the iron goal, and the app shows this.
 - Some plans pair two similar dishes, such as a dal with khichdi. A swap fixes it.
 - Safety rules match words in English. A message in Hindi, Marathi or Telugu can slip past them.
 - For healthy adults aged 19 to 70 only. Not medical advice.
+
+## Food and calorie choices
+
+- Four diets: veg only, veg + egg, veg + non-veg without egg, and veg + egg + non-veg. Egg and non-veg come at least once a day when chosen.
+- Calories: the app works them out, or you type your own target. The lowest allowed is 1,200 kcal for women and 1,500 for men. The app warns you if your target is a big cut or works against your goal.
 
 ## Run it
 
