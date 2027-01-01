@@ -93,3 +93,14 @@ def test_daily_ai_limit_falls_back_to_the_library(web, monkeypatch):
 
 def test_servings_read_naturally():
     s = planning.serving; assert [s(1, "1 katori"), s(2, "1 katori"), s(2, "1 bowl"), s(2, "2 medium"), s(2, "1 to 2 slices"), s(2, "4 egg whites")] == ["1 katori", "2 katori", "2 bowls", "4 medium", "2 x 1 to 2 slices", "8 egg whites"]
+
+
+def test_the_ready_made_example_is_what_the_page_asks_for(web, monkeypatch):
+    assert f"seed = {server.EXAMPLE.seed}," in (server.ROOT / "web" / "app.js").read_text()
+    server.example(); monkeypatch.setattr(planning, "make_plan", lambda *a: pytest.fail("the example was worked out again"))
+    assert plan(web, seed=server.EXAMPLE.seed).json()["meals"]
+
+
+def test_running_out_of_time_is_not_called_impossible(web, monkeypatch):
+    def late(*a): raise TimeoutError
+    monkeypatch.setattr(planning, "_solve", late); r = plan(web, seed=99); assert r.status_code == 409 and "ran out of time" in r.json()["detail"][0]
