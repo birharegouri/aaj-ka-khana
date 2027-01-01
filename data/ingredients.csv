@@ -1,0 +1,4449 @@
+dish_id,ingredient,grams
+AL01,"Rice, raw",60.0
+AL02,Curd,150.0
+AL03,"Egg, whole",100.0
+AL04,"Moong, whole",35.0
+AL04,Onion,20.0
+AL04,Tomato,30.0
+AL04,Cucumber,30.0
+AL04,Lemon juice,5.0
+AL04,Coriander leaves,3.0
+AL05,Roasted chana,30.0
+AL06,Peanuts,20.0
+AL07,Cow milk,200.0
+AL08,Banana,100.0
+AL09,Guava,120.0
+AL10,Rolled oats,40.0
+AL10,Cow milk,200.0
+AL10,Banana,50.0
+AL10,Almonds,5.0
+AL11,Rolled oats,45.0
+AL11,Onion,25.0
+AL11,Tomato,25.0
+AL11,Carrot,20.0
+AL11,Green peas,20.0
+AL11,Oil (sunflower),5.0
+AL11,Green chilli,2.0
+AL11,Cumin seeds,1.0
+AL11,Turmeric,0.5
+AL12,"Brown rice, raw",60.0
+AL13,Little millet (varai / samalu),60.0
+AL14,"Egg, whole",100.0
+AL14,Onion,25.0
+AL14,Oil (sunflower),5.0
+AL14,Green chilli,2.0
+AL14,Coriander leaves,2.0
+AL15,Egg white,130.0
+AL15,Onion,25.0
+AL15,Tomato,20.0
+AL15,Oil (sunflower),4.0
+AL15,Green chilli,2.0
+AL15,Coriander leaves,2.0
+AL16,"Chicken breast, skinless",140.0
+AL16,Oil (sunflower),5.0
+AL16,Lemon juice,5.0
+AL16,Garlic,3.0
+AL16,Black pepper,1.0
+AL17,Paneer,50.0
+AL18,Brown bread,56.0
+AL19,Brown bread,60.0
+AL19,Cucumber,30.0
+AL19,Tomato,30.0
+AL19,Potato,30.0
+AL19,Coriander leaves,5.0
+AL19,Mint leaves,3.0
+AL19,Green chilli,1.0
+AL20,Makhana (lotus seeds),20.0
+AL20,Ghee,3.0
+AL21,"Sweet corn, tender",100.0
+AL21,Lemon juice,4.0
+AL21,Red chilli powder,0.5
+AL22,Sweet potato,130.0
+AL23,Cucumber,60.0
+AL23,Tomato,50.0
+AL23,Onion,25.0
+AL23,Carrot,30.0
+AL23,Lemon juice,4.0
+AL24,Curd,60.0
+AL24,Cumin seeds,0.5
+AL24,Coriander leaves,1.0
+AL25,Coconut water,200.0
+AL26,Lemon juice,12.0
+AL27,Apple,140.0
+AL28,"Papaya, ripe",150.0
+AL29,Orange,130.0
+AL30,Mosambi (sweet lime),140.0
+AL31,Pomegranate,100.0
+AL32,Watermelon,200.0
+AL33,"Mango, ripe",130.0
+AL34,Chikoo (sapota),90.0
+AL35,Pear,140.0
+AL36,Custard apple,90.0
+AL37,Pineapple,130.0
+AL38,Amla,60.0
+AL39,"Dates, dry",24.0
+AL40,Almonds,15.0
+AL41,Walnuts,14.0
+AL42,Flaxseed,4.0
+AL42,Sesame seeds,3.0
+AL42,Sunflower seeds,5.0
+AL43,Rice flakes,50.0
+AL43,"Potato, brown skin, big",30.0
+AL43,"Chillies, green - all varieties",3.3
+AL43,Coriander leaves,2.0
+AL43,Curry leaves,2.0
+AL43,"Onion, big",30.0
+AL43,Turmeric powder,0.5
+AL43,Ground nut,20.0
+AL43,Mustard seeds,0.5
+AL43,"Beansprouts, mung, boiled in unsalted water",30.0
+AL43,Chilli powder,0.5
+AL43,"Lemons, flesh only, raw, weighed with peel and pips",17.5
+AL43,"Oil, sunflower",4.0
+AL43,Salt,1.0
+AL44,"Wheat, semolina",60.0
+AL44,Curry leaves,1.3
+AL44,Ground nut,6.7
+AL44,Mustard seeds,0.2
+AL44,"Beansprouts, mung, boiled in unsalted water",20.0
+AL44,Chilli powder,0.2
+AL44,"Oil, sunflower",6.7
+AL44,Salt,0.3
+AL45,Spinach,7.5
+AL45,"Pepper, black",0.1
+AL45,"Button mushroom, fresh",7.7
+AL45,"Egg, poultry, whole, raw",34.0
+AL45,"Egg, poultry, whole, raw",50.0
+AL45,Salt,0.1
+AL45,"Butter, unsalted",2.0
+AL45,"Cheese, provolone",15.0
+AL46,Lettuce,48.0
+AL46,"Tomato, ripe, hybrid",30.0
+AL46,"Potato, brown skin, big",30.0
+AL46,"Pepper, black",0.2
+AL46,"Yogurt, whole milk, plain",30.0
+AL46,"Spring onions, bulbs and tops, raw",25.0
+AL46,"Beansprouts, mung, boiled in unsalted water",40.0
+AL46,Salt,0.5
+AL47,Bajra,7.3
+AL47,Jowar,7.3
+AL47,"Wheat flour, atta",21.8
+AL47,Fenugreek leaves,2.9
+AL47,"Chillies, green - all varieties",0.3
+AL47,Coriander seeds,0.2
+AL47,Cumin seeds,0.2
+AL47,Turmeric powder,0.2
+AL47,"Flour, gram",7.3
+AL47,"Yogurt, whole milk, plain",12.3
+AL47,"Ginger, ground",2.3
+AL47,Chilli powder,0.2
+AL47,"Oil, sunflower",2.5
+AL47,"Oil, sunflower",7.4
+AL47,Salt,1.0
+AL48,"Chillies, green - all varieties",0.8
+AL48,Coriander leaves,0.5
+AL48,"Ginger, fresh",1.6
+AL48,Mustard seeds,0.1
+AL48,"Flour, gram",37.5
+AL48,"Yogurt, whole milk, plain",37.5
+AL48,"Oil, sunflower",1.0
+AL48,Bicarbonate of soda,0.6
+AL48,Salt,0.2
+AL49,"Yogurt, whole milk, plain",100.0
+AL49,"Sugar, white",20.0
+AL50,Cumin seeds,0.2
+AL50,"Yogurt, whole milk, plain",100.0
+AL50,Salt,0.5
+AL51,"Mango, green, raw",50.0
+AL51,Mint leaves,1.0
+AL51,Cumin seeds,0.1
+AL51,"Pepper, black",0.1
+AL51,"Sugar, white",18.0
+AL51,Salt,0.5
+MH01,Rice flakes (poha),60.0
+MH01,Onion,40.0
+MH01,Peanuts,10.0
+MH01,Oil (sunflower),7.0
+MH01,Green chilli,3.0
+MH01,Curry leaves,2.0
+MH01,Coriander leaves,3.0
+MH01,Lemon juice,5.0
+MH01,Mustard seeds,1.0
+MH01,Turmeric,0.5
+MH02,Jowar flour,30.0
+MH02,Bajra flour,15.0
+MH02,Wheat flour (atta),15.0
+MH02,Besan (gram flour),15.0
+MH02,Onion,40.0
+MH02,Coriander leaves,5.0
+MH02,Sesame seeds,3.0
+MH02,Green chilli,3.0
+MH02,Oil (sunflower),7.0
+MH02,Turmeric,0.5
+MH03,Sabudana (sago),50.0
+MH03,Peanuts,20.0
+MH03,Potato,40.0
+MH03,Ghee,7.0
+MH03,Green chilli,3.0
+MH03,Cumin seeds,1.0
+MH03,Lemon juice,5.0
+MH04,Jowar flour,60.0
+MH05,Bajra flour,60.0
+MH06,Besan (gram flour),30.0
+MH06,Onion,40.0
+MH06,Garlic,4.0
+MH06,Oil (sunflower),7.0
+MH06,Green chilli,3.0
+MH06,Coriander leaves,3.0
+MH06,Mustard seeds,1.0
+MH06,Cumin seeds,1.0
+MH06,Turmeric,0.5
+MH06,Hing (asafoetida),0.1
+MH07,Besan (gram flour),40.0
+MH07,Onion,60.0
+MH07,Garlic,4.0
+MH07,Oil (sunflower),9.0
+MH07,Coriander leaves,3.0
+MH07,Mustard seeds,1.0
+MH07,Cumin seeds,1.0
+MH07,Turmeric,0.5
+MH07,Red chilli powder,1.0
+MH07,Hing (asafoetida),0.1
+MH08,Toor dal,30.0
+MH08,Ghee,5.0
+MH08,Turmeric,0.5
+MH08,Cumin seeds,1.0
+MH08,Hing (asafoetida),0.1
+MH09,Toor dal,30.0
+MH09,Jaggery,4.0
+MH09,Tamarind pulp,3.0
+MH09,Fresh coconut,5.0
+MH09,Oil (sunflower),5.0
+MH09,Curry leaves,2.0
+MH09,Coriander leaves,3.0
+MH09,Mustard seeds,1.0
+MH09,Cumin seeds,1.0
+MH09,Turmeric,0.5
+MH09,Red chilli powder,1.0
+MH09,Hing (asafoetida),0.1
+MH10,Matki (moth bean),40.0
+MH10,Onion,40.0
+MH10,Tomato,30.0
+MH10,Dry coconut,4.0
+MH10,Garlic,4.0
+MH10,Oil (sunflower),7.0
+MH10,Coriander leaves,3.0
+MH10,Mustard seeds,1.0
+MH10,Cumin seeds,1.0
+MH10,Turmeric,0.5
+MH10,Red chilli powder,1.0
+MH10,Hing (asafoetida),0.1
+MH100,Besan (gram flour),22.0
+MH100,Oil (sunflower),14.0
+MH100,Onion,50.0
+MH100,Dry coconut,5.0
+MH100,Garlic,5.0
+MH100,Red chilli powder,2.0
+MH100,Coriander seeds,2.0
+MH100,Coriander leaves,3.0
+MH100,Turmeric,0.5
+MH101,Brinjal,160.0
+MH101,Spring onion,25.0
+MH101,Peanuts,8.0
+MH101,Garlic,5.0
+MH101,Oil (sunflower),7.0
+MH101,Green chilli,4.0
+MH101,Coriander leaves,4.0
+MH102,Brinjal,110.0
+MH102,Semolina (rava/suji),8.0
+MH102,Rice flour,6.0
+MH102,Oil (sunflower),8.0
+MH102,Red chilli powder,1.0
+MH102,Turmeric,0.5
+MH103,Besan (gram flour),35.0
+MH103,Onion,55.0
+MH103,Dry coconut,6.0
+MH103,Garlic,5.0
+MH103,Ginger,3.0
+MH103,Oil (sunflower),9.0
+MH103,Red chilli powder,2.0
+MH103,Coriander seeds,2.0
+MH103,Coriander leaves,3.0
+MH103,Mustard seeds,1.0
+MH103,Cumin seeds,1.0
+MH103,Turmeric,0.5
+MH103,Hing (asafoetida),0.1
+MH104,Carrot,80.0
+MH104,Peanuts,6.0
+MH104,Lemon juice,4.0
+MH104,Oil (sunflower),2.0
+MH104,Coriander leaves,3.0
+MH104,Mustard seeds,1.0
+MH105,Beetroot,70.0
+MH105,Curd,50.0
+MH105,Peanuts,5.0
+MH105,Oil (sunflower),2.0
+MH105,Coriander leaves,3.0
+MH105,Mustard seeds,1.0
+MH106,Cabbage,70.0
+MH106,Fresh coconut,5.0
+MH106,Peanuts,5.0
+MH106,Lemon juice,4.0
+MH106,Oil (sunflower),2.0
+MH106,Coriander leaves,3.0
+MH106,Mustard seeds,1.0
+MH107,Radish,80.0
+MH107,Curd,50.0
+MH107,Coriander leaves,3.0
+MH107,Oil (sunflower),2.0
+MH107,Mustard seeds,1.0
+MH108,Chana dal,20.0
+MH108,Carrot,40.0
+MH108,Fresh coconut,5.0
+MH108,Lemon juice,5.0
+MH108,Oil (sunflower),3.0
+MH108,Green chilli,2.0
+MH108,Coriander leaves,3.0
+MH108,Mustard seeds,1.0
+MH108,Hing (asafoetida),0.1
+MH109,Chana dal,25.0
+MH109,Raw mango,25.0
+MH109,Fresh coconut,5.0
+MH109,Oil (sunflower),4.0
+MH109,Green chilli,2.0
+MH109,Coriander leaves,3.0
+MH109,Mustard seeds,1.0
+MH109,Turmeric,0.5
+MH109,Hing (asafoetida),0.1
+MH11,Matki (moth bean),45.0
+MH11,Potato,40.0
+MH11,Onion,60.0
+MH11,Tomato,40.0
+MH11,Dry coconut,6.0
+MH11,Garlic,5.0
+MH11,Oil (sunflower),10.0
+MH11,Coriander leaves,4.0
+MH11,Mustard seeds,1.0
+MH11,Cumin seeds,1.0
+MH11,Turmeric,0.5
+MH11,Red chilli powder,3.0
+MH11,Hing (asafoetida),0.1
+MH110,Pumpkin,90.0
+MH110,Curd,80.0
+MH110,Peanuts,4.0
+MH110,Oil (sunflower),2.0
+MH110,Green chilli,2.0
+MH110,Coriander leaves,3.0
+MH110,Mustard seeds,1.0
+MH111,Peanuts,10.0
+MH111,Garlic,1.5
+MH111,Red chilli powder,1.0
+MH111,Cumin seeds,0.5
+MH112,Flaxseed,10.0
+MH112,Garlic,1.0
+MH112,Red chilli powder,1.0
+MH112,Cumin seeds,0.5
+MH113,Niger seeds (karale),10.0
+MH113,Garlic,1.0
+MH113,Red chilli powder,1.0
+MH113,Cumin seeds,0.5
+MH114,Sesame seeds,10.0
+MH114,Garlic,1.0
+MH114,Red chilli powder,1.0
+MH114,Cumin seeds,0.5
+MH115,Dry coconut,7.0
+MH115,Garlic,3.0
+MH115,Peanuts,2.0
+MH115,Red chilli powder,1.5
+MH116,Green chilli,10.0
+MH116,Garlic,4.0
+MH116,Peanuts,6.0
+MH116,Oil (sunflower),2.0
+MH116,Coriander leaves,2.0
+MH117,"Rice, raw",60.0
+MH117,Green peas,40.0
+MH117,Onion,25.0
+MH117,Fresh coconut,5.0
+MH117,Oil (sunflower),5.0
+MH117,Ghee,3.0
+MH117,Coriander seeds,1.0
+MH117,Red chilli powder,1.0
+MH117,Mustard seeds,1.0
+MH117,Cumin seeds,1.0
+MH117,Turmeric,0.5
+MH117,Hing (asafoetida),0.1
+MH118,"Rice, raw",60.0
+MH118,Field bean (vaal),20.0
+MH118,Onion,20.0
+MH118,Fresh coconut,6.0
+MH118,Oil (sunflower),7.0
+MH118,Coriander seeds,1.0
+MH118,Red chilli powder,1.0
+MH118,Mustard seeds,1.0
+MH118,Cumin seeds,1.0
+MH118,Turmeric,0.5
+MH118,Hing (asafoetida),0.1
+MH119,"Rice, raw",55.0
+MH119,Chana dal,4.0
+MH119,Urad dal,3.0
+MH119,Ghee,6.0
+MH119,Cumin seeds,0.5
+MH119,Turmeric,0.5
+MH12,"Moong, whole",40.0
+MH12,Onion,40.0
+MH12,Tomato,30.0
+MH12,Fresh coconut,5.0
+MH12,Oil (sunflower),6.0
+MH12,Coriander leaves,3.0
+MH12,Mustard seeds,1.0
+MH12,Cumin seeds,1.0
+MH12,Turmeric,0.5
+MH12,Red chilli powder,1.0
+MH12,Hing (asafoetida),0.1
+MH120,"Rice, raw",40.0
+MH120,"Moong, whole",25.0
+MH120,Onion,25.0
+MH120,Peanuts,5.0
+MH120,Oil (sunflower),5.0
+MH120,Ghee,3.0
+MH120,Red chilli powder,1.0
+MH120,Coriander seeds,1.0
+MH120,Mustard seeds,1.0
+MH120,Cumin seeds,1.0
+MH120,Turmeric,0.5
+MH120,Hing (asafoetida),0.1
+MH121,Goat meat (shoulder),90.0
+MH121,Onion,40.0
+MH121,Tomato,25.0
+MH121,Dry coconut,5.0
+MH121,Sesame seeds,2.0
+MH121,Garlic,6.0
+MH121,Ginger,5.0
+MH121,Oil (sunflower),8.0
+MH121,Red chilli powder,4.0
+MH121,Coriander seeds,2.0
+MH121,Turmeric,0.5
+MH122,Goat meat (shoulder),80.0
+MH122,Fresh coconut,20.0
+MH122,Cashew nuts,5.0
+MH122,Poppy seeds,2.0
+MH122,Sesame seeds,2.0
+MH122,Garlic,4.0
+MH122,Ginger,4.0
+MH122,Ghee,4.0
+MH122,Black pepper,1.0
+MH123,Goat meat (shoulder),110.0
+MH123,Onion,60.0
+MH123,Dry coconut,8.0
+MH123,Garlic,6.0
+MH123,Ginger,5.0
+MH123,Oil (sunflower),8.0
+MH123,Red chilli powder,3.0
+MH123,Coriander seeds,3.0
+MH123,Turmeric,0.5
+MH123,Coriander leaves,3.0
+MH124,Goat leg / mince,100.0
+MH124,Green peas,25.0
+MH124,Onion,50.0
+MH124,Tomato,50.0
+MH124,Garlic,4.0
+MH124,Ginger,4.0
+MH124,Turmeric,0.5
+MH124,Red chilli powder,2.0
+MH124,Coriander seeds,2.0
+MH124,Coriander leaves,3.0
+MH124,Oil (sunflower),7.0
+MH125,"Chicken thigh, skinless",110.0
+MH125,Onion,60.0
+MH125,Dry coconut,7.0
+MH125,Garlic,6.0
+MH125,Ginger,5.0
+MH125,Oil (sunflower),7.0
+MH125,Red chilli powder,3.0
+MH125,Coriander seeds,3.0
+MH125,Turmeric,0.5
+MH125,Coriander leaves,3.0
+MH126,"Chicken thigh, skinless",110.0
+MH126,Onion,60.0
+MH126,Fresh coconut,20.0
+MH126,Garlic,5.0
+MH126,Ginger,5.0
+MH126,Oil (sunflower),7.0
+MH126,Red chilli powder,3.0
+MH126,Coriander seeds,3.0
+MH126,Turmeric,0.5
+MH126,Poppy seeds,1.0
+MH126,Coriander leaves,3.0
+MH127,"Chicken breast, skinless",120.0
+MH127,Onion,60.0
+MH127,Dry coconut,5.0
+MH127,Garlic,7.0
+MH127,Ginger,5.0
+MH127,Poppy seeds,2.0
+MH127,Jowar flour,4.0
+MH127,Oil (sunflower),10.0
+MH127,Red chilli powder,4.0
+MH127,Coriander seeds,3.0
+MH127,Black pepper,1.0
+MH127,Turmeric,0.5
+MH128,Mackerel (bangda),130.0
+MH128,Semolina (rava/suji),6.0
+MH128,Rice flour,4.0
+MH128,Oil (sunflower),7.0
+MH128,Garlic,4.0
+MH128,Red chilli powder,2.0
+MH128,Turmeric,0.5
+MH129,Mackerel (bangda),130.0
+MH129,Onion,30.0
+MH129,Fresh coconut,10.0
+MH129,Garlic,6.0
+MH129,Oil (sunflower),7.0
+MH129,Red chilli powder,3.0
+MH129,Turmeric,0.5
+MH13,Brinjal,130.0
+MH13,Peanuts,12.0
+MH13,Dry coconut,5.0
+MH13,Sesame seeds,3.0
+MH13,Onion,30.0
+MH13,Jaggery,3.0
+MH13,Tamarind pulp,2.0
+MH13,Oil (sunflower),8.0
+MH13,Red chilli powder,2.0
+MH13,Turmeric,0.5
+MH13,Hing (asafoetida),0.1
+MH130,Pomfret,140.0
+MH130,Semolina (rava/suji),6.0
+MH130,Rice flour,4.0
+MH130,Oil (sunflower),7.0
+MH130,Garlic,4.0
+MH130,Ginger,3.0
+MH130,Red chilli powder,2.0
+MH130,Lemon juice,4.0
+MH130,Turmeric,0.5
+MH131,Pomfret,120.0
+MH131,Fresh coconut,22.0
+MH131,Onion,30.0
+MH131,Garlic,4.0
+MH131,Oil (sunflower),6.0
+MH131,Red chilli powder,2.0
+MH131,Coriander seeds,2.0
+MH131,Turmeric,0.5
+MH132,Surmai / vanjaram,110.0
+MH132,Fresh coconut,20.0
+MH132,Onion,35.0
+MH132,Tomato,20.0
+MH132,Garlic,4.0
+MH132,Tamarind pulp,3.0
+MH132,Oil (sunflower),6.0
+MH132,Red chilli powder,2.0
+MH132,Coriander seeds,2.0
+MH132,Turmeric,0.5
+MH133,Bombay duck (bombil),150.0
+MH133,Semolina (rava/suji),10.0
+MH133,Rice flour,6.0
+MH133,Oil (sunflower),9.0
+MH133,Garlic,4.0
+MH133,Red chilli powder,2.0
+MH133,Lemon juice,4.0
+MH133,Turmeric,0.5
+MH134,Prawns,140.0
+MH134,Onion,60.0
+MH134,Tomato,40.0
+MH134,Garlic,5.0
+MH134,Ginger,4.0
+MH134,Oil (sunflower),7.0
+MH134,Red chilli powder,2.0
+MH134,Coriander seeds,2.0
+MH134,Turmeric,0.5
+MH134,Coriander leaves,3.0
+MH135,"Rice, raw",60.0
+MH135,Prawns,90.0
+MH135,Onion,50.0
+MH135,Tomato,30.0
+MH135,Fresh coconut,8.0
+MH135,Garlic,5.0
+MH135,Ginger,4.0
+MH135,Oil (sunflower),8.0
+MH135,Red chilli powder,2.0
+MH135,Coriander seeds,2.0
+MH135,Turmeric,0.5
+MH135,Coriander leaves,3.0
+MH136,Crab,140.0
+MH136,Onion,55.0
+MH136,Fresh coconut,15.0
+MH136,Garlic,6.0
+MH136,Ginger,4.0
+MH136,Oil (sunflower),7.0
+MH136,Red chilli powder,3.0
+MH136,Coriander seeds,3.0
+MH136,Turmeric,0.5
+MH136,Coriander leaves,3.0
+MH137,Clams (tisrya),130.0
+MH137,Onion,50.0
+MH137,Fresh coconut,12.0
+MH137,Garlic,5.0
+MH137,Oil (sunflower),7.0
+MH137,Red chilli powder,2.0
+MH137,Coriander seeds,1.0
+MH137,Turmeric,0.5
+MH137,Coriander leaves,3.0
+MH138,Sardine (tarli),120.0
+MH138,Onion,30.0
+MH138,Garlic,6.0
+MH138,Oil (sunflower),6.0
+MH138,Red chilli powder,3.0
+MH138,Turmeric,0.5
+MH138,Coriander leaves,3.0
+MH139,Goat liver,110.0
+MH139,Onion,50.0
+MH139,Tomato,25.0
+MH139,Garlic,5.0
+MH139,Ginger,4.0
+MH139,Oil (sunflower),7.0
+MH139,Red chilli powder,2.0
+MH139,Coriander seeds,1.0
+MH139,Black pepper,1.0
+MH139,Turmeric,0.5
+MH139,Coriander leaves,3.0
+MH14,Potato,130.0
+MH14,Onion,30.0
+MH14,Oil (sunflower),7.0
+MH14,Green chilli,3.0
+MH14,Curry leaves,2.0
+MH14,Coriander leaves,3.0
+MH14,Mustard seeds,1.0
+MH14,Turmeric,0.5
+MH14,Hing (asafoetida),0.1
+MH140,"Egg, whole",100.0
+MH140,Onion,80.0
+MH140,Garlic,4.0
+MH140,Oil (sunflower),7.0
+MH140,Red chilli powder,2.0
+MH140,Coriander seeds,1.0
+MH140,Turmeric,0.5
+MH140,Coriander leaves,3.0
+MH141,Matki (moth bean),35.0
+MH141,Potato,25.0
+MH141,Onion,45.0
+MH141,Tomato,20.0
+MH141,Dry coconut,4.0
+MH141,Garlic,4.0
+MH141,Besan (gram flour),8.0
+MH141,Oil (sunflower),13.0
+MH141,White bread (pav),60.0
+MH141,Red chilli powder,2.0
+MH141,Coriander leaves,3.0
+MH141,Mustard seeds,1.0
+MH141,Cumin seeds,1.0
+MH141,Turmeric,0.5
+MH141,Hing (asafoetida),0.1
+MH142,Potato,70.0
+MH142,Besan (gram flour),18.0
+MH142,White bread (pav),40.0
+MH142,Garlic,3.0
+MH142,Green chilli,3.0
+MH142,Peanuts,3.0
+MH142,Oil (sunflower),10.0
+MH142,Coriander leaves,2.0
+MH142,Mustard seeds,1.0
+MH142,Turmeric,0.5
+MH143,Sabudana (sago),30.0
+MH143,Potato,45.0
+MH143,Peanuts,12.0
+MH143,Oil (sunflower),10.0
+MH143,Green chilli,2.0
+MH143,Cumin seeds,1.0
+MH143,Coriander leaves,2.0
+MH144,Onion,70.0
+MH144,Besan (gram flour),28.0
+MH144,Oil (sunflower),12.0
+MH144,Red chilli powder,1.0
+MH144,Coriander leaves,3.0
+MH144,Turmeric,0.5
+MH145,Colocasia leaves (alu),45.0
+MH145,Besan (gram flour),30.0
+MH145,Jaggery,4.0
+MH145,Tamarind pulp,3.0
+MH145,Sesame seeds,3.0
+MH145,Oil (sunflower),7.0
+MH145,Red chilli powder,1.0
+MH145,Turmeric,0.5
+MH145,Hing (asafoetida),0.1
+MH146,Cabbage,50.0
+MH146,Besan (gram flour),30.0
+MH146,Rice flour,6.0
+MH146,Sesame seeds,3.0
+MH146,Oil (sunflower),6.0
+MH146,Red chilli powder,1.0
+MH146,Turmeric,0.5
+MH146,Coriander leaves,3.0
+MH147,Rice flakes (poha),25.0
+MH147,Peanuts,6.0
+MH147,Roasted chana,5.0
+MH147,Dry coconut,2.0
+MH147,Oil (sunflower),4.0
+MH147,Curry leaves,1.0
+MH147,Red chilli powder,0.5
+MH147,Turmeric,0.5
+MH147,Mustard seeds,0.5
+MH148,Puffed rice,25.0
+MH148,Peanuts,8.0
+MH148,Garlic,3.0
+MH148,Oil (sunflower),6.0
+MH148,Red chilli powder,1.5
+MH148,Curry leaves,1.0
+MH148,Turmeric,0.5
+MH149,Puffed rice,25.0
+MH149,Roasted chana,8.0
+MH149,Peanuts,5.0
+MH149,Onion,30.0
+MH149,Tomato,30.0
+MH149,Potato,20.0
+MH149,Coriander leaves,4.0
+MH149,Lemon juice,4.0
+MH149,Red chilli powder,0.5
+MH15,Spinach,100.0
+MH15,Chana dal,10.0
+MH15,Peanuts,8.0
+MH15,Besan (gram flour),5.0
+MH15,Tamarind pulp,2.0
+MH15,Jaggery,3.0
+MH15,Oil (sunflower),6.0
+MH15,Mustard seeds,1.0
+MH15,Cumin seeds,1.0
+MH15,Turmeric,0.5
+MH15,Red chilli powder,1.0
+MH15,Hing (asafoetida),0.1
+MH150,Dry peas,30.0
+MH150,Potato,120.0
+MH150,Onion,25.0
+MH150,Oil (sunflower),8.0
+MH150,Tamarind pulp,4.0
+MH150,Jaggery,4.0
+MH150,Coriander leaves,4.0
+MH150,Red chilli powder,1.0
+MH150,Cumin seeds,1.0
+MH150,Turmeric,0.5
+MH151,Peanuts,15.0
+MH151,Jaggery,10.0
+MH152,Ragi flour,15.0
+MH152,Jaggery,9.0
+MH152,Ghee,6.0
+MH152,Almonds,2.0
+MH153,Rice flour,25.0
+MH153,Fresh coconut,25.0
+MH153,Jaggery,16.0
+MH153,Ghee,4.0
+MH154,Wheat flour (atta),28.0
+MH154,Jaggery,20.0
+MH154,Sesame seeds,4.0
+MH154,Besan (gram flour),3.0
+MH154,Ghee,5.0
+MH155,Bottle gourd,120.0
+MH155,Cow milk,120.0
+MH155,Sugar,15.0
+MH155,Ghee,5.0
+MH155,Almonds,3.0
+MH156,Cow milk,250.0
+MH156,Sugar,12.0
+MH156,Almonds,3.0
+MH156,Pistachios,2.0
+MH157,Semolina (rava/suji),30.0
+MH157,Ghee,12.0
+MH157,Sugar,22.0
+MH157,Cow milk,50.0
+MH157,Cashew nuts,3.0
+MH157,Raisins,3.0
+MH158,"Rice, raw",35.0
+MH158,Fresh coconut,20.0
+MH158,Jaggery,22.0
+MH158,Ghee,6.0
+MH158,Cashew nuts,3.0
+MH158,Raisins,3.0
+MH159,"Rice, parboiled, milled",48.0
+MH159,"Bengal gram, dal",6.0
+MH159,"Black gram, dal",6.0
+MH159,Brinjal - all varieties,60.0
+MH159,"Tamarind, pulp",12.0
+MH159,Curry leaves,1.2
+MH159,Asafoetida,0.2
+MH159,Coriander seeds,0.6
+MH159,Cumin seeds,0.6
+MH159,"Pepper, black",0.6
+MH159,Turmeric powder,0.3
+MH159,Cashew nut,6.0
+MH159,Mustard seeds,0.3
+MH159,Chilli powder,0.3
+MH159,"Oil, sunflower",2.4
+MH159,Salt,0.2
+MH16,Cabbage,130.0
+MH16,Chana dal,8.0
+MH16,Oil (sunflower),5.0
+MH16,Fresh coconut,5.0
+MH16,Green chilli,3.0
+MH16,Coriander leaves,3.0
+MH16,Mustard seeds,1.0
+MH16,Turmeric,0.5
+MH16,Hing (asafoetida),0.1
+MH160,"Wheat, semolina",2.5
+MH160,"Cardamom, green",0.1
+MH160,Turmeric powder,0.1
+MH160,"Flour, gram",12.5
+MH160,"Sugar, icing",12.5
+MH160,"Ghee, butter",7.5
+MH161,"Gingelly seeds, white",12.5
+MH161,"Jaggery, cane",12.5
+MH162,"Cardamom, green",0.3
+MH162,Pistachio nuts,0.5
+MH162,"Milk, whole, Cow",0.9
+MH162,"Yogurt, whole milk, plain",137.8
+MH162,Saffron,0.0
+MH162,"Sugar, icing",12.8
+MH163,"Capsicum, green",14.9
+MH163,Cauliflower,25.0
+MH163,"French beans, hybrid",6.0
+MH163,"Peas, fresh",29.0
+MH163,"Tomato, ripe, hybrid",72.0
+MH163,"Carrot, orange",25.6
+MH163,"Potato, brown skin, big",42.0
+MH163,"Chillies, green - all varieties",0.4
+MH163,Coriander leaves,4.9
+MH163,"Garlic, small clove",0.4
+MH163,"Ginger, fresh",0.4
+MH163,"Onion, big",24.0
+MH163,"Cardamom, black",0.0
+MH163,"Chillies, red",0.9
+MH163,Cloves,0.4
+MH163,Coriander seeds,0.7
+MH163,Cumin seeds,1.2
+MH163,Cumin seeds,0.4
+MH163,Mace,0.4
+MH163,Nutmeg,0.1
+MH163,"Pepper, black",0.4
+MH163,Turmeric powder,0.1
+MH163,Turmeric powder,0.4
+MH163,Fennel seeds,0.7
+MH163,"Ginger, ground",0.4
+MH163,Chilli powder,0.4
+MH163,"Cinnamon, ground",0.3
+MH163,"Lemons, flesh only, raw, weighed with peel and pips",6.0
+MH163,Salt,0.2
+MH163,Salt,0.8
+MH163,"Butter, unsalted",8.1
+MH163,"Butter, unsalted",16.2
+MH163,Star anise,0.3
+MH163,"Siva's, amhur powder",0.7
+MH163,White hamburger buns,103.2
+MH17,Tendli / dondakaya,130.0
+MH17,Oil (sunflower),6.0
+MH17,Peanuts,5.0
+MH17,Fresh coconut,5.0
+MH17,Mustard seeds,1.0
+MH17,Turmeric,0.5
+MH17,Red chilli powder,1.0
+MH17,Hing (asafoetida),0.1
+MH18,"Rice, raw",60.0
+MH18,Tendli / dondakaya,40.0
+MH18,Green peas,25.0
+MH18,Brinjal,25.0
+MH18,Cashew nuts,5.0
+MH18,Fresh coconut,5.0
+MH18,Ghee,5.0
+MH18,Oil (sunflower),5.0
+MH18,Coriander seeds,2.0
+MH18,Cumin seeds,1.0
+MH18,Mustard seeds,1.0
+MH18,Turmeric,0.5
+MH18,Red chilli powder,1.0
+MH18,Hing (asafoetida),0.1
+MH19,Cucumber,90.0
+MH19,Tomato,30.0
+MH19,Curd,50.0
+MH19,Peanuts,8.0
+MH19,Coriander leaves,3.0
+MH19,Oil (sunflower),2.0
+MH19,Mustard seeds,1.0
+MH20,Coriander leaves,40.0
+MH20,Besan (gram flour),35.0
+MH20,Sesame seeds,3.0
+MH20,Oil (sunflower),7.0
+MH20,Garlic,3.0
+MH20,Red chilli powder,1.0
+MH20,Turmeric,0.5
+MH20,Hing (asafoetida),0.1
+MH21,Wheat flour (atta),25.0
+MH21,Chana dal,20.0
+MH21,Jaggery,18.0
+MH21,Ghee,5.0
+MH22,"Egg, whole",100.0
+MH22,Onion,60.0
+MH22,Tomato,50.0
+MH22,Dry coconut,7.0
+MH22,Garlic,5.0
+MH22,Ginger,4.0
+MH22,Oil (sunflower),8.0
+MH22,Red chilli powder,2.0
+MH22,Coriander seeds,2.0
+MH22,Turmeric,0.5
+MH22,Coriander leaves,3.0
+MH23,"Chicken thigh, skinless",120.0
+MH23,Onion,60.0
+MH23,Tomato,30.0
+MH23,Dry coconut,7.0
+MH23,Sesame seeds,3.0
+MH23,Garlic,6.0
+MH23,Ginger,5.0
+MH23,Oil (sunflower),8.0
+MH23,Red chilli powder,3.0
+MH23,Coriander seeds,2.0
+MH23,Turmeric,0.5
+MH23,Coriander leaves,3.0
+MH24,Surmai / vanjaram,120.0
+MH24,Semolina (rava/suji),8.0
+MH24,Rice flour,5.0
+MH24,Tamarind pulp,2.0
+MH24,Oil (sunflower),8.0
+MH24,Garlic,4.0
+MH24,Red chilli powder,2.0
+MH24,Turmeric,0.5
+MH25,Prawns,130.0
+MH25,Onion,50.0
+MH25,Tomato,30.0
+MH25,Fresh coconut,20.0
+MH25,Garlic,5.0
+MH25,Tamarind pulp,3.0
+MH25,Oil (sunflower),7.0
+MH25,Red chilli powder,2.0
+MH25,Coriander seeds,2.0
+MH25,Turmeric,0.5
+MH26,Rice flakes (poha),55.0
+MH26,Onion,40.0
+MH26,Fresh coconut,15.0
+MH26,Tomato,30.0
+MH26,Peanuts,8.0
+MH26,Oil (sunflower),5.0
+MH26,Lemon juice,5.0
+MH26,Coriander leaves,3.0
+MH26,Green chilli,2.0
+MH26,Mustard seeds,1.0
+MH26,Hing (asafoetida),0.1
+MH27,Rice flakes (poha),55.0
+MH27,Potato,50.0
+MH27,Onion,25.0
+MH27,Oil (sunflower),7.0
+MH27,Green chilli,3.0
+MH27,Curry leaves,2.0
+MH27,Coriander leaves,3.0
+MH27,Lemon juice,5.0
+MH27,Mustard seeds,1.0
+MH27,Turmeric,0.5
+MH28,Rice flakes (poha),50.0
+MH28,Curd,120.0
+MH28,Oil (sunflower),3.0
+MH28,Green chilli,2.0
+MH28,Curry leaves,2.0
+MH28,Coriander leaves,3.0
+MH28,Mustard seeds,1.0
+MH28,Hing (asafoetida),0.1
+MH29,Rice flour,45.0
+MH29,Curd,80.0
+MH29,Oil (sunflower),6.0
+MH29,Garlic,4.0
+MH29,Green chilli,3.0
+MH29,Coriander leaves,3.0
+MH29,Mustard seeds,1.0
+MH29,Turmeric,0.5
+MH29,Hing (asafoetida),0.1
+MH30,Rice flour,60.0
+MH30,Oil (sunflower),5.0
+MH30,Fresh coconut,8.0
+MH31,"Rice, raw",50.0
+MH31,Urad dal,15.0
+MH31,Rice flakes (poha),5.0
+MH31,Oil (sunflower),5.0
+MH32,Besan (gram flour),40.0
+MH32,Rice flour,12.0
+MH32,Onion,30.0
+MH32,Coriander leaves,4.0
+MH32,Oil (sunflower),6.0
+MH32,Green chilli,2.0
+MH32,Turmeric,0.5
+MH32,Cumin seeds,1.0
+MH33,"Moong, whole",50.0
+MH33,Onion,20.0
+MH33,Ginger,3.0
+MH33,Garlic,3.0
+MH33,Green chilli,3.0
+MH33,Coriander leaves,3.0
+MH33,Oil (sunflower),5.0
+MH34,Ragi flour,40.0
+MH34,Rice flour,12.0
+MH34,Curd,30.0
+MH34,Onion,25.0
+MH34,Oil (sunflower),5.0
+MH34,Green chilli,2.0
+MH34,Coriander leaves,3.0
+MH34,Cumin seeds,1.0
+MH35,Rajgira (amaranth) flour,30.0
+MH35,Sabudana (sago),15.0
+MH35,Potato,50.0
+MH35,Peanuts,10.0
+MH35,Ghee,6.0
+MH35,Green chilli,2.0
+MH35,Cumin seeds,1.0
+MH35,Coriander leaves,3.0
+MH36,Little millet (varai / samalu),55.0
+MH36,Ghee,4.0
+MH36,Peanuts,6.0
+MH36,Cumin seeds,1.0
+MH36,Green chilli,2.0
+MH37,Peanuts,25.0
+MH37,Jaggery,4.0
+MH37,Ghee,3.0
+MH37,Cumin seeds,1.0
+MH37,Green chilli,3.0
+MH38,Rajgira (amaranth) flour,50.0
+MH38,Potato,40.0
+MH38,Ghee,6.0
+MH38,Green chilli,2.0
+MH38,Coriander leaves,3.0
+MH39,Semolina (rava/suji),50.0
+MH39,Onion,35.0
+MH39,Green peas,15.0
+MH39,Oil (sunflower),7.0
+MH39,Green chilli,3.0
+MH39,Curry leaves,2.0
+MH39,Coriander leaves,3.0
+MH39,Fresh coconut,5.0
+MH39,Mustard seeds,1.0
+MH39,Turmeric,0.5
+MH40,Jowar flour,30.0
+MH40,Besan (gram flour),15.0
+MH40,Wheat flour (atta),15.0
+MH40,Methi leaves,35.0
+MH40,Oil (sunflower),7.0
+MH40,Sesame seeds,3.0
+MH40,Red chilli powder,1.0
+MH40,Turmeric,0.5
+MH41,Jowar flour,35.0
+MH41,Rice flour,15.0
+MH41,Besan (gram flour),10.0
+MH41,Cucumber,50.0
+MH41,Oil (sunflower),6.0
+MH41,Green chilli,2.0
+MH41,Coriander leaves,3.0
+MH41,Cumin seeds,1.0
+MH42,Jowar flour,30.0
+MH42,Wheat flour (atta),20.0
+MH42,Besan (gram flour),10.0
+MH42,Bottle gourd,50.0
+MH42,Oil (sunflower),6.0
+MH42,Sesame seeds,3.0
+MH42,Green chilli,2.0
+MH42,Turmeric,0.5
+MH43,"Rice, raw",55.0
+MH43,Onion,40.0
+MH43,Peanuts,8.0
+MH43,Oil (sunflower),7.0
+MH43,Red chilli powder,1.0
+MH43,Curry leaves,2.0
+MH43,Coriander leaves,3.0
+MH43,Mustard seeds,1.0
+MH43,Turmeric,0.5
+MH44,Wheat flour (atta),50.0
+MH44,Onion,40.0
+MH44,Peanuts,6.0
+MH44,Oil (sunflower),7.0
+MH44,Red chilli powder,1.0
+MH44,Curry leaves,2.0
+MH44,Coriander leaves,3.0
+MH44,Mustard seeds,1.0
+MH44,Turmeric,0.5
+MH44,Lemon juice,4.0
+MH45,Ragi flour,25.0
+MH45,Curd,60.0
+MH45,Garlic,2.0
+MH45,Cumin seeds,1.0
+MH45,Coriander leaves,2.0
+MH46,Jowar flour,25.0
+MH46,Curd,60.0
+MH46,Garlic,2.0
+MH46,Cumin seeds,1.0
+MH46,Coriander leaves,2.0
+MH47,Ragi flour,60.0
+MH48,Rice flour,60.0
+MH49,Wheat flour (atta),50.0
+MH49,Oil (sunflower),4.0
+MH50,Jowar flour,45.0
+MH50,"Urad, whole",15.0
+MH51,Bajra flour,58.0
+MH51,Sesame seeds,4.0
+MH52,Chana dal,25.0
+MH52,Dry coconut,4.0
+MH52,Onion,15.0
+MH52,Jaggery,3.0
+MH52,Tamarind pulp,3.0
+MH52,Oil (sunflower),5.0
+MH52,Red chilli powder,1.0
+MH52,Coriander seeds,1.0
+MH52,Mustard seeds,1.0
+MH52,Cumin seeds,1.0
+MH52,Turmeric,0.5
+MH52,Hing (asafoetida),0.1
+MH53,"Masoor, whole",40.0
+MH53,Onion,50.0
+MH53,Tomato,40.0
+MH53,Garlic,5.0
+MH53,Ginger,3.0
+MH53,Oil (sunflower),8.0
+MH53,Red chilli powder,2.0
+MH53,Coriander seeds,2.0
+MH53,Coriander leaves,3.0
+MH53,Turmeric,0.5
+MH53,Cumin seeds,1.0
+MH54,Moong dal,30.0
+MH54,Ghee,4.0
+MH54,Turmeric,0.5
+MH54,Cumin seeds,1.0
+MH54,Hing (asafoetida),0.1
+MH55,Horse gram,30.0
+MH55,Onion,30.0
+MH55,Garlic,4.0
+MH55,Oil (sunflower),6.0
+MH55,Red chilli powder,1.0
+MH55,Coriander leaves,3.0
+MH55,Mustard seeds,1.0
+MH55,Cumin seeds,1.0
+MH55,Turmeric,0.5
+MH55,Hing (asafoetida),0.1
+MH56,Horse gram,40.0
+MH56,Onion,40.0
+MH56,Fresh coconut,6.0
+MH56,Garlic,3.0
+MH56,Oil (sunflower),6.0
+MH56,Red chilli powder,1.0
+MH56,Coriander leaves,3.0
+MH56,Mustard seeds,1.0
+MH56,Cumin seeds,1.0
+MH56,Turmeric,0.5
+MH56,Hing (asafoetida),0.1
+MH57,Black eyed bean,40.0
+MH57,Onion,40.0
+MH57,Tomato,30.0
+MH57,Dry coconut,4.0
+MH57,Garlic,4.0
+MH57,Oil (sunflower),6.0
+MH57,Red chilli powder,1.0
+MH57,Coriander leaves,3.0
+MH57,Mustard seeds,1.0
+MH57,Cumin seeds,1.0
+MH57,Turmeric,0.5
+MH57,Hing (asafoetida),0.1
+MH58,Field bean (vaal),40.0
+MH58,Onion,30.0
+MH58,Fresh coconut,8.0
+MH58,Jaggery,3.0
+MH58,Oil (sunflower),6.0
+MH58,Red chilli powder,1.0
+MH58,Coriander leaves,3.0
+MH58,Mustard seeds,1.0
+MH58,Cumin seeds,1.0
+MH58,Turmeric,0.5
+MH58,Hing (asafoetida),0.1
+MH59,Green peas,120.0
+MH59,Onion,35.0
+MH59,Fresh coconut,10.0
+MH59,Ginger,3.0
+MH59,Garlic,3.0
+MH59,Oil (sunflower),6.0
+MH59,Green chilli,2.0
+MH59,Coriander leaves,5.0
+MH59,Mustard seeds,1.0
+MH59,Cumin seeds,1.0
+MH59,Turmeric,0.5
+MH59,Hing (asafoetida),0.1
+MH60,Dry peas,40.0
+MH60,Onion,30.0
+MH60,Tomato,25.0
+MH60,Oil (sunflower),5.0
+MH60,Ginger,3.0
+MH60,Red chilli powder,1.0
+MH60,Coriander leaves,3.0
+MH60,Mustard seeds,1.0
+MH60,Cumin seeds,1.0
+MH60,Turmeric,0.5
+MH60,Hing (asafoetida),0.1
+MH61,Dry peas,40.0
+MH61,Onion,50.0
+MH61,Dry coconut,7.0
+MH61,Garlic,4.0
+MH61,Oil (sunflower),7.0
+MH61,Red chilli powder,2.0
+MH61,Coriander seeds,2.0
+MH61,Coriander leaves,3.0
+MH61,Turmeric,0.5
+MH62,"Kala chana, whole",40.0
+MH62,Onion,40.0
+MH62,Dry coconut,4.0
+MH62,Garlic,4.0
+MH62,Oil (sunflower),6.0
+MH62,Red chilli powder,1.0
+MH62,Coriander leaves,3.0
+MH62,Mustard seeds,1.0
+MH62,Cumin seeds,1.0
+MH62,Turmeric,0.5
+MH62,Hing (asafoetida),0.1
+MH63,Matki (moth bean),15.0
+MH63,"Moong, whole",15.0
+MH63,"Kala chana, whole",10.0
+MH63,Onion,40.0
+MH63,Tomato,30.0
+MH63,Garlic,4.0
+MH63,Oil (sunflower),6.0
+MH63,Red chilli powder,1.0
+MH63,Coriander leaves,3.0
+MH63,Mustard seeds,1.0
+MH63,Cumin seeds,1.0
+MH63,Turmeric,0.5
+MH63,Hing (asafoetida),0.1
+MH64,Toor dal,30.0
+MH64,Drumstick,80.0
+MH64,Onion,20.0
+MH64,Jaggery,3.0
+MH64,Oil (sunflower),5.0
+MH64,Red chilli powder,1.0
+MH64,Coriander leaves,3.0
+MH64,Mustard seeds,1.0
+MH64,Cumin seeds,1.0
+MH64,Turmeric,0.5
+MH64,Hing (asafoetida),0.1
+MH65,Toor dal,30.0
+MH65,Spinach,70.0
+MH65,Garlic,4.0
+MH65,Peanuts,4.0
+MH65,Oil (sunflower),5.0
+MH65,Red chilli powder,1.0
+MH65,Mustard seeds,1.0
+MH65,Cumin seeds,1.0
+MH65,Turmeric,0.5
+MH65,Hing (asafoetida),0.1
+MH66,Toor dal,30.0
+MH66,Methi leaves,40.0
+MH66,Garlic,4.0
+MH66,Onion,20.0
+MH66,Oil (sunflower),5.0
+MH66,Red chilli powder,1.0
+MH66,Mustard seeds,1.0
+MH66,Cumin seeds,1.0
+MH66,Turmeric,0.5
+MH66,Hing (asafoetida),0.1
+MH67,Wheat flour (atta),40.0
+MH67,Toor dal,25.0
+MH67,Jaggery,3.0
+MH67,Ghee,4.0
+MH67,Oil (sunflower),3.0
+MH67,Red chilli powder,1.0
+MH67,Coriander leaves,3.0
+MH67,Mustard seeds,1.0
+MH67,Cumin seeds,1.0
+MH67,Turmeric,0.5
+MH67,Hing (asafoetida),0.1
+MH68,Besan (gram flour),28.0
+MH68,Curd,60.0
+MH68,Garlic,4.0
+MH68,Oil (sunflower),6.0
+MH68,Green chilli,3.0
+MH68,Coriander leaves,3.0
+MH68,Mustard seeds,1.0
+MH68,Cumin seeds,1.0
+MH68,Turmeric,0.5
+MH68,Hing (asafoetida),0.1
+MH69,Tomato,130.0
+MH69,Fresh coconut,12.0
+MH69,Jaggery,3.0
+MH69,Ghee,4.0
+MH69,Red chilli powder,1.0
+MH69,Curry leaves,2.0
+MH69,Coriander leaves,3.0
+MH69,Cumin seeds,1.0
+MH70,Fresh coconut,20.0
+MH70,Garlic,2.0
+MH70,Green chilli,1.0
+MH70,Coriander leaves,2.0
+MH71,Curd,130.0
+MH71,Besan (gram flour),8.0
+MH71,Ghee,4.0
+MH71,Ginger,3.0
+MH71,Green chilli,2.0
+MH71,Curry leaves,2.0
+MH71,Jaggery,2.0
+MH71,Coriander leaves,3.0
+MH71,Cumin seeds,1.0
+MH71,Turmeric,0.5
+MH71,Hing (asafoetida),0.1
+MH72,"Soya chunks, dry",30.0
+MH72,Onion,60.0
+MH72,Tomato,30.0
+MH72,Dry coconut,6.0
+MH72,Garlic,5.0
+MH72,Ginger,4.0
+MH72,Oil (sunflower),8.0
+MH72,Red chilli powder,2.0
+MH72,Coriander seeds,2.0
+MH72,Coriander leaves,3.0
+MH72,Turmeric,0.5
+MH73,Paneer,70.0
+MH73,Onion,50.0
+MH73,Tomato,50.0
+MH73,Dry coconut,5.0
+MH73,Sesame seeds,2.0
+MH73,Garlic,4.0
+MH73,Ginger,4.0
+MH73,Oil (sunflower),7.0
+MH73,Red chilli powder,2.0
+MH73,Coriander seeds,2.0
+MH73,Turmeric,0.5
+MH74,Methi leaves,100.0
+MH74,Moong dal,12.0
+MH74,Onion,30.0
+MH74,Garlic,4.0
+MH74,Oil (sunflower),6.0
+MH74,Green chilli,2.0
+MH74,Cumin seeds,1.0
+MH75,Gongura leaves,90.0
+MH75,Toor dal,10.0
+MH75,"Rice, raw",6.0
+MH75,Peanuts,6.0
+MH75,Garlic,6.0
+MH75,Jaggery,3.0
+MH75,Oil (sunflower),8.0
+MH75,Red chilli powder,1.0
+MH75,Mustard seeds,1.0
+MH76,Bathua leaves,100.0
+MH76,Curd,50.0
+MH76,Besan (gram flour),6.0
+MH76,Chana dal,8.0
+MH76,Peanuts,5.0
+MH76,Garlic,3.0
+MH76,Oil (sunflower),6.0
+MH76,Green chilli,2.0
+MH76,Mustard seeds,1.0
+MH76,Cumin seeds,1.0
+MH76,Turmeric,0.5
+MH76,Hing (asafoetida),0.1
+MH77,Amaranth leaves,140.0
+MH77,Onion,35.0
+MH77,Garlic,5.0
+MH77,Fresh coconut,5.0
+MH77,Oil (sunflower),5.0
+MH77,Green chilli,2.0
+MH78,Spring onion,100.0
+MH78,Besan (gram flour),22.0
+MH78,Oil (sunflower),8.0
+MH78,Red chilli powder,1.0
+MH78,Mustard seeds,1.0
+MH78,Cumin seeds,1.0
+MH78,Turmeric,0.5
+MH78,Hing (asafoetida),0.1
+MH79,Colocasia leaves (alu),70.0
+MH79,Chana dal,10.0
+MH79,Peanuts,8.0
+MH79,Besan (gram flour),6.0
+MH79,Dry coconut,3.0
+MH79,Jaggery,4.0
+MH79,Tamarind pulp,3.0
+MH79,Oil (sunflower),6.0
+MH79,Green chilli,2.0
+MH79,Mustard seeds,1.0
+MH79,Cumin seeds,1.0
+MH79,Turmeric,0.5
+MH79,Hing (asafoetida),0.1
+MH80,Pumpkin,150.0
+MH80,Peanuts,6.0
+MH80,Fresh coconut,5.0
+MH80,Jaggery,2.0
+MH80,Oil (sunflower),6.0
+MH80,Red chilli powder,1.0
+MH80,Coriander leaves,3.0
+MH80,Mustard seeds,1.0
+MH80,Cumin seeds,1.0
+MH80,Turmeric,0.5
+MH80,Hing (asafoetida),0.1
+MH81,Bottle gourd,150.0
+MH81,Chana dal,15.0
+MH81,Onion,20.0
+MH81,Oil (sunflower),6.0
+MH81,Red chilli powder,1.0
+MH81,Coriander leaves,3.0
+MH81,Mustard seeds,1.0
+MH81,Cumin seeds,1.0
+MH81,Turmeric,0.5
+MH81,Hing (asafoetida),0.1
+MH82,Ridge gourd,150.0
+MH82,Moong dal,10.0
+MH82,Onion,25.0
+MH82,Garlic,3.0
+MH82,Peanuts,4.0
+MH82,Oil (sunflower),6.0
+MH82,Red chilli powder,1.0
+MH82,Coriander leaves,3.0
+MH82,Mustard seeds,1.0
+MH82,Cumin seeds,1.0
+MH82,Turmeric,0.5
+MH82,Hing (asafoetida),0.1
+MH83,Bitter gourd,110.0
+MH83,Onion,30.0
+MH83,Jaggery,6.0
+MH83,Peanuts,8.0
+MH83,Fresh coconut,5.0
+MH83,Oil (sunflower),8.0
+MH83,Red chilli powder,1.0
+MH83,Mustard seeds,1.0
+MH83,Cumin seeds,1.0
+MH83,Turmeric,0.5
+MH83,Hing (asafoetida),0.1
+MH84,Cluster beans (gavar),110.0
+MH84,Peanuts,8.0
+MH84,Garlic,4.0
+MH84,Onion,25.0
+MH84,Oil (sunflower),6.0
+MH84,Red chilli powder,1.0
+MH84,Mustard seeds,1.0
+MH84,Cumin seeds,1.0
+MH84,Turmeric,0.5
+MH84,Hing (asafoetida),0.1
+MH85,French beans,120.0
+MH85,Fresh coconut,8.0
+MH85,Chana dal,6.0
+MH85,Oil (sunflower),6.0
+MH85,Green chilli,2.0
+MH85,Coriander leaves,3.0
+MH85,Mustard seeds,1.0
+MH85,Cumin seeds,1.0
+MH85,Turmeric,0.5
+MH85,Hing (asafoetida),0.1
+MH86,Flat beans (sem / ghevda),120.0
+MH86,Onion,25.0
+MH86,Garlic,3.0
+MH86,Peanuts,6.0
+MH86,Oil (sunflower),6.0
+MH86,Red chilli powder,1.0
+MH86,Mustard seeds,1.0
+MH86,Cumin seeds,1.0
+MH86,Turmeric,0.5
+MH86,Hing (asafoetida),0.1
+MH87,Okra,130.0
+MH87,Onion,30.0
+MH87,Oil (sunflower),7.0
+MH87,Fresh coconut,4.0
+MH87,Red chilli powder,1.0
+MH87,Mustard seeds,1.0
+MH87,Cumin seeds,1.0
+MH87,Turmeric,0.5
+MH87,Hing (asafoetida),0.1
+MH88,Cauliflower,90.0
+MH88,Potato,50.0
+MH88,Tomato,30.0
+MH88,Onion,30.0
+MH88,Dry coconut,4.0
+MH88,Oil (sunflower),7.0
+MH88,Red chilli powder,1.0
+MH88,Coriander seeds,1.0
+MH88,Coriander leaves,3.0
+MH88,Mustard seeds,1.0
+MH88,Cumin seeds,1.0
+MH88,Turmeric,0.5
+MH88,Hing (asafoetida),0.1
+MH89,Brinjal,90.0
+MH89,Potato,50.0
+MH89,Onion,30.0
+MH89,Peanuts,8.0
+MH89,Dry coconut,3.0
+MH89,Oil (sunflower),7.0
+MH89,Red chilli powder,1.0
+MH89,Tamarind pulp,2.0
+MH89,Mustard seeds,1.0
+MH89,Cumin seeds,1.0
+MH89,Turmeric,0.5
+MH89,Hing (asafoetida),0.1
+MH90,Raw banana,110.0
+MH90,Fresh coconut,6.0
+MH90,Oil (sunflower),6.0
+MH90,Green chilli,2.0
+MH90,Coriander leaves,3.0
+MH90,Lemon juice,3.0
+MH90,Mustard seeds,1.0
+MH90,Cumin seeds,1.0
+MH90,Turmeric,0.5
+MH90,Hing (asafoetida),0.1
+MH91,Elephant yam (suran),110.0
+MH91,Fresh coconut,6.0
+MH91,Oil (sunflower),7.0
+MH91,Red chilli powder,1.0
+MH91,Coriander leaves,3.0
+MH91,Mustard seeds,1.0
+MH91,Cumin seeds,1.0
+MH91,Turmeric,0.5
+MH91,Hing (asafoetida),0.1
+MH92,Raw jackfruit,120.0
+MH92,Field bean (vaal),10.0
+MH92,Fresh coconut,8.0
+MH92,Jaggery,3.0
+MH92,Oil (sunflower),6.0
+MH92,Red chilli powder,1.0
+MH92,Mustard seeds,1.0
+MH92,Cumin seeds,1.0
+MH92,Turmeric,0.5
+MH92,Hing (asafoetida),0.1
+MH93,Drumstick,130.0
+MH93,Onion,35.0
+MH93,Dry coconut,5.0
+MH93,Peanuts,6.0
+MH93,Garlic,3.0
+MH93,Oil (sunflower),6.0
+MH93,Red chilli powder,1.0
+MH93,Coriander seeds,1.0
+MH93,Mustard seeds,1.0
+MH93,Cumin seeds,1.0
+MH93,Turmeric,0.5
+MH93,Hing (asafoetida),0.1
+MH94,Brinjal,40.0
+MH94,Carrot,25.0
+MH94,Flat beans (sem / ghevda),25.0
+MH94,Green peas,20.0
+MH94,Potato,25.0
+MH94,Sesame seeds,5.0
+MH94,Peanuts,6.0
+MH94,Jaggery,3.0
+MH94,Tamarind pulp,2.0
+MH94,Oil (sunflower),7.0
+MH94,Red chilli powder,1.0
+MH94,Mustard seeds,1.0
+MH94,Cumin seeds,1.0
+MH94,Turmeric,0.5
+MH94,Hing (asafoetida),0.1
+MH95,Snake gourd,150.0
+MH95,Chana dal,12.0
+MH95,Fresh coconut,6.0
+MH95,Oil (sunflower),6.0
+MH95,Green chilli,2.0
+MH95,Coriander leaves,3.0
+MH95,Mustard seeds,1.0
+MH95,Cumin seeds,1.0
+MH95,Turmeric,0.5
+MH95,Hing (asafoetida),0.1
+MH96,Capsicum,110.0
+MH96,Besan (gram flour),18.0
+MH96,Onion,20.0
+MH96,Oil (sunflower),8.0
+MH96,Red chilli powder,1.0
+MH96,Mustard seeds,1.0
+MH96,Cumin seeds,1.0
+MH96,Turmeric,0.5
+MH96,Hing (asafoetida),0.1
+MH97,Cabbage,110.0
+MH97,Green peas,30.0
+MH97,Oil (sunflower),5.0
+MH97,Fresh coconut,4.0
+MH97,Green chilli,2.0
+MH97,Coriander leaves,3.0
+MH97,Mustard seeds,1.0
+MH97,Cumin seeds,1.0
+MH97,Turmeric,0.5
+MH97,Hing (asafoetida),0.1
+MH98,Radish,80.0
+MH98,Radish leaves,50.0
+MH98,Chana dal,8.0
+MH98,Onion,20.0
+MH98,Oil (sunflower),6.0
+MH98,Green chilli,2.0
+MH98,Mustard seeds,1.0
+MH98,Cumin seeds,1.0
+MH98,Turmeric,0.5
+MH98,Hing (asafoetida),0.1
+MH99,Potato,120.0
+MH99,Onion,30.0
+MH99,Tomato,30.0
+MH99,Dry coconut,3.0
+MH99,Garlic,3.0
+MH99,Oil (sunflower),6.0
+MH99,Red chilli powder,1.0
+MH99,Coriander leaves,3.0
+MH99,Mustard seeds,1.0
+MH99,Cumin seeds,1.0
+MH99,Turmeric,0.5
+MH99,Hing (asafoetida),0.1
+NI01,Wheat flour (atta),50.0
+NI02,Wheat flour (atta),50.0
+NI02,Potato,70.0
+NI02,Onion,10.0
+NI02,Ghee,7.0
+NI02,Green chilli,2.0
+NI02,Coriander leaves,3.0
+NI02,Cumin seeds,1.0
+NI03,Wheat flour (atta),50.0
+NI03,Besan (gram flour),8.0
+NI03,Methi leaves,30.0
+NI03,Curd,15.0
+NI03,Oil (sunflower),6.0
+NI03,Red chilli powder,1.0
+NI03,Turmeric,0.5
+NI04,Besan (gram flour),50.0
+NI04,Onion,25.0
+NI04,Tomato,25.0
+NI04,Coriander leaves,4.0
+NI04,Green chilli,3.0
+NI04,Oil (sunflower),6.0
+NI04,Turmeric,0.5
+NI05,Moong dal,45.0
+NI05,Paneer,35.0
+NI05,Onion,20.0
+NI05,Ginger,3.0
+NI05,Green chilli,3.0
+NI05,Coriander leaves,3.0
+NI05,Oil (sunflower),5.0
+NI06,Broken wheat (daliya),45.0
+NI06,Moong dal,10.0
+NI06,Carrot,25.0
+NI06,Green peas,25.0
+NI06,French beans,20.0
+NI06,Onion,25.0
+NI06,Tomato,25.0
+NI06,Oil (sunflower),5.0
+NI06,Cumin seeds,1.0
+NI06,Turmeric,0.5
+NI07,Roasted chana,35.0
+NI07,Onion,10.0
+NI07,Lemon juice,8.0
+NI07,Coriander leaves,2.0
+NI07,Cumin seeds,1.0
+NI08,"Egg, whole",100.0
+NI08,Onion,40.0
+NI08,Tomato,40.0
+NI08,Oil (sunflower),6.0
+NI08,Green chilli,3.0
+NI08,Coriander leaves,3.0
+NI08,Turmeric,0.5
+NI09,Toor dal,20.0
+NI09,Moong dal,15.0
+NI09,Onion,25.0
+NI09,Tomato,30.0
+NI09,Garlic,4.0
+NI09,Ghee,6.0
+NI09,Cumin seeds,1.0
+NI09,Red chilli powder,1.0
+NI09,Turmeric,0.5
+NI09,Coriander leaves,3.0
+NI09,Hing (asafoetida),0.1
+NI10,"Urad, whole",28.0
+NI10,"Rajma, red",7.0
+NI10,Tomato,50.0
+NI10,Onion,25.0
+NI10,Garlic,4.0
+NI10,Ginger,4.0
+NI10,Ghee,7.0
+NI10,Cow milk,30.0
+NI10,Red chilli powder,1.0
+NI100,"Cabbage, green",100.0
+NI100,"Peas, fresh",50.0
+NI100,"Chillies, green - all varieties",1.7
+NI100,Coriander leaves,2.0
+NI100,"Ginger, fresh",6.3
+NI100,Turmeric powder,0.5
+NI100,Garam masala,0.5
+NI100,Chilli powder,0.2
+NI100,"Oil, sunflower",4.0
+NI100,Salt,1.0
+NI101,Fenugreek leaves,75.0
+NI101,"Carrot, orange",100.0
+NI101,"Chillies, green - all varieties",1.7
+NI101,"Ginger, fresh",6.3
+NI101,Garam masala,0.2
+NI101,Chilli powder,0.5
+NI101,"Oil, sunflower",6.0
+NI101,Salt,1.0
+NI102,Fenugreek leaves,75.0
+NI102,"Potato, brown skin, big",100.0
+NI102,"Chillies, green - all varieties",1.7
+NI102,"Ginger, fresh",6.3
+NI102,Garam masala,0.2
+NI102,Chilli powder,0.5
+NI102,"Oil, sunflower",13.5
+NI102,"Oil, sunflower",6.0
+NI102,Salt,1.0
+NI103,"Potato, brown skin, big",100.0
+NI103,Coriander seeds,0.2
+NI103,Cumin seeds,0.2
+NI103,Garam masala,0.5
+NI103,Chilli powder,0.2
+NI103,"Oil, sunflower",4.0
+NI103,Salt,0.5
+NI104,Ladies finger,100.0
+NI104,Coriander seeds,0.5
+NI104,Turmeric powder,0.2
+NI104,Garam masala,0.5
+NI104,Chilli powder,0.5
+NI104,"Oil, sunflower",8.0
+NI104,Salt,0.5
+NI104,"Siva's, amhur powder",0.2
+NI105,"Capsicum, green",100.0
+NI105,"Potato, brown skin, big",100.0
+NI105,"Ginger, fresh",5.0
+NI105,"Onion, big",30.0
+NI105,Garam masala,0.5
+NI105,Chilli powder,0.5
+NI105,"Oil, sunflower",13.5
+NI105,Salt,1.0
+NI105,"Siva's, amhur powder",0.5
+NI106,"Peas, fresh",30.0
+NI106,"Tomato, ripe, hybrid",150.0
+NI106,"Carrot, orange",20.0
+NI106,"Potato, brown skin, big",20.0
+NI106,Coriander leaves,2.0
+NI106,"Onion, big",10.0
+NI106,Paneer,25.0
+NI106,Garam masala,0.5
+NI106,Chilli powder,0.5
+NI106,"Oil, sunflower",4.0
+NI106,"Oil, sunflower",8.0
+NI106,Salt,1.0
+NI107,"Peas, fresh",100.0
+NI107,"Tomato, ripe, hybrid",50.0
+NI107,"Potato, brown skin, big",50.0
+NI107,"Chillies, green - all varieties",3.3
+NI107,Coriander leaves,2.0
+NI107,"Garlic, small clove",1.2
+NI107,"Ginger, fresh",5.0
+NI107,"Onion, big",50.0
+NI107,Turmeric powder,0.2
+NI107,Garam masala,0.5
+NI107,Chilli powder,0.5
+NI107,"Oil, sunflower",13.5
+NI107,Salt,1.0
+NI108,"Peas, fresh",100.0
+NI108,"Tomato, ripe, hybrid",50.0
+NI108,"Chillies, green - all varieties",3.3
+NI108,Coriander leaves,2.0
+NI108,"Garlic, small clove",1.2
+NI108,"Ginger, fresh",5.0
+NI108,"Onion, big",50.0
+NI108,Turmeric powder,0.2
+NI108,"Button mushroom, fresh",50.0
+NI108,Garam masala,0.5
+NI108,Chilli powder,0.5
+NI108,"Oil, sunflower",13.5
+NI108,Salt,1.0
+NI109,"Peas, fresh",150.0
+NI109,"Tomato, ripe, hybrid",50.0
+NI109,"Chillies, green - all varieties",3.3
+NI109,Coriander leaves,2.0
+NI109,"Garlic, small clove",1.2
+NI109,"Ginger, fresh",5.0
+NI109,"Onion, big",50.0
+NI109,Turmeric powder,0.2
+NI109,Garam masala,0.5
+NI109,Chilli powder,0.5
+NI109,"Oil, sunflower",13.5
+NI109,Salt,1.0
+NI11,Masoor dal,35.0
+NI11,Onion,25.0
+NI11,Tomato,30.0
+NI11,Garlic,3.0
+NI11,Oil (sunflower),5.0
+NI11,Cumin seeds,1.0
+NI11,Turmeric,0.5
+NI11,Red chilli powder,1.0
+NI11,Coriander leaves,3.0
+NI110,"Tomato, ripe, hybrid",50.0
+NI110,Lotus root,75.0
+NI110,"Chillies, green - all varieties",3.3
+NI110,Coriander leaves,2.0
+NI110,"Garlic, small clove",1.2
+NI110,"Ginger, fresh",5.0
+NI110,"Onion, big",50.0
+NI110,Turmeric powder,0.2
+NI110,Garam masala,0.5
+NI110,Chilli powder,0.5
+NI110,"Oil, sunflower",13.5
+NI110,Salt,1.0
+NI111,Cauliflower,125.0
+NI111,"Tomato, ripe, hybrid",37.5
+NI111,Coriander leaves,1.0
+NI111,"Garlic, small clove",1.1
+NI111,"Ginger, fresh",2.5
+NI111,"Onion, big",37.5
+NI111,Turmeric powder,0.1
+NI111,"Bread, white, average",3.5
+NI111,Garam masala,0.2
+NI111,Chilli powder,0.2
+NI111,"Oil, sunflower",6.8
+NI111,Salt,0.5
+NI112,"Tomato, ripe, hybrid",100.0
+NI112,"Chillies, green - all varieties",1.7
+NI112,Coriander leaves,2.0
+NI112,"Ginger, fresh",3.2
+NI112,"Onion, big",30.0
+NI112,"Cardamom, black",0.5
+NI112,"Pepper, black",0.5
+NI112,Paneer,50.0
+NI112,"Yogurt, whole milk, plain",20.0
+NI112,"Cream, fresh, single",15.0
+NI112,Garam masala,0.2
+NI112,Chilli powder,2.0
+NI112,"Sugar, white",1.0
+NI112,Salt,1.0
+NI112,"Ghee, butter",20.2
+NI112,"Tomato sauce, homemade",12.0
+NI113,"Tomato, ripe, hybrid",50.0
+NI113,"Lemon, juice",2.5
+NI113,"Chillies, green - all varieties",1.7
+NI113,Coriander leaves,1.0
+NI113,"Garlic, small clove",0.6
+NI113,"Ginger, fresh",5.0
+NI113,"Ginger, fresh",5.0
+NI113,"Onion, big",25.0
+NI113,Cumin seeds,0.2
+NI113,Paneer,50.0
+NI113,"Cream, fresh, single",5.0
+NI113,Garam masala,0.2
+NI113,Garam masala,0.5
+NI113,Chilli powder,0.2
+NI113,Chilli powder,0.2
+NI113,"Sugar, white",3.0
+NI113,Salt,0.5
+NI113,"Butter, unsalted",2.0
+NI113,"Butter, unsalted",4.0
+NI114,Fenugreek leaves,5.0
+NI114,"Peas, fresh",20.0
+NI114,"Onion, big",25.0
+NI114,"Cardamom, black",0.5
+NI114,Cloves,0.5
+NI114,Cashew nut,1.0
+NI114,"Milk, whole, Cow",50.0
+NI114,Paneer,50.0
+NI114,"Cream, fresh, single",25.0
+NI114,"Cinnamon, ground",0.6
+NI114,"Pepper, white",0.2
+NI114,"Oil, sunflower",13.5
+NI114,"Sugar, white",1.0
+NI114,Salt,1.0
+NI115,"Capsicum, green",30.0
+NI115,"Tomato, ripe, hybrid",100.0
+NI115,"Chillies, green - all varieties",1.0
+NI115,"Garlic, small clove",1.0
+NI115,"Garlic, small clove",0.6
+NI115,"Ginger, fresh",5.0
+NI115,"Onion, big",75.0
+NI115,"Pepper, black",0.2
+NI115,Paneer,50.0
+NI115,Tomato puree,40.0
+NI115,Garam masala,0.2
+NI115,Chilli powder,0.5
+NI115,"Oil, sunflower",13.5
+NI115,Salt,1.0
+NI116,"Tomato, ripe, hybrid",50.0
+NI116,"Chillies, green - all varieties",3.3
+NI116,Coriander leaves,2.0
+NI116,"Garlic, small clove",1.2
+NI116,"Ginger, fresh",5.0
+NI116,"Onion, big",50.0
+NI116,Turmeric powder,0.2
+NI116,Paneer,75.0
+NI116,Garam masala,0.5
+NI116,Chilli powder,0.5
+NI116,"Oil, sunflower",13.5
+NI116,Salt,1.0
+NI117,Spinach,150.0
+NI117,"Tomato, ripe, hybrid",50.0
+NI117,"Garlic, small clove",1.2
+NI117,"Ginger, fresh",5.0
+NI117,"Onion, big",25.0
+NI117,Cumin seeds,0.5
+NI117,"Button mushroom, fresh",40.0
+NI117,"Oil, sunflower",4.0
+NI117,Salt,0.3
+NI117,"Butter, unsalted",4.0
+NI118,"Tomato, ripe, hybrid",50.0
+NI118,"Potato, brown skin, big",100.0
+NI118,"Chillies, green - all varieties",3.3
+NI118,Coriander leaves,2.0
+NI118,"Garlic, small clove",1.2
+NI118,"Ginger, fresh",3.0
+NI118,"Onion, big",30.0
+NI118,Coriander seeds,2.0
+NI118,Cumin seeds,0.2
+NI118,Turmeric powder,0.5
+NI118,"Bay leaf, dried",0.4
+NI118,Garam masala,0.2
+NI118,Chilli powder,0.2
+NI118,"Oil, sunflower",8.0
+NI118,Salt,0.3
+NI119,"Tomato, ripe, hybrid",40.0
+NI119,"Potato, brown skin, big",120.0
+NI119,"Chillies, green - all varieties",1.7
+NI119,Coriander leaves,2.0
+NI119,"Ginger, fresh",5.0
+NI119,"Onion, big",30.0
+NI119,Coriander seeds,1.0
+NI119,Turmeric powder,0.5
+NI119,"Yogurt, whole milk, plain",50.0
+NI119,Garam masala,0.5
+NI119,Chilli powder,0.2
+NI119,"Oil, sunflower",8.0
+NI119,Salt,0.3
+NI12,"Rajma, red",40.0
+NI12,Onion,50.0
+NI12,Tomato,50.0
+NI12,Garlic,4.0
+NI12,Ginger,4.0
+NI12,Turmeric,0.5
+NI12,Red chilli powder,2.0
+NI12,Coriander seeds,2.0
+NI12,Coriander leaves,3.0
+NI12,Oil (sunflower),7.0
+NI12,Cumin seeds,1.0
+NI120,Spinach,150.0
+NI120,"Tomato, ripe, hybrid",50.0
+NI120,"Potato, brown skin, big",80.0
+NI120,"Garlic, small clove",1.2
+NI120,"Ginger, fresh",5.0
+NI120,"Onion, big",25.0
+NI120,Cumin seeds,0.5
+NI120,"Oil, sunflower",8.0
+NI120,Salt,0.3
+NI121,Radish leaves,100.0
+NI121,"Radish, elongate, white skin",50.0
+NI121,"Chillies, green - all varieties",3.3
+NI121,"Ginger, fresh",10.0
+NI121,"Onion, big",20.0
+NI121,Cumin seeds,0.5
+NI121,Turmeric powder,0.5
+NI121,Chilli powder,0.2
+NI121,Salt,0.3
+NI121,"Oil, mustard",13.5
+NI122,Bathua leaves,150.0
+NI122,"Chillies, green - all varieties",3.3
+NI122,"Ginger, fresh",10.0
+NI122,"Onion, big",20.0
+NI122,Cumin seeds,0.5
+NI122,Turmeric powder,0.5
+NI122,Chilli powder,0.2
+NI122,Salt,0.3
+NI122,"Oil, mustard",13.5
+NI123,"Tomato, ripe, hybrid",15.0
+NI123,Colocasia,100.0
+NI123,"Garlic, small clove",1.2
+NI123,"Ginger, fresh",5.0
+NI123,"Onion, big",30.0
+NI123,Cumin seeds,0.5
+NI123,Turmeric powder,0.5
+NI123,Chilli powder,0.5
+NI123,"Oil, sunflower",13.5
+NI123,"Oil, sunflower",4.0
+NI123,Salt,0.3
+NI124,Brinjal - all varieties,150.0
+NI124,"Peas, fresh",30.0
+NI124,"Tomato, ripe, hybrid",30.0
+NI124,"Chillies, green - all varieties",3.3
+NI124,Coriander leaves,2.0
+NI124,"Onion, big",30.0
+NI124,Garam masala,0.5
+NI124,Chilli powder,0.5
+NI124,"Oil, sunflower",15.0
+NI124,Salt,0.3
+NI125,Cauliflower,40.0
+NI125,"Peas, fresh",40.0
+NI125,"Tomato, ripe, hybrid",25.0
+NI125,"Lemon, juice",2.5
+NI125,"Potato, brown skin, big",40.0
+NI125,Coriander leaves,2.0
+NI125,"Garlic, small clove",0.6
+NI125,"Ginger, fresh",5.0
+NI125,"Onion, big",25.0
+NI125,Turmeric powder,0.2
+NI125,Garam masala,0.2
+NI125,Chilli powder,0.2
+NI125,"Oil, sunflower",10.0
+NI125,Salt,0.3
+NI126,"Cabbage, green",20.0
+NI126,"Capsicum, green",20.0
+NI126,"French beans, hybrid",20.0
+NI126,"Tomato, ripe, hybrid",50.0
+NI126,"Carrot, orange",20.0
+NI126,"Potato, brown skin, big",20.0
+NI126,Coriander leaves,2.0
+NI126,"Ginger, fresh",5.0
+NI126,"Onion, big",20.0
+NI126,"Chillies, red",3.3
+NI126,Cumin seeds,0.5
+NI126,"Pepper, black",0.5
+NI126,"Oil, sunflower",8.0
+NI126,Vinegar,1.5
+NI126,Salt,0.3
+NI127,Asafoetida,0.5
+NI127,"Cardamom, green",0.5
+NI127,"Cardamom, black",0.5
+NI127,Cloves,1.0
+NI127,Cumin seeds,0.5
+NI127,"Chicken, poultry, breast, skinless",120.0
+NI127,"Bay leaf, dried",0.4
+NI127,Fennel seeds,2.0
+NI127,"Ginger, ground",1.0
+NI127,"Cinnamon, ground",1.2
+NI127,"Oil, sunflower",4.0
+NI127,Salt,0.5
+NI128,"Tomato, ripe, hybrid",75.0
+NI128,"Chillies, green - all varieties",3.3
+NI128,Coriander leaves,1.0
+NI128,"Ginger, fresh",2.5
+NI128,"Ginger, fresh",2.5
+NI128,"Onion, big",20.0
+NI128,"Cardamom, green",0.2
+NI128,"Pepper, black",1.5
+NI128,"Chicken, poultry, breast, skinless",125.0
+NI128,"Cream, fresh, single",3.8
+NI128,"Cream, fresh, single",7.5
+NI128,Tomato puree,20.0
+NI128,Garam masala,1.8
+NI128,"Sugar, white",1.0
+NI128,"Ghee, butter",10.1
+NI129,Fenugreek leaves,0.1
+NI129,"Tomato, ripe, hybrid",80.0
+NI129,"Chillies, green - all varieties",3.3
+NI129,Coriander leaves,2.0
+NI129,"Garlic, small clove",1.2
+NI129,"Ginger, fresh",3.0
+NI129,Coriander seeds,1.5
+NI129,"Chicken, poultry, breast, skinless",80.0
+NI129,Garam masala,0.5
+NI129,Chilli powder,0.2
+NI129,"Oil, sunflower",4.0
+NI129,Salt,0.3
+NI13,"Kabuli chana, whole",40.0
+NI13,Onion,50.0
+NI13,Tomato,50.0
+NI13,Garlic,4.0
+NI13,Ginger,4.0
+NI13,Turmeric,0.5
+NI13,Red chilli powder,2.0
+NI13,Coriander seeds,2.0
+NI13,Coriander leaves,3.0
+NI13,Oil (sunflower),7.0
+NI13,Cumin seeds,1.0
+NI130,"Chillies, green - all varieties",1.2
+NI130,Coriander leaves,1.4
+NI130,"Garlic, small clove",0.9
+NI130,"Garlic, small clove",1.3
+NI130,"Ginger, fresh",7.0
+NI130,"Ginger, fresh",7.0
+NI130,"Onion, big",28.0
+NI130,"Onion, big",28.0
+NI130,"Cardamom, green",0.4
+NI130,Cloves,0.4
+NI130,Coriander seeds,0.4
+NI130,Coriander seeds,0.5
+NI130,Cumin seeds,0.5
+NI130,Cumin seeds,0.4
+NI130,Mace,0.7
+NI130,Poppy seeds,0.5
+NI130,Turmeric powder,0.4
+NI130,Cashew nut,2.3
+NI130,"Coconut, kernal, dry",2.8
+NI130,"Chicken, poultry, breast, skinless",84.0
+NI130,"Yogurt, whole milk, plain",52.5
+NI130,Garam masala,0.4
+NI130,Chilli powder,0.2
+NI130,Chilli powder,0.4
+NI130,"Cinnamon, ground",0.4
+NI130,"Oil, sunflower",10.5
+NI130,Salt,0.2
+NI130,Salt,0.2
+NI131,Fenugreek leaves,2.5
+NI131,"Lemon, juice",3.8
+NI131,"Garlic, small clove",0.5
+NI131,"Ginger, fresh",0.5
+NI131,"Pepper, black",0.5
+NI131,Cashew nut,6.2
+NI131,"Chicken, poultry, breast, skinless",125.0
+NI131,"Yogurt, whole milk, plain",15.0
+NI131,"Cream, fresh, single",2.5
+NI131,Garam masala,0.5
+NI131,Mixed curry spices,0.5
+NI131,"Oil, sunflower",2.0
+NI131,Salt,0.2
+NI132,Coriander leaves,0.5
+NI132,"Garlic, small clove",0.5
+NI132,"Ginger, fresh",0.5
+NI132,Mint leaves,0.5
+NI132,"Onion, big",12.5
+NI132,"Cardamom, green",0.5
+NI132,"Cardamom, black",0.2
+NI132,Coriander seeds,1.0
+NI132,Turmeric powder,1.0
+NI132,"Chicken, poultry, breast, skinless",125.0
+NI132,"Yogurt, whole milk, plain",11.2
+NI132,Garam masala,0.5
+NI132,Chilli powder,0.5
+NI132,"Cinnamon, ground",0.2
+NI132,Salt,0.2
+NI132,"Oil, mustard",16.9
+NI133,"Tomato, ripe, hybrid",40.0
+NI133,"Chillies, green - all varieties",1.7
+NI133,"Onion, big",35.0
+NI133,Cumin seeds,0.2
+NI133,"Yogurt, whole milk, plain",100.0
+NI133,Chilli powder,0.2
+NI133,Salt,0.5
+NI134,"Chillies, green - all varieties",1.7
+NI134,Cumin seeds,0.2
+NI134,Ground nut,20.0
+NI134,"Yogurt, whole milk, plain",100.0
+NI134,Chilli powder,0.2
+NI134,Salt,0.5
+NI135,"Chillies, green - all varieties",1.7
+NI135,Cumin seeds,0.2
+NI135,"Yogurt, whole milk, plain",100.0
+NI135,"Beansprouts, mung, boiled in unsalted water",50.0
+NI135,Chilli powder,0.2
+NI135,Salt,0.5
+NI136,"Bottle gourd, elongate, pale green",50.0
+NI136,"Chillies, green - all varieties",1.7
+NI136,Cumin seeds,0.2
+NI136,"Yogurt, whole milk, plain",100.0
+NI136,Chilli powder,0.2
+NI136,Salt,0.5
+NI137,"Chillies, green - all varieties",1.7
+NI137,Mint leaves,2.0
+NI137,Cumin seeds,0.2
+NI137,"Yogurt, whole milk, plain",100.0
+NI137,Chilli powder,0.2
+NI137,Salt,0.5
+NI138,Spinach,100.0
+NI138,"Chillies, green - all varieties",1.7
+NI138,Cumin seeds,0.7
+NI138,"Pepper, black",0.5
+NI138,"Yogurt, whole milk, plain",100.0
+NI138,Salt,0.3
+NI139,Bathua leaves,100.0
+NI139,"Chillies, green - all varieties",1.7
+NI139,Cumin seeds,0.7
+NI139,"Pepper, black",0.5
+NI139,"Yogurt, whole milk, plain",100.0
+NI139,Salt,0.3
+NI14,"Kala chana, whole",40.0
+NI14,Onion,50.0
+NI14,Tomato,50.0
+NI14,Garlic,4.0
+NI14,Ginger,4.0
+NI14,Turmeric,0.5
+NI14,Red chilli powder,2.0
+NI14,Coriander seeds,2.0
+NI14,Coriander leaves,3.0
+NI14,Oil (sunflower),6.0
+NI14,Cumin seeds,1.0
+NI140,"Tamarind, pulp",5.0
+NI140,"Chillies, green - all varieties",0.8
+NI140,Coriander leaves,5.0
+NI140,"Ginger, fresh",1.6
+NI140,Mint leaves,5.0
+NI140,"Onion, big",7.5
+NI140,Cumin seeds,0.1
+NI140,"Sugar, white",1.0
+NI140,Salt,0.2
+NI141,"Lemon, juice",1.9
+NI141,"Chillies, green - all varieties",0.4
+NI141,"Pepper, black",0.1
+NI141,Walnut,6.2
+NI141,"Yogurt, whole milk, plain",3.8
+NI141,Salt,0.0
+NI142,"Cucumber, green, elongate",75.0
+NI142,"Tomato, ripe, hybrid",75.0
+NI142,"Potato, brown skin, big",75.0
+NI142,"Onion, big",45.0
+NI142,"Beansprouts, mung, boiled in unsalted water",75.0
+NI142,Mixed curry spices,1.5
+NI142,"Lemons, flesh only, raw, weighed with peel and pips",37.5
+NI142,Salt,0.8
+NI143,"Rice, parboiled, milled",5.0
+NI143,"Raisins, dried, black",0.8
+NI143,"Cardamom, green",0.2
+NI143,Almond,0.6
+NI143,"Milk, whole, Cow",125.0
+NI143,"Sugar, white",9.0
+NI144,"Carrot, orange",50.0
+NI144,"Cardamom, green",0.1
+NI144,Almond,0.6
+NI144,Cashew nut,0.6
+NI144,Pistachio nuts,0.1
+NI144,"Milk, whole, Cow",7.5
+NI144,Khoa,10.0
+NI144,"Sugar, white",10.0
+NI144,"Ghee, butter",5.0
+NI15,Curd,130.0
+NI15,Besan (gram flour),15.0
+NI15,Oil (sunflower),5.0
+NI15,Ginger,3.0
+NI15,Curry leaves,2.0
+NI15,Cumin seeds,1.0
+NI15,Mustard seeds,1.0
+NI15,Turmeric,0.5
+NI15,Red chilli powder,1.0
+NI15,Hing (asafoetida),0.1
+NI16,Spinach,130.0
+NI16,Paneer,60.0
+NI16,Onion,35.0
+NI16,Tomato,25.0
+NI16,Garlic,4.0
+NI16,Ginger,3.0
+NI16,Oil (sunflower),6.0
+NI16,Cumin seeds,1.0
+NI16,Green chilli,3.0
+NI17,Paneer,60.0
+NI17,Green peas,50.0
+NI17,Onion,50.0
+NI17,Tomato,50.0
+NI17,Garlic,4.0
+NI17,Ginger,4.0
+NI17,Turmeric,0.5
+NI17,Red chilli powder,2.0
+NI17,Coriander seeds,2.0
+NI17,Coriander leaves,3.0
+NI17,Oil (sunflower),6.0
+NI17,Cumin seeds,1.0
+NI18,Paneer,80.0
+NI18,Onion,40.0
+NI18,Tomato,40.0
+NI18,Capsicum,25.0
+NI18,Oil (sunflower),5.0
+NI18,Green chilli,3.0
+NI18,Coriander leaves,3.0
+NI18,Turmeric,0.5
+NI19,"Soya chunks, dry",35.0
+NI19,Onion,50.0
+NI19,Tomato,50.0
+NI19,Garlic,4.0
+NI19,Ginger,4.0
+NI19,Turmeric,0.5
+NI19,Red chilli powder,2.0
+NI19,Coriander seeds,2.0
+NI19,Coriander leaves,3.0
+NI19,Oil (sunflower),7.0
+NI19,Cumin seeds,1.0
+NI20,Cauliflower,100.0
+NI20,Potato,50.0
+NI20,Onion,25.0
+NI20,Tomato,25.0
+NI20,Ginger,4.0
+NI20,Oil (sunflower),7.0
+NI20,Cumin seeds,1.0
+NI20,Turmeric,0.5
+NI20,Red chilli powder,1.0
+NI20,Coriander leaves,3.0
+NI21,Brinjal,160.0
+NI21,Onion,35.0
+NI21,Tomato,40.0
+NI21,Garlic,4.0
+NI21,Oil (sunflower),7.0
+NI21,Green chilli,3.0
+NI21,Coriander leaves,3.0
+NI21,Turmeric,0.5
+NI22,Okra,130.0
+NI22,Onion,40.0
+NI22,Tomato,25.0
+NI22,Oil (sunflower),7.0
+NI22,Cumin seeds,1.0
+NI22,Coriander seeds,2.0
+NI22,Red chilli powder,1.0
+NI22,Turmeric,0.5
+NI23,Bottle gourd,180.0
+NI23,Tomato,30.0
+NI23,Onion,20.0
+NI23,Oil (sunflower),5.0
+NI23,Cumin seeds,1.0
+NI23,Ginger,3.0
+NI23,Turmeric,0.5
+NI23,Red chilli powder,1.0
+NI23,Coriander leaves,3.0
+NI24,Mustard leaves,120.0
+NI24,Spinach,40.0
+NI24,Bathua leaves,30.0
+NI24,Maize flour,6.0
+NI24,Onion,25.0
+NI24,Garlic,5.0
+NI24,Ginger,4.0
+NI24,Ghee,7.0
+NI24,Green chilli,3.0
+NI25,Maize flour,60.0
+NI25,Ghee,3.0
+NI26,"Rice, raw",60.0
+NI26,Ghee,4.0
+NI26,Cumin seeds,1.5
+NI27,"Rice, raw",40.0
+NI27,Moong dal,30.0
+NI27,Ghee,5.0
+NI27,Cumin seeds,1.0
+NI27,Turmeric,0.5
+NI27,Ginger,3.0
+NI27,Hing (asafoetida),0.1
+NI28,Curd,120.0
+NI28,Cucumber,50.0
+NI28,Cumin seeds,0.5
+NI28,Coriander leaves,2.0
+NI29,"Egg, whole",100.0
+NI29,Onion,50.0
+NI29,Tomato,50.0
+NI29,Garlic,4.0
+NI29,Ginger,4.0
+NI29,Turmeric,0.5
+NI29,Red chilli powder,2.0
+NI29,Coriander seeds,2.0
+NI29,Coriander leaves,3.0
+NI29,Oil (sunflower),8.0
+NI29,Cumin seeds,1.0
+NI30,"Chicken thigh, skinless",120.0
+NI30,Curd,15.0
+NI30,Onion,50.0
+NI30,Tomato,50.0
+NI30,Garlic,4.0
+NI30,Ginger,4.0
+NI30,Turmeric,0.5
+NI30,Red chilli powder,2.0
+NI30,Coriander seeds,2.0
+NI30,Coriander leaves,3.0
+NI30,Oil (sunflower),8.0
+NI30,Cumin seeds,1.0
+NI31,"Chicken breast, skinless",130.0
+NI31,Curd,30.0
+NI31,Lemon juice,5.0
+NI31,Garlic,4.0
+NI31,Ginger,4.0
+NI31,Mustard oil,5.0
+NI31,Red chilli powder,2.0
+NI31,Coriander seeds,1.0
+NI31,Turmeric,0.5
+NI32,Rohu,130.0
+NI32,Onion,40.0
+NI32,Tomato,40.0
+NI32,Mustard seeds,4.0
+NI32,Garlic,4.0
+NI32,Ginger,3.0
+NI32,Mustard oil,8.0
+NI32,Turmeric,1.0
+NI32,Red chilli powder,1.0
+NI32,Coriander leaves,3.0
+NI33,Goat meat (shoulder),110.0
+NI33,Curd,15.0
+NI33,Onion,50.0
+NI33,Tomato,50.0
+NI33,Garlic,4.0
+NI33,Ginger,4.0
+NI33,Turmeric,0.5
+NI33,Red chilli powder,2.0
+NI33,Coriander seeds,2.0
+NI33,Coriander leaves,3.0
+NI33,Oil (sunflower),8.0
+NI34,Wheat flour (atta),30.0
+NI34,Besan (gram flour),25.0
+NI34,Onion,15.0
+NI34,Ghee,3.0
+NI34,Coriander leaves,3.0
+NI34,Cumin seeds,1.0
+NI34,Turmeric,0.5
+NI35,Bajra flour,55.0
+NI35,Ghee,4.0
+NI36,Wheat flour (atta),45.0
+NI36,Roasted chana,25.0
+NI36,Onion,15.0
+NI36,Garlic,2.0
+NI36,Lemon juice,3.0
+NI36,Oil (sunflower),7.0
+NI36,Mustard oil,1.0
+NI36,Green chilli,2.0
+NI36,Coriander leaves,2.0
+NI37,Wheat flour (atta),50.0
+NI37,Bottle gourd,60.0
+NI37,Oil (sunflower),6.0
+NI37,Red chilli powder,1.0
+NI37,Coriander leaves,3.0
+NI37,Cumin seeds,1.0
+NI38,Wheat flour (atta),50.0
+NI38,Bathua leaves,40.0
+NI38,Oil (sunflower),6.0
+NI38,Red chilli powder,1.0
+NI38,Cumin seeds,1.0
+NI39,Tofu,120.0
+NI39,Onion,40.0
+NI39,Tomato,40.0
+NI39,Capsicum,25.0
+NI39,Oil (sunflower),6.0
+NI39,Green chilli,2.0
+NI39,Coriander leaves,3.0
+NI39,Turmeric,0.5
+NI40,"Soya chunks, dry",30.0
+NI40,Green peas,35.0
+NI40,Onion,50.0
+NI40,Tomato,50.0
+NI40,Garlic,4.0
+NI40,Ginger,4.0
+NI40,Turmeric,0.5
+NI40,Red chilli powder,2.0
+NI40,Coriander seeds,2.0
+NI40,Coriander leaves,3.0
+NI40,Oil (sunflower),7.0
+NI40,Cumin seeds,1.0
+NI41,"Kala chana, whole",35.0
+NI41,Onion,25.0
+NI41,Tomato,30.0
+NI41,Cucumber,30.0
+NI41,Lemon juice,5.0
+NI41,Coriander leaves,3.0
+NI41,Green chilli,2.0
+NI41,Cumin seeds,1.0
+NI42,"Rajma, red",30.0
+NI42,Onion,20.0
+NI42,Tomato,30.0
+NI42,Cucumber,40.0
+NI42,Capsicum,20.0
+NI42,Lemon juice,5.0
+NI42,Coriander leaves,3.0
+NI42,Oil (sunflower),2.0
+NI43,Paneer,80.0
+NI43,Curd,30.0
+NI43,Capsicum,35.0
+NI43,Onion,35.0
+NI43,Mustard oil,5.0
+NI43,Ginger,3.0
+NI43,Garlic,3.0
+NI43,Besan (gram flour),4.0
+NI43,Red chilli powder,1.0
+NI43,Lemon juice,3.0
+NI44,Tinda,150.0
+NI44,Onion,30.0
+NI44,Tomato,35.0
+NI44,Oil (sunflower),6.0
+NI44,Ginger,3.0
+NI44,Red chilli powder,1.0
+NI44,Coriander seeds,1.0
+NI44,Turmeric,0.5
+NI44,Cumin seeds,1.0
+NI45,Parwal,120.0
+NI45,Potato,40.0
+NI45,Onion,30.0
+NI45,Tomato,25.0
+NI45,Mustard oil,7.0
+NI45,Ginger,3.0
+NI45,Red chilli powder,1.0
+NI45,Coriander seeds,1.0
+NI45,Turmeric,0.5
+NI46,Ridge gourd,170.0
+NI46,Onion,35.0
+NI46,Tomato,30.0
+NI46,Oil (sunflower),5.0
+NI46,Garlic,3.0
+NI46,Red chilli powder,1.0
+NI46,Turmeric,0.5
+NI46,Cumin seeds,1.0
+NI46,Coriander leaves,3.0
+NI47,Pumpkin,160.0
+NI47,Oil (sunflower),6.0
+NI47,Jaggery,3.0
+NI47,Fenugreek seeds,1.0
+NI47,Ginger,3.0
+NI47,Red chilli powder,1.0
+NI47,Turmeric,0.5
+NI47,Lemon juice,3.0
+NI47,Coriander leaves,3.0
+NI48,Carrot,90.0
+NI48,Green peas,45.0
+NI48,Onion,20.0
+NI48,Oil (sunflower),6.0
+NI48,Ginger,3.0
+NI48,Red chilli powder,1.0
+NI48,Turmeric,0.5
+NI48,Cumin seeds,1.0
+NI48,Coriander leaves,3.0
+NI49,Flat beans (sem / ghevda),100.0
+NI49,Potato,45.0
+NI49,Tomato,25.0
+NI49,Mustard oil,6.0
+NI49,Garlic,3.0
+NI49,Red chilli powder,1.0
+NI49,Turmeric,0.5
+NI49,Cumin seeds,1.0
+NI50,"Chicken breast, skinless",120.0
+NI50,Onion,25.0
+NI50,Ginger,4.0
+NI50,Garlic,4.0
+NI50,Besan (gram flour),6.0
+NI50,Oil (sunflower),6.0
+NI50,Green chilli,2.0
+NI50,Coriander leaves,4.0
+NI50,Cumin seeds,1.0
+NI51,"Chicken breast, skinless",110.0
+NI51,Carrot,35.0
+NI51,French beans,25.0
+NI51,Potato,40.0
+NI51,Onion,30.0
+NI51,Ghee,4.0
+NI51,Black pepper,1.0
+NI51,Ginger,4.0
+NI51,Garlic,3.0
+NI52,Goat leg / mince,100.0
+NI52,Green peas,35.0
+NI52,Curd,15.0
+NI52,Onion,50.0
+NI52,Tomato,50.0
+NI52,Garlic,4.0
+NI52,Ginger,4.0
+NI52,Turmeric,0.5
+NI52,Red chilli powder,2.0
+NI52,Coriander seeds,2.0
+NI52,Coriander leaves,3.0
+NI52,Oil (sunflower),7.0
+NI52,Cumin seeds,1.0
+NI53,Catla,140.0
+NI53,Curd,25.0
+NI53,Lemon juice,5.0
+NI53,Garlic,4.0
+NI53,Ginger,3.0
+NI53,Mustard oil,5.0
+NI53,Besan (gram flour),4.0
+NI53,Red chilli powder,1.0
+NI53,Turmeric,0.5
+NI54,"Milk, whole, Cow",250.0
+NI54,"Oil, sunflower",5.0
+NI54,"Sugar, white",8.0
+NI54,Cracked wheat,20.0
+NI55,"Black gram, dal",5.0
+NI55,"Green gram, dal",50.0
+NI55,"Potato, brown skin, big",65.0
+NI55,"Chillies, green - all varieties",3.3
+NI55,"Chillies, green - all varieties",3.3
+NI55,"Chillies, green - all varieties",6.7
+NI55,Coriander leaves,10.0
+NI55,Curry leaves,2.0
+NI55,"Ginger, fresh",3.0
+NI55,"Onion, big",25.0
+NI55,Asafoetida,0.5
+NI55,Cumin seeds,2.0
+NI55,Turmeric powder,2.0
+NI55,"Lemons, flesh only, raw, weighed with peel and pips",8.0
+NI55,"Oil, sunflower",10.0
+NI55,Salt,0.5
+NI55,Salt,0.5
+NI55,Salt,0.5
+NI56,"Black gram, dal",5.0
+NI56,"Green gram, dal",50.0
+NI56,"Chillies, green - all varieties",3.3
+NI56,"Chillies, green - all varieties",3.3
+NI56,"Chillies, green - all varieties",6.7
+NI56,Coriander leaves,10.0
+NI56,Curry leaves,2.0
+NI56,"Ginger, fresh",3.0
+NI56,"Onion, big",25.0
+NI56,Asafoetida,0.5
+NI56,Cumin seeds,2.0
+NI56,Turmeric powder,2.0
+NI56,Paneer,50.0
+NI56,"Lemons, flesh only, raw, weighed with peel and pips",8.0
+NI56,"Oil, sunflower",10.0
+NI56,Salt,0.5
+NI56,Salt,0.5
+NI56,Salt,0.5
+NI57,"Carrot, orange",50.0
+NI57,"Onion, big",50.0
+NI57,Cumin seeds,1.0
+NI57,"Beansprouts, mung, boiled in unsalted water",50.0
+NI57,"Oil, sunflower",13.5
+NI57,Salt,1.5
+NI57,Cracked wheat,50.0
+NI58,"Wheat flour, atta",20.0
+NI58,Bathua leaves,10.0
+NI58,"Flour, gram",20.0
+NI58,Salt,0.2
+NI58,"Ghee, butter",10.0
+NI59,"Wheat flour, atta",60.0
+NI59,Coriander leaves,1.3
+NI59,"Onion, big",6.7
+NI59,"Beansprouts, mung, boiled in unsalted water",20.0
+NI59,Chilli powder,0.2
+NI59,"Oil, sunflower",3.3
+NI59,Salt,0.3
+NI60,"Wheat flour, atta",26.7
+NI60,"Radish, elongate, white skin",33.3
+NI60,"Chillies, green - all varieties",1.1
+NI60,Coriander leaves,0.7
+NI60,"Onion, big",8.3
+NI60,Garam masala,0.2
+NI60,Chilli powder,0.2
+NI60,"Oil, sunflower",9.0
+NI60,Salt,0.1
+NI60,Salt,0.2
+NI60,"Siva's, amhur powder",0.3
+NI61,"Wheat flour, atta",26.7
+NI61,Cauliflower,33.3
+NI61,"Chillies, green - all varieties",1.1
+NI61,Coriander leaves,0.7
+NI61,"Ginger, fresh",1.7
+NI61,"Onion, big",8.3
+NI61,Garam masala,0.2
+NI61,Chilli powder,0.2
+NI61,"Oil, sunflower",9.0
+NI61,Salt,0.1
+NI61,Salt,0.3
+NI61,"Siva's, amhur powder",0.3
+NI62,"Wheat flour, atta",26.7
+NI62,"Bengal gram, dal",10.0
+NI62,"Chillies, green - all varieties",1.1
+NI62,Coriander leaves,0.7
+NI62,"Onion, big",8.3
+NI62,Garam masala,0.2
+NI62,Chilli powder,0.2
+NI62,"Oil, sunflower",9.0
+NI62,Salt,0.1
+NI62,Salt,0.2
+NI62,"Siva's, amhur powder",0.3
+NI63,"Wheat flour, atta",26.7
+NI63,"Chillies, green - all varieties",1.1
+NI63,Coriander leaves,0.7
+NI63,"Onion, big",8.3
+NI63,"Beansprouts, mung, boiled in unsalted water",10.0
+NI63,Garam masala,0.2
+NI63,Chilli powder,0.2
+NI63,"Oil, sunflower",9.0
+NI63,Salt,0.1
+NI63,Salt,0.2
+NI63,"Siva's, amhur powder",0.3
+NI64,"Wheat flour, atta",26.7
+NI64,"Peas, fresh",41.7
+NI64,"Chillies, green - all varieties",1.1
+NI64,Coriander leaves,0.7
+NI64,"Onion, big",8.3
+NI64,Garam masala,0.2
+NI64,Chilli powder,0.2
+NI64,"Oil, sunflower",9.0
+NI64,Salt,0.1
+NI64,Salt,0.2
+NI64,"Siva's, amhur powder",0.3
+NI65,"Wheat flour, atta",26.7
+NI65,"Chillies, green - all varieties",1.1
+NI65,Coriander leaves,0.7
+NI65,"Onion, big",8.3
+NI65,Garam masala,0.2
+NI65,Chilli powder,0.2
+NI65,"Oil, sunflower",9.0
+NI65,Salt,0.1
+NI65,Salt,0.2
+NI65,"Lamb, mince, raw",33.3
+NI65,"Siva's, amhur powder",0.3
+NI66,"Wheat flour, atta",26.7
+NI66,"Chillies, green - all varieties",1.1
+NI66,Coriander leaves,0.7
+NI66,"Onion, big",6.7
+NI66,Paneer,20.0
+NI66,Garam masala,0.2
+NI66,Chilli powder,0.2
+NI66,"Oil, sunflower",9.0
+NI66,Salt,0.1
+NI66,Salt,0.2
+NI66,"Siva's, amhur powder",0.3
+NI67,"Wheat flour, atta",16.7
+NI67,Spinach,16.7
+NI67,"Chillies, green - all varieties",1.1
+NI67,"Onion, big",8.3
+NI67,"Flour, gram",10.0
+NI67,Chilli powder,0.2
+NI67,"Oil, sunflower",9.0
+NI67,Salt,0.3
+NI68,"Wheat flour, atta",26.7
+NI68,"Chillies, green - all varieties",1.1
+NI68,Coriander leaves,0.7
+NI68,"Ginger, fresh",0.1
+NI68,"Onion, big",26.7
+NI68,Cumin seeds,0.2
+NI68,Garam masala,0.2
+NI68,Chilli powder,0.2
+NI68,"Oil, sunflower",5.0
+NI68,Salt,0.1
+NI68,Salt,0.3
+NI68,"Siva's, amhur powder",0.3
+NI69,"Wheat flour, atta",30.0
+NI69,Spinach,13.3
+NI69,"Flour, soya",3.3
+NI69,Chilli powder,0.2
+NI69,"Oil, sunflower",3.3
+NI69,Salt,0.2
+NI70,"Wheat flour, refined",33.3
+NI70,Cumin seeds,0.2
+NI70,Poppy seeds,0.2
+NI70,"Milk, whole, Cow",6.7
+NI70,"Yogurt, whole milk, plain",8.3
+NI70,Fennel seeds,0.2
+NI70,"Sugar, icing",1.3
+NI70,Baking powder,0.8
+NI70,Salt,0.2
+NI70,"Ghee, butter",0.7
+NI70,"Butter, unsalted",1.3
+NI71,"Rice, parboiled, milled",56.0
+NI71,"French beans, hybrid",21.0
+NI71,"Peas, fresh",35.0
+NI71,"Carrot, orange",35.0
+NI71,"Onion, big",35.0
+NI71,"Cardamom, black",0.4
+NI71,Cloves,0.4
+NI71,Cumin seeds,0.4
+NI71,"Bay leaf, dried",0.3
+NI71,"Cinnamon, ground",0.7
+NI71,"Oil, sunflower",9.4
+NI71,Salt,1.4
+NI72,"Rice, parboiled, milled",56.0
+NI72,"Onion, big",35.0
+NI72,"Cardamom, black",0.4
+NI72,Cloves,0.4
+NI72,Cumin seeds,0.4
+NI72,"Button mushroom, fresh",35.0
+NI72,"Bay leaf, dried",0.3
+NI72,"Cinnamon, ground",0.7
+NI72,"Oil, sunflower",9.4
+NI72,Salt,1.4
+NI73,"Rice, parboiled, milled",56.0
+NI73,"Carrot, orange",35.0
+NI73,"Onion, big",35.0
+NI73,"Cardamom, black",0.4
+NI73,Cloves,0.4
+NI73,Cumin seeds,0.4
+NI73,"Beansprouts, mung, boiled in unsalted water",35.0
+NI73,"Bay leaf, dried",0.3
+NI73,"Cinnamon, ground",0.7
+NI73,"Oil, sunflower",9.4
+NI73,Salt,1.0
+NI74,"Rice, parboiled, milled",52.5
+NI74,"Peas, fresh",17.5
+NI74,"Carrot, orange",17.5
+NI74,"Onion, big",17.5
+NI74,"Cardamom, green",0.5
+NI74,Cloves,0.5
+NI74,Cumin seeds,0.4
+NI74,Cashew nut,1.8
+NI74,Paneer,8.8
+NI74,"Bay leaf, dried",0.4
+NI74,"Cinnamon, ground",0.4
+NI74,"Oil, sunflower",9.4
+NI74,Salt,1.0
+NI75,"Rice, parboiled, milled",56.0
+NI75,"Onion, big",35.0
+NI75,"Cardamom, black",0.4
+NI75,Cloves,0.4
+NI75,Cumin seeds,0.4
+NI75,"Bay leaf, dried",0.3
+NI75,"Cinnamon, ground",0.7
+NI75,"Oil, sunflower",9.4
+NI75,Salt,1.0
+NI75,Chickpeas,35.0
+NI76,"Rice, parboiled, milled",35.0
+NI76,Cauliflower,17.5
+NI76,"French beans, hybrid",17.5
+NI76,"Peas, fresh",17.5
+NI76,"Tomato, ripe, hybrid",17.5
+NI76,"Carrot, orange",17.5
+NI76,"Potato, brown skin, big",17.5
+NI76,"Garlic, small clove",0.8
+NI76,"Ginger, fresh",2.2
+NI76,"Onion, big",35.0
+NI76,"Cardamom, black",0.2
+NI76,Cloves,0.4
+NI76,Cumin seeds,0.4
+NI76,"Pepper, black",0.6
+NI76,Turmeric powder,0.2
+NI76,"Milk, whole, Cow",5.2
+NI76,"Yogurt, whole milk, plain",5.2
+NI76,"Bay leaf, dried",0.2
+NI76,Saffron,0.2
+NI76,Chilli powder,0.4
+NI76,"Cinnamon, ground",0.4
+NI76,"Oil, sunflower",18.9
+NI76,Salt,0.9
+NI77,"Rice, parboiled, milled",56.0
+NI77,"Peas, fresh",105.0
+NI77,"Onion, big",14.0
+NI77,"Onion, big",35.0
+NI77,"Cardamom, black",0.4
+NI77,Cloves,0.4
+NI77,Cumin seeds,0.4
+NI77,"Bay leaf, dried",0.3
+NI77,"Cinnamon, ground",0.7
+NI77,"Oil, sunflower",5.6
+NI77,Salt,0.7
+NI78,"Rice, parboiled, milled",56.0
+NI78,"Bengal gram, dal",17.5
+NI78,"Onion, big",14.0
+NI78,"Onion, big",35.0
+NI78,"Onion, big",35.0
+NI78,"Cardamom, black",0.4
+NI78,Cloves,0.4
+NI78,Cumin seeds,0.4
+NI78,"Bay leaf, dried",0.3
+NI78,"Cinnamon, ground",0.7
+NI78,"Oil, sunflower",5.6
+NI78,Salt,0.7
+NI79,"Rice, parboiled, milled",60.0
+NI79,"Bengal gram, dal",16.7
+NI79,"Amaranth leaves, red and green mix",33.3
+NI79,Cumin seeds,0.3
+NI79,Turmeric powder,0.2
+NI79,Ground nut,6.7
+NI79,Chilli powder,0.2
+NI79,"Oil, sunflower",2.7
+NI79,Salt,0.3
+NI80,"Rice, parboiled, milled",50.0
+NI80,"Green gram, dal",25.0
+NI80,Spinach,20.0
+NI80,"Oil, sunflower",5.0
+NI80,Salt,0.5
+NI81,"Green gram, dal",30.0
+NI81,Cumin seeds,0.5
+NI81,Turmeric powder,0.5
+NI81,Garam masala,0.5
+NI81,Chilli powder,0.5
+NI81,"Oil, sunflower",4.0
+NI81,Salt,1.0
+NI82,"Black gram, dal",30.0
+NI82,"Ginger, fresh",5.0
+NI82,"Onion, big",10.0
+NI82,Cumin seeds,0.5
+NI82,Turmeric powder,0.5
+NI82,Garam masala,0.5
+NI82,Chilli powder,0.5
+NI82,"Oil, sunflower",8.0
+NI82,Salt,1.0
+NI83,"Bengal gram, dal",10.0
+NI83,"Black gram, dal",10.0
+NI83,"Green gram, dal",10.0
+NI83,"Ginger, fresh",6.3
+NI83,"Onion, big",10.0
+NI83,Cumin seeds,1.0
+NI83,Turmeric powder,0.5
+NI83,Garam masala,0.5
+NI83,Chilli powder,0.5
+NI83,"Oil, sunflower",8.0
+NI83,Salt,1.0
+NI84,"Green gram, whole",30.0
+NI84,"Tomato, ripe, hybrid",37.5
+NI84,"Ginger, fresh",6.3
+NI84,"Onion, big",17.5
+NI84,Cumin seeds,0.5
+NI84,Turmeric powder,0.5
+NI84,Garam masala,0.5
+NI84,Chilli powder,0.5
+NI84,"Oil, sunflower",8.0
+NI84,Salt,1.0
+NI85,"Lentil whole, yellowish",30.0
+NI85,"Tomato, ripe, hybrid",37.5
+NI85,"Ginger, fresh",6.3
+NI85,"Onion, big",17.5
+NI85,Cumin seeds,0.5
+NI85,Turmeric powder,0.5
+NI85,Garam masala,0.5
+NI85,Chilli powder,0.5
+NI85,"Oil, sunflower",8.0
+NI85,Salt,1.0
+NI86,Moth bean,30.0
+NI86,"Tomato, ripe, hybrid",37.5
+NI86,"Ginger, fresh",6.3
+NI86,"Onion, big",17.5
+NI86,Cumin seeds,0.5
+NI86,Turmeric powder,0.5
+NI86,Garam masala,0.5
+NI86,Chilli powder,0.5
+NI86,"Oil, sunflower",8.0
+NI86,Salt,1.0
+NI87,"Black gram, whole",30.0
+NI87,"Tomato, ripe, hybrid",34.5
+NI87,"Ginger, fresh",6.3
+NI87,"Onion, big",17.5
+NI87,Cumin seeds,0.5
+NI87,Turmeric powder,0.5
+NI87,Garam masala,0.5
+NI87,Chilli powder,0.5
+NI87,"Oil, sunflower",8.0
+NI87,Salt,1.0
+NI88,"Black gram, whole",30.0
+NI88,"Rajmah, red",10.0
+NI88,"Tomato, ripe, hybrid",50.0
+NI88,"Garlic, small clove",1.2
+NI88,"Ginger, fresh",5.0
+NI88,"Onion, big",25.0
+NI88,"Yogurt, whole milk, plain",25.0
+NI88,"Cream, fresh, single",5.0
+NI88,Garam masala,0.5
+NI88,Chilli powder,0.5
+NI88,"Oil, sunflower",13.5
+NI88,Salt,1.0
+NI89,"Cowpea, brown",30.0
+NI89,"Tomato, ripe, hybrid",50.0
+NI89,Coriander leaves,2.0
+NI89,"Garlic, small clove",1.2
+NI89,"Ginger, fresh",3.2
+NI89,"Onion, big",25.0
+NI89,Turmeric powder,0.5
+NI89,Garam masala,0.5
+NI89,Chilli powder,0.5
+NI89,"Oil, sunflower",6.0
+NI89,Salt,1.0
+NI90,"Soya bean, white",30.0
+NI90,"Tomato, ripe, hybrid",50.0
+NI90,Coriander leaves,2.0
+NI90,"Garlic, small clove",1.2
+NI90,"Ginger, fresh",3.2
+NI90,"Onion, big",25.0
+NI90,Turmeric powder,0.5
+NI90,Garam masala,0.5
+NI90,Chilli powder,0.5
+NI90,"Oil, sunflower",6.0
+NI90,Salt,1.0
+NI91,"Tomato, ripe, hybrid",50.0
+NI91,"Pomegranate, maroon seeds",2.5
+NI91,"Chillies, green - all varieties",3.3
+NI91,Coriander leaves,2.0
+NI91,"Garlic, small clove",1.2
+NI91,"Ginger, fresh",6.3
+NI91,"Onion, big",30.0
+NI91,"Cardamom, black",0.5
+NI91,Cumin seeds,1.0
+NI91,"Pepper, black",1.0
+NI91,"Bay leaf, dried",0.4
+NI91,Garam masala,0.5
+NI91,Chilli powder,0.5
+NI91,"Oil, sunflower",13.5
+NI91,"Tea, black, infusion, average",1.0
+NI91,Bicarbonate of soda,1.2
+NI91,Salt,1.0
+NI91,Chickpeas,40.0
+NI91,"Siva's, amhur powder",1.0
+NI92,Lentil dal,30.0
+NI92,"Tamarind, pulp",5.0
+NI92,"Garlic, small clove",0.6
+NI92,"Ginger, fresh",5.0
+NI92,"Onion, big",20.0
+NI92,Turmeric powder,0.3
+NI92,Garam masala,0.2
+NI92,Chilli powder,0.5
+NI92,Salt,1.0
+NI93,"Black gram, dal",30.0
+NI93,"Tomato, ripe, hybrid",20.0
+NI93,"Radish, elongate, white skin",37.5
+NI93,"Chillies, green - all varieties",1.7
+NI93,"Garlic, small clove",0.6
+NI93,"Ginger, fresh",10.0
+NI93,"Onion, big",40.0
+NI93,Turmeric powder,0.2
+NI93,Garam masala,0.2
+NI93,Chilli powder,0.2
+NI93,Salt,0.7
+NI93,"Ghee, butter",5.0
+NI94,"Red gram, dal",30.0
+NI94,Spinach,50.0
+NI94,"Chillies, green - all varieties",3.3
+NI94,"Garlic, small clove",0.6
+NI94,"Ginger, fresh",5.0
+NI94,Cumin seeds,1.0
+NI94,Cumin seeds,1.0
+NI94,Turmeric powder,0.3
+NI94,Garam masala,0.2
+NI94,Garam masala,0.2
+NI94,Chilli powder,0.2
+NI94,Chilli powder,0.2
+NI94,Salt,1.0
+NI94,"Ghee, butter",5.0
+NI94,"Ghee, butter",5.0
+NI95,"Bengal gram, dal",50.0
+NI95,Fenugreek leaves,0.1
+NI95,"Tomato, ripe, hybrid",45.0
+NI95,"Chillies, green - all varieties",0.2
+NI95,"Garlic, small clove",1.0
+NI95,"Onion, big",12.5
+NI95,Asafoetida,0.1
+NI95,Coriander seeds,2.6
+NI95,Coriander seeds,0.5
+NI95,Cumin seeds,0.5
+NI95,Turmeric powder,0.1
+NI95,Turmeric powder,0.1
+NI95,Garam masala,0.2
+NI95,"Ginger, ground",3.2
+NI95,Chilli powder,0.2
+NI95,Salt,0.2
+NI95,"Ghee, butter",10.1
+NI95,"Siva's, amhur powder",0.2
+NI96,"Horse gram, whole",43.8
+NI96,"Tomato, ripe, hybrid",45.0
+NI96,"Chillies, green - all varieties",0.8
+NI96,"Onion, big",25.0
+NI96,Asafoetida,0.1
+NI96,Coriander seeds,0.5
+NI96,Cumin seeds,0.5
+NI96,Turmeric powder,0.2
+NI96,"Ginger, ground",0.5
+NI96,Chilli powder,0.5
+NI96,"Oil, sunflower",3.4
+NI96,Salt,0.5
+NI97,"Bengal gram, dal",12.5
+NI97,"Black gram, dal",10.9
+NI97,"Green gram, dal",10.9
+NI97,"Lentil whole, yellowish",10.9
+NI97,"Red gram, dal",10.9
+NI97,Fenugreek leaves,0.1
+NI97,"Tomato, ripe, hybrid",25.0
+NI97,Coriander leaves,3.5
+NI97,"Garlic, small clove",0.2
+NI97,"Ginger, fresh",0.2
+NI97,"Onion, big",15.0
+NI97,"Cardamom, black",0.1
+NI97,"Chillies, red",1.7
+NI97,Cloves,0.5
+NI97,Coriander seeds,0.5
+NI97,Cumin seeds,1.0
+NI97,Cumin seeds,0.2
+NI97,Turmeric powder,0.1
+NI97,Turmeric powder,0.2
+NI97,"Bay leaf, dried",0.3
+NI97,Garam masala,0.1
+NI97,Chilli powder,0.6
+NI97,Salt,0.2
+NI97,Salt,0.2
+NI97,"Ghee, butter",1.0
+NI97,"Ghee, butter",6.8
+NI97,"Ghee, butter",6.8
+NI98,"Bengal gram, dal",37.5
+NI98,"Black gram, dal",21.9
+NI98,"Lentil whole, yellowish",10.9
+NI98,"Chillies, green - all varieties",1.2
+NI98,"Garlic, small clove",0.8
+NI98,"Ginger, fresh",1.0
+NI98,Asafoetida,0.1
+NI98,Cumin seeds,0.9
+NI98,Turmeric powder,0.2
+NI98,"Bay leaf, dried",0.1
+NI98,Garam masala,0.5
+NI98,Chilli powder,0.5
+NI98,"Cinnamon, ground",0.2
+NI98,"Ghee, butter",5.1
+NI99,"Capsicum, green",50.0
+NI99,"Potato, brown skin, big",75.0
+NI99,"Chillies, green - all varieties",1.7
+NI99,Coriander leaves,2.0
+NI99,"Ginger, fresh",6.3
+NI99,Turmeric powder,0.2
+NI99,Garam masala,0.5
+NI99,Chilli powder,0.5
+NI99,"Oil, sunflower",13.5
+NI99,Salt,1.0
+TG01,Parboiled rice,50.0
+TG01,Urad dal,18.0
+TG02,"Moong, whole",50.0
+TG02,"Rice, raw",8.0
+TG02,Onion,25.0
+TG02,Ginger,4.0
+TG02,Green chilli,3.0
+TG02,Cumin seeds,1.0
+TG02,Oil (sunflower),6.0
+TG03,Semolina (rava/suji),50.0
+TG03,Onion,35.0
+TG03,Urad dal,3.0
+TG03,Chana dal,3.0
+TG03,Cashew nuts,4.0
+TG03,Oil (sunflower),7.0
+TG03,Ginger,3.0
+TG03,Green chilli,3.0
+TG03,Curry leaves,2.0
+TG03,Mustard seeds,1.0
+TG04,"Rice, raw",50.0
+TG04,Urad dal,17.0
+TG04,Oil (sunflower),6.0
+TG05,Ragi flour,30.0
+TG05,Curd,70.0
+TG05,Onion,10.0
+TG05,Cumin seeds,0.5
+TG06,Ragi flour,40.0
+TG06,"Rice, raw",25.0
+TG07,Jowar flour,60.0
+TG08,Toor dal,35.0
+TG08,Tomato,60.0
+TG08,Onion,20.0
+TG08,Garlic,4.0
+TG08,Tamarind pulp,2.0
+TG08,Oil (sunflower),5.0
+TG08,Green chilli,3.0
+TG08,Curry leaves,2.0
+TG08,Mustard seeds,1.0
+TG08,Cumin seeds,1.0
+TG08,Turmeric,0.5
+TG08,Hing (asafoetida),0.1
+TG09,Toor dal,35.0
+TG09,Spinach,80.0
+TG09,Onion,20.0
+TG09,Garlic,4.0
+TG09,Tamarind pulp,2.0
+TG09,Oil (sunflower),5.0
+TG09,Green chilli,3.0
+TG09,Curry leaves,2.0
+TG09,Mustard seeds,1.0
+TG09,Cumin seeds,1.0
+TG09,Turmeric,0.5
+TG09,Hing (asafoetida),0.1
+TG10,Toor dal,35.0
+TG10,Gongura leaves,50.0
+TG10,Onion,25.0
+TG10,Garlic,5.0
+TG10,Oil (sunflower),6.0
+TG10,Green chilli,4.0
+TG10,Curry leaves,2.0
+TG10,Mustard seeds,1.0
+TG10,Cumin seeds,1.0
+TG10,Turmeric,0.5
+TG10,Hing (asafoetida),0.1
+TG100,Cauliflower,120.0
+TG100,Tomato,50.0
+TG100,Onion,35.0
+TG100,Oil (sunflower),6.0
+TG100,Ginger,3.0
+TG100,Red chilli powder,1.0
+TG100,Coriander seeds,1.0
+TG100,Mustard seeds,1.0
+TG100,Cumin seeds,1.0
+TG100,Turmeric,0.5
+TG100,Curry leaves,2.0
+TG101,Brinjal,30.0
+TG101,Tomato,20.0
+TG101,Green chilli,3.0
+TG101,Garlic,2.0
+TG101,Oil (sunflower),3.0
+TG101,Tamarind pulp,1.0
+TG101,Mustard seeds,0.5
+TG102,Gongura leaves,30.0
+TG102,Garlic,2.0
+TG102,Red chilli powder,1.0
+TG102,Oil (sunflower),5.0
+TG102,Coriander seeds,1.0
+TG102,Mustard seeds,0.5
+TG103,Ridge gourd,40.0
+TG103,Urad dal,2.0
+TG103,Green chilli,3.0
+TG103,Tamarind pulp,1.0
+TG103,Oil (sunflower),3.0
+TG103,Mustard seeds,0.5
+TG104,Yellow cucumber (dosakaya),35.0
+TG104,Green chilli,3.0
+TG104,Tamarind pulp,1.0
+TG104,Oil (sunflower),3.0
+TG104,Urad dal,1.0
+TG104,Coriander leaves,2.0
+TG104,Mustard seeds,0.5
+TG105,Fresh coconut,15.0
+TG105,Raw mango,8.0
+TG105,Green chilli,2.0
+TG105,Oil (sunflower),2.0
+TG105,Urad dal,1.0
+TG105,Mustard seeds,0.5
+TG106,Peanuts,15.0
+TG106,Green chilli,2.0
+TG106,Garlic,1.0
+TG106,Tamarind pulp,1.0
+TG106,Oil (sunflower),2.0
+TG106,Mustard seeds,0.5
+TG106,Curry leaves,1.0
+TG107,Ginger,7.0
+TG107,Jaggery,6.0
+TG107,Tamarind pulp,3.0
+TG107,Red chilli powder,1.0
+TG107,Oil (sunflower),3.0
+TG107,Urad dal,1.0
+TG108,Sesame seeds,9.0
+TG108,Red chilli powder,1.0
+TG108,Garlic,1.0
+TG108,Cumin seeds,0.5
+TG109,Toor dal,7.0
+TG109,Chana dal,3.0
+TG109,Red chilli powder,1.0
+TG109,Garlic,1.0
+TG109,Cumin seeds,0.5
+TG11,Ridge gourd,130.0
+TG11,Moong dal,25.0
+TG11,Oil (sunflower),5.0
+TG11,Fresh coconut,5.0
+TG11,Green chilli,3.0
+TG11,Curry leaves,2.0
+TG11,Mustard seeds,1.0
+TG11,Cumin seeds,1.0
+TG11,Turmeric,0.5
+TG110,Curry leaves,5.0
+TG110,Chana dal,3.0
+TG110,Urad dal,3.0
+TG110,Red chilli powder,1.0
+TG110,Tamarind pulp,1.0
+TG110,Oil (sunflower),1.0
+TG111,Flaxseed,9.0
+TG111,Garlic,1.0
+TG111,Red chilli powder,1.0
+TG111,Cumin seeds,0.5
+TG111,Tamarind pulp,0.5
+TG112,Curd,110.0
+TG112,Onion,25.0
+TG112,Tomato,20.0
+TG112,Green chilli,2.0
+TG112,Oil (sunflower),2.0
+TG112,Coriander leaves,2.0
+TG112,Mustard seeds,1.0
+TG113,Curd,100.0
+TG113,Bottle gourd,60.0
+TG113,Green chilli,2.0
+TG113,Oil (sunflower),2.0
+TG113,Curry leaves,1.0
+TG113,Mustard seeds,1.0
+TG114,Curd,60.0
+TG114,Ginger,1.0
+TG114,Green chilli,1.0
+TG114,Curry leaves,1.0
+TG114,Coriander leaves,1.0
+TG114,Cumin seeds,0.5
+TG115,Moong dal,20.0
+TG115,Cucumber,50.0
+TG115,Carrot,20.0
+TG115,Fresh coconut,6.0
+TG115,Lemon juice,5.0
+TG115,Oil (sunflower),2.0
+TG115,Mustard seeds,1.0
+TG115,Coriander leaves,3.0
+TG116,"Rice, raw",60.0
+TG116,Lemon juice,12.0
+TG116,Peanuts,10.0
+TG116,Chana dal,3.0
+TG116,Urad dal,2.0
+TG116,Oil (sunflower),7.0
+TG116,Green chilli,3.0
+TG116,Mustard seeds,1.0
+TG116,Cumin seeds,1.0
+TG116,Turmeric,0.5
+TG116,Curry leaves,2.0
+TG117,"Rice, raw",60.0
+TG117,Raw mango,35.0
+TG117,Peanuts,10.0
+TG117,Chana dal,3.0
+TG117,Urad dal,2.0
+TG117,Oil (sunflower),7.0
+TG117,Green chilli,3.0
+TG117,Mustard seeds,1.0
+TG117,Cumin seeds,1.0
+TG117,Turmeric,0.5
+TG117,Curry leaves,2.0
+TG118,"Rice, raw",58.0
+TG118,Fresh coconut,20.0
+TG118,Cashew nuts,4.0
+TG118,Chana dal,3.0
+TG118,Urad dal,2.0
+TG118,Oil (sunflower),4.0
+TG118,Ghee,2.0
+TG118,Green chilli,2.0
+TG118,Curry leaves,2.0
+TG118,Mustard seeds,1.0
+TG119,"Rice, raw",60.0
+TG119,Mint leaves,15.0
+TG119,Onion,30.0
+TG119,Green peas,20.0
+TG119,Oil (sunflower),6.0
+TG119,Ghee,2.0
+TG119,Garlic,3.0
+TG119,Ginger,3.0
+TG119,Green chilli,3.0
+TG119,Cashew nuts,3.0
+TG12,"Rice, raw",60.0
+TG12,Tamarind pulp,8.0
+TG12,Peanuts,10.0
+TG12,Chana dal,4.0
+TG12,Urad dal,3.0
+TG12,Oil (sunflower),8.0
+TG12,Green chilli,3.0
+TG12,Curry leaves,3.0
+TG12,Mustard seeds,1.0
+TG12,Turmeric,0.5
+TG12,Hing (asafoetida),0.1
+TG120,"Rice, raw",42.0
+TG120,Toor dal,20.0
+TG120,Carrot,20.0
+TG120,French beans,20.0
+TG120,Green peas,15.0
+TG120,Onion,20.0
+TG120,Tamarind pulp,3.0
+TG120,Ghee,5.0
+TG120,Oil (sunflower),2.0
+TG120,Red chilli powder,1.0
+TG120,Coriander seeds,1.0
+TG120,Mustard seeds,1.0
+TG120,Cumin seeds,1.0
+TG120,Turmeric,0.5
+TG120,Curry leaves,2.0
+TG121,"Rice, raw",60.0
+TG121,Tomato,80.0
+TG121,Onion,35.0
+TG121,Oil (sunflower),6.0
+TG121,Ghee,2.0
+TG121,Garlic,3.0
+TG121,Ginger,3.0
+TG121,Red chilli powder,1.0
+TG121,Curry leaves,2.0
+TG121,Coriander leaves,3.0
+TG121,Mustard seeds,1.0
+TG122,"Rice, raw",60.0
+TG122,Carrot,25.0
+TG122,French beans,20.0
+TG122,Green peas,20.0
+TG122,Potato,30.0
+TG122,Curd,30.0
+TG122,Onion,40.0
+TG122,Oil (sunflower),6.0
+TG122,Ghee,3.0
+TG122,Mint leaves,4.0
+TG122,Garlic,4.0
+TG122,Ginger,4.0
+TG122,Green chilli,2.0
+TG123,"Rice, raw",60.0
+TG123,"Chicken thigh, skinless",90.0
+TG123,Curd,30.0
+TG123,Onion,45.0
+TG123,Oil (sunflower),7.0
+TG123,Ghee,3.0
+TG123,Mint leaves,4.0
+TG123,Garlic,5.0
+TG123,Ginger,5.0
+TG123,Red chilli powder,1.0
+TG123,Coriander leaves,4.0
+TG124,"Rice, raw",60.0
+TG124,Goat meat (shoulder),85.0
+TG124,Curd,30.0
+TG124,Onion,45.0
+TG124,Oil (sunflower),7.0
+TG124,Ghee,3.0
+TG124,Mint leaves,4.0
+TG124,Garlic,5.0
+TG124,Ginger,5.0
+TG124,Red chilli powder,1.0
+TG124,Coriander leaves,4.0
+TG125,"Rice, raw",60.0
+TG125,"Egg, whole",80.0
+TG125,Onion,45.0
+TG125,Tomato,25.0
+TG125,Curd,20.0
+TG125,Oil (sunflower),7.0
+TG125,Mint leaves,4.0
+TG125,Garlic,4.0
+TG125,Ginger,4.0
+TG125,Red chilli powder,1.0
+TG125,Coriander leaves,3.0
+TG126,"Chicken breast, skinless",130.0
+TG126,Onion,45.0
+TG126,Garlic,5.0
+TG126,Ginger,5.0
+TG126,Oil (sunflower),9.0
+TG126,Red chilli powder,3.0
+TG126,Coriander seeds,2.0
+TG126,Black pepper,1.0
+TG126,Curry leaves,3.0
+TG126,Turmeric,0.5
+TG127,"Country chicken, with skin",120.0
+TG127,Onion,55.0
+TG127,Tomato,25.0
+TG127,Dry coconut,4.0
+TG127,Poppy seeds,2.0
+TG127,Garlic,6.0
+TG127,Ginger,5.0
+TG127,Oil (sunflower),7.0
+TG127,Red chilli powder,3.0
+TG127,Coriander seeds,3.0
+TG127,Turmeric,0.5
+TG127,Coriander leaves,3.0
+TG128,"Chicken breast, skinless",120.0
+TG128,Gongura leaves,45.0
+TG128,Onion,50.0
+TG128,Garlic,5.0
+TG128,Ginger,5.0
+TG128,Oil (sunflower),8.0
+TG128,Red chilli powder,2.0
+TG128,Coriander seeds,2.0
+TG128,Turmeric,0.5
+TG129,"Chicken breast, skinless",130.0
+TG129,Onion,50.0
+TG129,Garlic,5.0
+TG129,Ginger,5.0
+TG129,Black pepper,3.0
+TG129,Oil (sunflower),8.0
+TG129,Coriander seeds,1.0
+TG129,Curry leaves,2.0
+TG129,Turmeric,0.5
+TG13,"Rice, raw",50.0
+TG13,Curd,130.0
+TG13,Oil (sunflower),3.0
+TG13,Urad dal,2.0
+TG13,Ginger,3.0
+TG13,Green chilli,2.0
+TG13,Curry leaves,2.0
+TG13,Mustard seeds,1.0
+TG130,Goat meat (shoulder),110.0
+TG130,Onion,60.0
+TG130,Tomato,25.0
+TG130,Dry coconut,4.0
+TG130,Garlic,6.0
+TG130,Ginger,5.0
+TG130,Oil (sunflower),7.0
+TG130,Red chilli powder,3.0
+TG130,Coriander seeds,3.0
+TG130,Turmeric,0.5
+TG130,Coriander leaves,3.0
+TG131,Goat leg / mince,120.0
+TG131,Onion,45.0
+TG131,Garlic,6.0
+TG131,Ginger,5.0
+TG131,Oil (sunflower),9.0
+TG131,Red chilli powder,2.0
+TG131,Black pepper,1.0
+TG131,Coriander seeds,2.0
+TG131,Curry leaves,3.0
+TG131,Turmeric,0.5
+TG132,Goat meat (shoulder),100.0
+TG132,Yellow cucumber (dosakaya),70.0
+TG132,Onion,50.0
+TG132,Garlic,5.0
+TG132,Ginger,5.0
+TG132,Oil (sunflower),7.0
+TG132,Red chilli powder,2.0
+TG132,Coriander seeds,2.0
+TG132,Turmeric,0.5
+TG132,Coriander leaves,3.0
+TG133,Surmai / vanjaram,130.0
+TG133,Rice flour,4.0
+TG133,Garlic,4.0
+TG133,Ginger,3.0
+TG133,Lemon juice,5.0
+TG133,Red chilli powder,2.0
+TG133,Oil (sunflower),8.0
+TG133,Curry leaves,2.0
+TG133,Turmeric,0.5
+TG134,Catla,130.0
+TG134,Raw mango,25.0
+TG134,Onion,50.0
+TG134,Tomato,30.0
+TG134,Tamarind pulp,6.0
+TG134,Oil (sunflower),8.0
+TG134,Red chilli powder,3.0
+TG134,Coriander seeds,2.0
+TG134,Garlic,4.0
+TG134,Curry leaves,2.0
+TG134,Mustard seeds,1.0
+TG134,Turmeric,0.5
+TG135,Prawns,150.0
+TG135,Onion,35.0
+TG135,Garlic,5.0
+TG135,Ginger,4.0
+TG135,Oil (sunflower),8.0
+TG135,Red chilli powder,2.0
+TG135,Black pepper,1.0
+TG135,Curry leaves,2.0
+TG135,Turmeric,0.5
+TG136,Prawns,130.0
+TG136,Gongura leaves,45.0
+TG136,Onion,50.0
+TG136,Garlic,5.0
+TG136,Oil (sunflower),8.0
+TG136,Red chilli powder,2.0
+TG136,Coriander seeds,1.0
+TG136,Turmeric,0.5
+TG137,"Rice, raw",60.0
+TG137,Prawns,90.0
+TG137,Onion,45.0
+TG137,Tomato,25.0
+TG137,Mint leaves,4.0
+TG137,Garlic,4.0
+TG137,Ginger,4.0
+TG137,Oil (sunflower),7.0
+TG137,Ghee,2.0
+TG137,Red chilli powder,1.0
+TG137,Coriander leaves,3.0
+TG138,Crab,150.0
+TG138,Onion,50.0
+TG138,Tomato,30.0
+TG138,Tamarind pulp,5.0
+TG138,Garlic,5.0
+TG138,Oil (sunflower),8.0
+TG138,Red chilli powder,3.0
+TG138,Coriander seeds,2.0
+TG138,Turmeric,0.5
+TG138,Coriander leaves,3.0
+TG139,"Egg, whole",100.0
+TG139,Onion,35.0
+TG139,Oil (sunflower),7.0
+TG139,Red chilli powder,1.0
+TG139,Black pepper,1.0
+TG139,Curry leaves,2.0
+TG139,Turmeric,0.5
+TG14,Tamarind pulp,5.0
+TG14,Tomato,40.0
+TG14,Garlic,4.0
+TG14,Black pepper,2.0
+TG14,Cumin seeds,2.0
+TG14,Oil (sunflower),3.0
+TG14,Curry leaves,2.0
+TG14,Coriander leaves,3.0
+TG14,Mustard seeds,1.0
+TG14,Turmeric,0.5
+TG14,Hing (asafoetida),0.1
+TG140,"Egg, whole",100.0
+TG140,Tomato,80.0
+TG140,Onion,45.0
+TG140,Oil (sunflower),7.0
+TG140,Green chilli,2.0
+TG140,Red chilli powder,1.0
+TG140,Curry leaves,2.0
+TG140,Turmeric,0.5
+TG141,Bottle gourd,110.0
+TG141,"Egg, whole",50.0
+TG141,Onion,35.0
+TG141,Oil (sunflower),6.0
+TG141,Green chilli,2.0
+TG141,Mustard seeds,1.0
+TG141,Cumin seeds,1.0
+TG141,Turmeric,0.5
+TG141,Curry leaves,2.0
+TG142,"Rice, raw",22.0
+TG142,Cow milk,120.0
+TG142,Jaggery,20.0
+TG142,Ghee,4.0
+TG142,Cashew nuts,3.0
+TG142,Raisins,3.0
+TG143,"Vermicelli, wheat",20.0
+TG143,Cow milk,150.0
+TG143,Sugar,12.0
+TG143,Ghee,4.0
+TG143,Cashew nuts,3.0
+TG143,Raisins,3.0
+TG144,Moong dal,22.0
+TG144,Jaggery,20.0
+TG144,Fresh coconut,12.0
+TG144,Ghee,4.0
+TG144,Cashew nuts,3.0
+TG145,"Rice, raw",22.0
+TG145,Moong dal,10.0
+TG145,Jaggery,22.0
+TG145,Ghee,7.0
+TG145,Cashew nuts,3.0
+TG145,Raisins,3.0
+TG146,Refined flour (maida),25.0
+TG146,Chana dal,20.0
+TG146,Jaggery,18.0
+TG146,Ghee,5.0
+TG147,Urad dal,16.0
+TG147,Jaggery,11.0
+TG147,Ghee,6.0
+TG148,Semolina (rava/suji),14.0
+TG148,Sugar,11.0
+TG148,Ghee,5.0
+TG148,Fresh coconut,4.0
+TG148,Cashew nuts,2.0
+TG149,Sesame seeds,14.0
+TG149,Jaggery,10.0
+TG15,Toor dal,25.0
+TG15,Drumstick,40.0
+TG15,Bottle gourd,40.0
+TG15,Carrot,20.0
+TG15,Onion,25.0
+TG15,Tamarind pulp,4.0
+TG15,Jaggery,2.0
+TG15,Oil (sunflower),5.0
+TG15,Red chilli powder,1.0
+TG15,Coriander seeds,2.0
+TG15,Curry leaves,2.0
+TG15,Mustard seeds,1.0
+TG15,Turmeric,0.5
+TG15,Hing (asafoetida),0.1
+TG150,Chana dal,12.0
+TG150,Jaggery,10.0
+TG150,"Rice, raw",8.0
+TG150,Urad dal,4.0
+TG150,Oil (sunflower),6.0
+TG151,"Wheat, semolina",33.8
+TG151,"Bengal gram, dal",7.5
+TG151,Spinach,15.0
+TG151,Ground nut,3.8
+TG151,"Yogurt, whole milk, plain",28.1
+TG151,Chilli powder,0.1
+TG151,Baking powder,0.5
+TG151,Salt,0.2
+TG152,"Wheat, vermicelli, roasted",30.0
+TG152,"Black gram, dal",3.8
+TG152,"Chillies, green - all varieties",1.3
+TG152,"Chillies, green - all varieties",2.5
+TG152,Coriander leaves,1.5
+TG152,Curry leaves,1.5
+TG152,"Ginger, fresh",3.8
+TG152,"Onion, big",22.5
+TG152,Asafoetida,0.4
+TG152,"Chillies, red",1.3
+TG152,Mustard seeds,0.4
+TG152,Chilli powder,0.3
+TG152,"Lemons, flesh only, raw, weighed with peel and pips",3.8
+TG152,"Oil, sunflower",11.2
+TG152,Salt,0.4
+TG153,"Wheat, semolina",40.0
+TG153,"Black gram, dal",5.0
+TG153,"Peas, fresh",20.0
+TG153,"Carrot, orange",10.0
+TG153,"Chillies, green - all varieties",3.3
+TG153,Curry leaves,2.0
+TG153,"Ginger, fresh",3.0
+TG153,"Onion, big",20.0
+TG153,Asafoetida,0.5
+TG153,"Chillies, red",3.3
+TG153,Ground nut,10.0
+TG153,Mustard seeds,2.0
+TG153,Chilli powder,0.5
+TG153,"Lemons, flesh only, raw, weighed with peel and pips",4.0
+TG153,"Oil, sunflower",10.0
+TG153,Salt,2.0
+TG154,"Rice, parboiled, milled",30.0
+TG154,"Bengal gram, dal",1.0
+TG154,"Black gram, dal",1.0
+TG154,"Black gram, dal",10.0
+TG154,"Potato, brown skin, big",50.0
+TG154,Curry leaves,1.0
+TG154,"Onion, big",37.5
+TG154,"Chillies, red",1.7
+TG154,Fenugreek seeds,0.2
+TG154,Turmeric powder,0.2
+TG154,Mustard seeds,0.5
+TG154,"Oil, sunflower",2.0
+TG154,"Oil, sunflower",13.5
+TG154,Salt,0.5
+TG154,Salt,0.5
+TG155,"Rice, parboiled, milled",18.8
+TG155,"Rice, parboiled, milled",18.8
+TG155,"Bengal gram, dal",0.8
+TG155,"Black gram, dal",0.8
+TG155,"Black gram, dal",11.2
+TG155,"Tomato, ripe, hybrid",18.8
+TG155,"Chillies, green - all varieties",2.5
+TG155,Curry leaves,3.0
+TG155,"Ginger, fresh",1.9
+TG155,"Onion, big",18.8
+TG155,Fenugreek seeds,0.2
+TG155,Turmeric powder,0.2
+TG155,Mustard seeds,0.4
+TG155,Paneer,45.0
+TG155,"Oil, sunflower",1.5
+TG155,Salt,0.2
+TG155,Salt,0.4
+TG155,"Butter, unsalted",5.1
+TG156,Jowar,15.4
+TG156,"Rice, parboiled, milled",12.3
+TG156,"Black gram, dal",13.5
+TG156,Fenugreek seeds,0.1
+TG156,"Oil, sunflower",6.2
+TG156,Salt,0.2
+TG157,"Bengal gram, dal",1.0
+TG157,"Black gram, dal",1.0
+TG157,"Red gram, dal",25.0
+TG157,Brinjal - all varieties,15.0
+TG157,Drumstick,15.0
+TG157,Ladies finger,15.0
+TG157,"Tomato, ripe, hybrid",15.0
+TG157,"Tamarind, pulp",10.0
+TG157,Curry leaves,1.0
+TG157,"Onion, big",15.0
+TG157,Asafoetida,0.1
+TG157,"Chillies, red",2.5
+TG157,Coriander seeds,1.0
+TG157,Fenugreek seeds,0.2
+TG157,Turmeric powder,0.2
+TG157,"Coconut, kernel, fresh",15.0
+TG157,Mustard seeds,0.1
+TG157,"Oil, sunflower",4.0
+TG157,Salt,1.0
+TG16,Brinjal,130.0
+TG16,Peanuts,12.0
+TG16,Sesame seeds,4.0
+TG16,Dry coconut,4.0
+TG16,Onion,40.0
+TG16,Tamarind pulp,3.0
+TG16,Oil (sunflower),9.0
+TG16,Coriander seeds,2.0
+TG16,Red chilli powder,2.0
+TG16,Turmeric,0.5
+TG16,Curry leaves,2.0
+TG17,Tendli / dondakaya,140.0
+TG17,Oil (sunflower),8.0
+TG17,Garlic,4.0
+TG17,Dry coconut,3.0
+TG17,Red chilli powder,1.0
+TG17,Curry leaves,2.0
+TG17,Mustard seeds,1.0
+TG17,Turmeric,0.5
+TG18,Okra,140.0
+TG18,Peanuts,6.0
+TG18,Oil (sunflower),7.0
+TG18,Garlic,4.0
+TG18,Red chilli powder,1.0
+TG18,Curry leaves,2.0
+TG18,Mustard seeds,1.0
+TG18,Turmeric,0.5
+TG19,Curd,120.0
+TG19,Bottle gourd,80.0
+TG19,Besan (gram flour),6.0
+TG19,Fresh coconut,5.0
+TG19,Ginger,3.0
+TG19,Green chilli,3.0
+TG19,Oil (sunflower),4.0
+TG19,Curry leaves,2.0
+TG19,Mustard seeds,1.0
+TG19,Cumin seeds,1.0
+TG19,Turmeric,0.5
+TG20,"Kala chana, whole",40.0
+TG20,Fresh coconut,8.0
+TG20,Oil (sunflower),3.0
+TG20,Green chilli,2.0
+TG20,Curry leaves,2.0
+TG20,Mustard seeds,1.0
+TG20,Lemon juice,4.0
+TG20,Hing (asafoetida),0.1
+TG21,Horse gram,30.0
+TG21,Onion,25.0
+TG21,Tamarind pulp,4.0
+TG21,Garlic,4.0
+TG21,Oil (sunflower),5.0
+TG21,Red chilli powder,1.0
+TG21,Coriander seeds,1.0
+TG21,Curry leaves,2.0
+TG21,Mustard seeds,1.0
+TG21,Cumin seeds,1.0
+TG22,"Egg, whole",100.0
+TG22,Onion,70.0
+TG22,Tomato,40.0
+TG22,Tamarind pulp,5.0
+TG22,Oil (sunflower),8.0
+TG22,Garlic,4.0
+TG22,Red chilli powder,2.0
+TG22,Coriander seeds,2.0
+TG22,Curry leaves,2.0
+TG22,Mustard seeds,1.0
+TG22,Turmeric,0.5
+TG23,"Chicken thigh, skinless",120.0
+TG23,Onion,60.0
+TG23,Tomato,30.0
+TG23,Dry coconut,4.0
+TG23,Garlic,6.0
+TG23,Ginger,6.0
+TG23,Oil (sunflower),8.0
+TG23,Red chilli powder,3.0
+TG23,Coriander seeds,3.0
+TG23,Turmeric,0.5
+TG23,Curry leaves,2.0
+TG23,Coriander leaves,3.0
+TG24,Rohu,130.0
+TG24,Onion,60.0
+TG24,Tomato,30.0
+TG24,Tamarind pulp,7.0
+TG24,Garlic,5.0
+TG24,Oil (sunflower),8.0
+TG24,Red chilli powder,3.0
+TG24,Coriander seeds,2.0
+TG24,Turmeric,0.5
+TG24,Curry leaves,2.0
+TG24,Coriander leaves,3.0
+TG24,Mustard seeds,1.0
+TG25,Prawns,130.0
+TG25,Onion,60.0
+TG25,Tomato,30.0
+TG25,Garlic,5.0
+TG25,Ginger,5.0
+TG25,Oil (sunflower),8.0
+TG25,Red chilli powder,2.0
+TG25,Coriander seeds,2.0
+TG25,Turmeric,0.5
+TG25,Curry leaves,2.0
+TG25,Coriander leaves,3.0
+TG26,Goat meat (shoulder),110.0
+TG26,Gongura leaves,50.0
+TG26,Onion,60.0
+TG26,Garlic,6.0
+TG26,Ginger,5.0
+TG26,Oil (sunflower),8.0
+TG26,Red chilli powder,3.0
+TG26,Coriander seeds,2.0
+TG26,Turmeric,0.5
+TG27,Semolina (rava/suji),30.0
+TG27,Rice flour,22.0
+TG27,Onion,25.0
+TG27,Curd,15.0
+TG27,Oil (sunflower),7.0
+TG27,Green chilli,2.0
+TG27,Curry leaves,2.0
+TG27,Cumin seeds,1.0
+TG27,Black pepper,0.5
+TG28,"Rice, raw",48.0
+TG28,Urad dal,16.0
+TG28,Onion,40.0
+TG28,Oil (sunflower),7.0
+TG28,Green chilli,2.0
+TG28,Coriander leaves,2.0
+TG29,Ragi flour,35.0
+TG29,"Rice, raw",12.0
+TG29,Urad dal,12.0
+TG29,Oil (sunflower),5.0
+TG29,Onion,15.0
+TG29,Green chilli,2.0
+TG30,"Moong, whole",40.0
+TG30,"Rice, raw",6.0
+TG30,Semolina (rava/suji),22.0
+TG30,Onion,30.0
+TG30,Oil (sunflower),9.0
+TG30,Ginger,4.0
+TG30,Green chilli,3.0
+TG30,Curry leaves,2.0
+TG30,Mustard seeds,1.0
+TG30,Cumin seeds,1.0
+TG31,"Moong, whole",35.0
+TG31,Onion,20.0
+TG31,Ginger,3.0
+TG31,Green chilli,3.0
+TG31,Oil (sunflower),8.0
+TG31,Curry leaves,2.0
+TG31,Coriander leaves,2.0
+TG32,Bajra flour,60.0
+TG33,Ragi flour,50.0
+TG33,Onion,30.0
+TG33,Green chilli,2.0
+TG33,Curry leaves,2.0
+TG33,Coriander leaves,3.0
+TG33,Oil (sunflower),5.0
+TG34,Rice flour,50.0
+TG34,Chana dal,6.0
+TG34,Onion,25.0
+TG34,Green chilli,2.0
+TG34,Curry leaves,2.0
+TG34,Cumin seeds,1.0
+TG34,Oil (sunflower),6.0
+TG35,Rice flour,50.0
+TG35,Chana dal,8.0
+TG35,Peanuts,10.0
+TG35,Sesame seeds,4.0
+TG35,Onion,25.0
+TG35,Garlic,3.0
+TG35,Curry leaves,2.0
+TG35,Red chilli powder,1.0
+TG35,Oil (sunflower),9.0
+TG35,Coriander leaves,3.0
+TG36,"Rice, raw",50.0
+TG36,Toor dal,8.0
+TG36,Peanuts,6.0
+TG36,Oil (sunflower),7.0
+TG36,Green chilli,2.0
+TG36,Curry leaves,2.0
+TG36,Mustard seeds,1.0
+TG36,Cumin seeds,1.0
+TG36,Onion,25.0
+TG37,"Rice, raw",48.0
+TG37,Moong dal,12.0
+TG37,Oil (sunflower),6.0
+TG37,Curry leaves,2.0
+TG37,Green chilli,2.0
+TG37,Ginger,3.0
+TG37,Fresh coconut,6.0
+TG37,Mustard seeds,1.0
+TG37,Cumin seeds,1.0
+TG38,Broken wheat (daliya),50.0
+TG38,Onion,30.0
+TG38,Carrot,20.0
+TG38,French beans,15.0
+TG38,Oil (sunflower),6.0
+TG38,Urad dal,2.0
+TG38,Chana dal,2.0
+TG38,Green chilli,2.0
+TG38,Curry leaves,2.0
+TG38,Ginger,3.0
+TG38,Mustard seeds,1.0
+TG39,Rice flakes (poha),55.0
+TG39,Onion,35.0
+TG39,Peanuts,8.0
+TG39,Oil (sunflower),6.0
+TG39,Chana dal,2.0
+TG39,Urad dal,2.0
+TG39,Green chilli,3.0
+TG39,Curry leaves,2.0
+TG39,Lemon juice,4.0
+TG39,Mustard seeds,1.0
+TG39,Turmeric,0.5
+TG40,Jowar flour,50.0
+TG40,Onion,30.0
+TG40,Carrot,20.0
+TG40,Green peas,15.0
+TG40,Oil (sunflower),6.0
+TG40,Urad dal,2.0
+TG40,Green chilli,2.0
+TG40,Curry leaves,2.0
+TG40,Ginger,3.0
+TG40,Mustard seeds,1.0
+TG41,Little millet (varai / samalu),50.0
+TG41,Onion,30.0
+TG41,Carrot,20.0
+TG41,French beans,15.0
+TG41,Oil (sunflower),6.0
+TG41,Urad dal,2.0
+TG41,Green chilli,2.0
+TG41,Curry leaves,2.0
+TG41,Ginger,3.0
+TG41,Mustard seeds,1.0
+TG42,"Rice, raw",40.0
+TG42,Moong dal,22.0
+TG42,Ghee,8.0
+TG42,Cashew nuts,4.0
+TG42,Black pepper,1.0
+TG42,Cumin seeds,1.5
+TG42,Ginger,3.0
+TG42,Curry leaves,2.0
+TG42,Hing (asafoetida),0.1
+TG43,"Rice, raw",42.0
+TG43,Urad dal,14.0
+TG43,Onion,30.0
+TG43,Oil (sunflower),6.0
+TG43,Green chilli,2.0
+TG43,Curry leaves,2.0
+TG43,Coriander leaves,3.0
+TG43,Carrot,10.0
+TG44,Urad dal,28.0
+TG44,"Rice, raw",38.0
+TG44,Oil (sunflower),8.0
+TG44,Cumin seeds,1.0
+TG45,Ragi flour,30.0
+TG45,Parboiled rice,22.0
+TG45,Urad dal,18.0
+TG46,Jowar flour,50.0
+TG46,Urad dal,18.0
+TG47,Urad dal,35.0
+TG47,Oil (sunflower),9.0
+TG47,Ginger,2.0
+TG47,Green chilli,2.0
+TG47,Curry leaves,1.0
+TG47,Black pepper,0.5
+TG48,"Rice, raw",25.0
+TG48,Urad dal,10.0
+TG48,Onion,15.0
+TG48,Oil (sunflower),9.0
+TG48,Green chilli,2.0
+TG48,Cumin seeds,0.5
+TG49,Toor dal,35.0
+TG49,Raw mango,35.0
+TG49,Onion,20.0
+TG49,Garlic,4.0
+TG49,Oil (sunflower),5.0
+TG49,Green chilli,3.0
+TG49,Mustard seeds,1.0
+TG49,Cumin seeds,1.0
+TG49,Turmeric,0.5
+TG49,Curry leaves,2.0
+TG49,Hing (asafoetida),0.1
+TG50,Toor dal,35.0
+TG50,Yellow cucumber (dosakaya),80.0
+TG50,Onion,20.0
+TG50,Tamarind pulp,2.0
+TG50,Garlic,4.0
+TG50,Oil (sunflower),5.0
+TG50,Green chilli,3.0
+TG50,Mustard seeds,1.0
+TG50,Cumin seeds,1.0
+TG50,Turmeric,0.5
+TG50,Curry leaves,2.0
+TG50,Hing (asafoetida),0.1
+TG51,Toor dal,35.0
+TG51,Bottle gourd,80.0
+TG51,Tomato,20.0
+TG51,Garlic,4.0
+TG51,Tamarind pulp,2.0
+TG51,Oil (sunflower),5.0
+TG51,Green chilli,3.0
+TG51,Mustard seeds,1.0
+TG51,Cumin seeds,1.0
+TG51,Turmeric,0.5
+TG51,Curry leaves,2.0
+TG51,Hing (asafoetida),0.1
+TG52,Toor dal,35.0
+TG52,Methi leaves,45.0
+TG52,Onion,20.0
+TG52,Garlic,4.0
+TG52,Tamarind pulp,3.0
+TG52,Oil (sunflower),5.0
+TG52,Green chilli,3.0
+TG52,Mustard seeds,1.0
+TG52,Cumin seeds,1.0
+TG52,Turmeric,0.5
+TG52,Curry leaves,2.0
+TG52,Hing (asafoetida),0.1
+TG53,Toor dal,35.0
+TG53,Amaranth leaves,70.0
+TG53,Onion,20.0
+TG53,Garlic,4.0
+TG53,Tamarind pulp,2.0
+TG53,Oil (sunflower),5.0
+TG53,Green chilli,3.0
+TG53,Mustard seeds,1.0
+TG53,Cumin seeds,1.0
+TG53,Turmeric,0.5
+TG53,Curry leaves,2.0
+TG53,Hing (asafoetida),0.1
+TG54,Toor dal,35.0
+TG54,Malabar spinach (bachali),70.0
+TG54,Onion,20.0
+TG54,Garlic,4.0
+TG54,Tamarind pulp,2.0
+TG54,Oil (sunflower),5.0
+TG54,Green chilli,3.0
+TG54,Mustard seeds,1.0
+TG54,Cumin seeds,1.0
+TG54,Turmeric,0.5
+TG54,Curry leaves,2.0
+TG54,Hing (asafoetida),0.1
+TG55,Toor dal,35.0
+TG55,Drumstick leaves,35.0
+TG55,Onion,20.0
+TG55,Garlic,4.0
+TG55,Tamarind pulp,2.0
+TG55,Oil (sunflower),5.0
+TG55,Green chilli,3.0
+TG55,Mustard seeds,1.0
+TG55,Cumin seeds,1.0
+TG55,Turmeric,0.5
+TG55,Curry leaves,2.0
+TG55,Hing (asafoetida),0.1
+TG56,Toor dal,35.0
+TG56,Tender tamarind leaves,25.0
+TG56,Onion,25.0
+TG56,Garlic,4.0
+TG56,Oil (sunflower),5.0
+TG56,Green chilli,3.0
+TG56,Mustard seeds,1.0
+TG56,Cumin seeds,1.0
+TG56,Turmeric,0.5
+TG56,Curry leaves,2.0
+TG56,Hing (asafoetida),0.1
+TG57,Moong dal,33.0
+TG57,Ponnaganti leaves,50.0
+TG57,Onion,20.0
+TG57,Garlic,4.0
+TG57,Oil (sunflower),5.0
+TG57,Green chilli,3.0
+TG57,Mustard seeds,1.0
+TG57,Cumin seeds,1.0
+TG57,Turmeric,0.5
+TG57,Curry leaves,2.0
+TG58,Toor dal,40.0
+TG58,Ghee,4.0
+TG58,Turmeric,0.5
+TG59,Moong dal,28.0
+TG59,Tomato,40.0
+TG59,Tamarind pulp,3.0
+TG59,Garlic,3.0
+TG59,Oil (sunflower),4.0
+TG59,Green chilli,2.0
+TG59,Coriander leaves,3.0
+TG59,Mustard seeds,1.0
+TG59,Cumin seeds,1.0
+TG59,Turmeric,0.5
+TG59,Curry leaves,2.0
+TG59,Hing (asafoetida),0.1
+TG60,Chana dal,35.0
+TG60,Fresh coconut,12.0
+TG60,Onion,25.0
+TG60,Oil (sunflower),6.0
+TG60,Green chilli,2.0
+TG60,Mustard seeds,1.0
+TG60,Cumin seeds,1.0
+TG60,Turmeric,0.5
+TG60,Curry leaves,2.0
+TG61,Black eyed bean,40.0
+TG61,Onion,40.0
+TG61,Tomato,40.0
+TG61,Garlic,4.0
+TG61,Ginger,3.0
+TG61,Oil (sunflower),6.0
+TG61,Red chilli powder,1.0
+TG61,Coriander seeds,1.0
+TG61,Mustard seeds,1.0
+TG61,Cumin seeds,1.0
+TG61,Turmeric,0.5
+TG61,Curry leaves,2.0
+TG62,Black eyed bean,35.0
+TG62,Onion,20.0
+TG62,Ginger,3.0
+TG62,Green chilli,2.0
+TG62,Oil (sunflower),8.0
+TG62,Curry leaves,2.0
+TG62,Coriander leaves,2.0
+TG63,Horse gram,35.0
+TG63,Onion,20.0
+TG63,Fresh coconut,5.0
+TG63,Oil (sunflower),3.0
+TG63,Green chilli,2.0
+TG63,Curry leaves,2.0
+TG63,Mustard seeds,1.0
+TG63,Lemon juice,3.0
+TG64,"Moong, whole",35.0
+TG64,Fresh coconut,6.0
+TG64,Oil (sunflower),3.0
+TG64,Green chilli,2.0
+TG64,Curry leaves,2.0
+TG64,Mustard seeds,1.0
+TG64,Lemon juice,4.0
+TG64,Hing (asafoetida),0.1
+TG65,Peanuts,30.0
+TG65,Onion,15.0
+TG65,Tomato,15.0
+TG65,Lemon juice,4.0
+TG65,Coriander leaves,2.0
+TG66,Tamarind pulp,8.0
+TG66,Onion,35.0
+TG66,Jaggery,3.0
+TG66,Sesame seeds,3.0
+TG66,Oil (sunflower),2.0
+TG66,Green chilli,3.0
+TG66,Coriander leaves,3.0
+TG66,Mustard seeds,1.0
+TG66,Cumin seeds,1.0
+TG67,Tomato,90.0
+TG67,Tamarind pulp,3.0
+TG67,Garlic,3.0
+TG67,Black pepper,1.0
+TG67,Oil (sunflower),3.0
+TG67,Coriander leaves,3.0
+TG67,Mustard seeds,1.0
+TG67,Cumin seeds,1.0
+TG67,Turmeric,0.5
+TG67,Curry leaves,2.0
+TG67,Hing (asafoetida),0.1
+TG68,Onion,90.0
+TG68,Tamarind pulp,6.0
+TG68,Jaggery,4.0
+TG68,Besan (gram flour),3.0
+TG68,Oil (sunflower),6.0
+TG68,Red chilli powder,1.0
+TG68,Coriander seeds,1.0
+TG68,Mustard seeds,1.0
+TG68,Cumin seeds,1.0
+TG68,Turmeric,0.5
+TG68,Curry leaves,2.0
+TG69,Okra,100.0
+TG69,Onion,40.0
+TG69,Tomato,25.0
+TG69,Tamarind pulp,6.0
+TG69,Jaggery,3.0
+TG69,Oil (sunflower),7.0
+TG69,Red chilli powder,1.0
+TG69,Coriander seeds,1.0
+TG69,Mustard seeds,1.0
+TG69,Cumin seeds,1.0
+TG69,Turmeric,0.5
+TG69,Curry leaves,2.0
+TG70,Bottle gourd,130.0
+TG70,Onion,35.0
+TG70,Tamarind pulp,6.0
+TG70,Jaggery,4.0
+TG70,Oil (sunflower),6.0
+TG70,Rice flour,3.0
+TG70,Red chilli powder,1.0
+TG70,Mustard seeds,1.0
+TG70,Cumin seeds,1.0
+TG70,Turmeric,0.5
+TG70,Curry leaves,2.0
+TG71,Snake gourd,130.0
+TG71,Onion,35.0
+TG71,Tamarind pulp,5.0
+TG71,Sesame seeds,3.0
+TG71,Jaggery,3.0
+TG71,Oil (sunflower),6.0
+TG71,Red chilli powder,1.0
+TG71,Coriander seeds,1.0
+TG71,Mustard seeds,1.0
+TG71,Cumin seeds,1.0
+TG71,Turmeric,0.5
+TG71,Curry leaves,2.0
+TG72,Pumpkin,40.0
+TG72,Bottle gourd,40.0
+TG72,Drumstick,35.0
+TG72,Okra,25.0
+TG72,Sweet potato,25.0
+TG72,Onion,25.0
+TG72,Tamarind pulp,6.0
+TG72,Jaggery,4.0
+TG72,Oil (sunflower),5.0
+TG72,Red chilli powder,1.0
+TG72,Rice flour,3.0
+TG72,Mustard seeds,1.0
+TG72,Cumin seeds,1.0
+TG72,Turmeric,0.5
+TG72,Curry leaves,2.0
+TG73,Pumpkin,130.0
+TG73,Onion,30.0
+TG73,Tamarind pulp,5.0
+TG73,Jaggery,4.0
+TG73,Oil (sunflower),5.0
+TG73,Red chilli powder,1.0
+TG73,Mustard seeds,1.0
+TG73,Cumin seeds,1.0
+TG73,Turmeric,0.5
+TG73,Curry leaves,2.0
+TG74,Brinjal,150.0
+TG74,Oil (sunflower),9.0
+TG74,Garlic,4.0
+TG74,Peanuts,6.0
+TG74,Red chilli powder,1.0
+TG74,Mustard seeds,1.0
+TG74,Cumin seeds,1.0
+TG74,Turmeric,0.5
+TG74,Curry leaves,2.0
+TG75,Brinjal,90.0
+TG75,Potato,60.0
+TG75,Onion,35.0
+TG75,Tomato,35.0
+TG75,Oil (sunflower),7.0
+TG75,Ginger,3.0
+TG75,Red chilli powder,1.0
+TG75,Coriander seeds,1.0
+TG75,Mustard seeds,1.0
+TG75,Cumin seeds,1.0
+TG75,Turmeric,0.5
+TG75,Curry leaves,2.0
+TG76,Brinjal,90.0
+TG76,Onion,35.0
+TG76,Tamarind pulp,6.0
+TG76,Jaggery,3.0
+TG76,Oil (sunflower),2.0
+TG76,Green chilli,3.0
+TG76,Coriander leaves,3.0
+TG76,Mustard seeds,1.0
+TG76,Cumin seeds,1.0
+TG77,Potato,130.0
+TG77,Oil (sunflower),8.0
+TG77,Garlic,3.0
+TG77,Red chilli powder,1.0
+TG77,Mustard seeds,1.0
+TG77,Cumin seeds,1.0
+TG77,Turmeric,0.5
+TG77,Curry leaves,2.0
+TG78,Potato,110.0
+TG78,Onion,45.0
+TG78,Chana dal,3.0
+TG78,Urad dal,2.0
+TG78,Besan (gram flour),3.0
+TG78,Oil (sunflower),6.0
+TG78,Ginger,3.0
+TG78,Green chilli,3.0
+TG78,Mustard seeds,1.0
+TG78,Cumin seeds,1.0
+TG78,Turmeric,0.5
+TG78,Curry leaves,2.0
+TG79,Ridge gourd,160.0
+TG79,Onion,40.0
+TG79,Cow milk,30.0
+TG79,Oil (sunflower),6.0
+TG79,Green chilli,3.0
+TG79,Mustard seeds,1.0
+TG79,Cumin seeds,1.0
+TG79,Turmeric,0.5
+TG79,Curry leaves,2.0
+TG80,Bottle gourd,160.0
+TG80,Cow milk,50.0
+TG80,Onion,25.0
+TG80,Oil (sunflower),5.0
+TG80,Green chilli,3.0
+TG80,Mustard seeds,1.0
+TG80,Cumin seeds,1.0
+TG80,Turmeric,0.5
+TG80,Curry leaves,2.0
+TG81,Bitter gourd,120.0
+TG81,Onion,30.0
+TG81,Oil (sunflower),9.0
+TG81,Garlic,3.0
+TG81,Dry coconut,4.0
+TG81,Red chilli powder,1.0
+TG81,Jaggery,2.0
+TG81,Mustard seeds,1.0
+TG81,Cumin seeds,1.0
+TG81,Turmeric,0.5
+TG81,Curry leaves,2.0
+TG82,Bitter gourd,100.0
+TG82,Onion,45.0
+TG82,Tamarind pulp,6.0
+TG82,Jaggery,7.0
+TG82,Sesame seeds,3.0
+TG82,Oil (sunflower),8.0
+TG82,Red chilli powder,1.0
+TG82,Coriander seeds,1.0
+TG82,Mustard seeds,1.0
+TG82,Cumin seeds,1.0
+TG82,Turmeric,0.5
+TG82,Curry leaves,2.0
+TG83,Snake gourd,150.0
+TG83,Fresh coconut,10.0
+TG83,Chana dal,4.0
+TG83,Oil (sunflower),6.0
+TG83,Green chilli,2.0
+TG83,Mustard seeds,1.0
+TG83,Cumin seeds,1.0
+TG83,Turmeric,0.5
+TG83,Curry leaves,2.0
+TG84,Cabbage,120.0
+TG84,Moong dal,12.0
+TG84,Fresh coconut,5.0
+TG84,Oil (sunflower),5.0
+TG84,Green chilli,2.0
+TG84,Mustard seeds,1.0
+TG84,Cumin seeds,1.0
+TG84,Turmeric,0.5
+TG84,Curry leaves,2.0
+TG85,Cluster beans (gavar),110.0
+TG85,Onion,25.0
+TG85,Fresh coconut,6.0
+TG85,Garlic,3.0
+TG85,Oil (sunflower),6.0
+TG85,Red chilli powder,1.0
+TG85,Mustard seeds,1.0
+TG85,Cumin seeds,1.0
+TG85,Turmeric,0.5
+TG85,Curry leaves,2.0
+TG86,Flat beans (sem / ghevda),120.0
+TG86,Onion,30.0
+TG86,Tomato,35.0
+TG86,Oil (sunflower),6.0
+TG86,Ginger,3.0
+TG86,Red chilli powder,1.0
+TG86,Coriander seeds,1.0
+TG86,Mustard seeds,1.0
+TG86,Cumin seeds,1.0
+TG86,Turmeric,0.5
+TG86,Curry leaves,2.0
+TG87,French beans,120.0
+TG87,Fresh coconut,8.0
+TG87,Chana dal,3.0
+TG87,Urad dal,2.0
+TG87,Oil (sunflower),6.0
+TG87,Red chilli powder,1.0
+TG87,Mustard seeds,1.0
+TG87,Cumin seeds,1.0
+TG87,Turmeric,0.5
+TG87,Curry leaves,2.0
+TG88,Carrot,120.0
+TG88,Fresh coconut,6.0
+TG88,Chana dal,3.0
+TG88,Oil (sunflower),5.0
+TG88,Green chilli,2.0
+TG88,Mustard seeds,1.0
+TG88,Cumin seeds,1.0
+TG88,Turmeric,0.5
+TG88,Curry leaves,2.0
+TG89,Beetroot,120.0
+TG89,Fresh coconut,7.0
+TG89,Chana dal,3.0
+TG89,Oil (sunflower),5.0
+TG89,Green chilli,2.0
+TG89,Mustard seeds,1.0
+TG89,Cumin seeds,1.0
+TG89,Turmeric,0.5
+TG89,Curry leaves,2.0
+TG90,Raw banana,110.0
+TG90,Oil (sunflower),8.0
+TG90,Garlic,3.0
+TG90,Red chilli powder,1.0
+TG90,Mustard seeds,1.0
+TG90,Cumin seeds,1.0
+TG90,Turmeric,0.5
+TG90,Curry leaves,2.0
+TG91,Raw banana,110.0
+TG91,Mustard seeds,3.0
+TG91,Tamarind pulp,3.0
+TG91,Oil (sunflower),6.0
+TG91,Chana dal,3.0
+TG91,Urad dal,2.0
+TG91,Green chilli,2.0
+TG91,Curry leaves,2.0
+TG91,Turmeric,0.5
+TG92,Colocasia root (arbi),110.0
+TG92,Oil (sunflower),8.0
+TG92,Rice flour,3.0
+TG92,Red chilli powder,1.0
+TG92,Mustard seeds,1.0
+TG92,Cumin seeds,1.0
+TG92,Turmeric,0.5
+TG92,Curry leaves,2.0
+TG93,Colocasia root (arbi),90.0
+TG93,Onion,40.0
+TG93,Tomato,25.0
+TG93,Tamarind pulp,6.0
+TG93,Oil (sunflower),7.0
+TG93,Red chilli powder,1.0
+TG93,Coriander seeds,1.0
+TG93,Mustard seeds,1.0
+TG93,Cumin seeds,1.0
+TG93,Turmeric,0.5
+TG93,Curry leaves,2.0
+TG94,Elephant yam (suran),80.0
+TG94,Malabar spinach (bachali),60.0
+TG94,Tamarind pulp,4.0
+TG94,Mustard seeds,2.0
+TG94,Oil (sunflower),7.0
+TG94,Chana dal,3.0
+TG94,Green chilli,2.0
+TG94,Curry leaves,2.0
+TG94,Turmeric,0.5
+TG95,Drumstick,120.0
+TG95,Tomato,70.0
+TG95,Onion,45.0
+TG95,Cow milk,20.0
+TG95,Oil (sunflower),7.0
+TG95,Red chilli powder,1.0
+TG95,Coriander seeds,1.0
+TG95,Mustard seeds,1.0
+TG95,Cumin seeds,1.0
+TG95,Turmeric,0.5
+TG95,Curry leaves,2.0
+TG96,Amaranth leaves,140.0
+TG96,Onion,25.0
+TG96,Garlic,4.0
+TG96,Peanuts,5.0
+TG96,Oil (sunflower),5.0
+TG96,Red chilli powder,1.0
+TG96,Mustard seeds,1.0
+TG96,Cumin seeds,1.0
+TG96,Turmeric,0.5
+TG96,Curry leaves,2.0
+TG97,Spinach,150.0
+TG97,Onion,30.0
+TG97,Garlic,4.0
+TG97,Peanuts,8.0
+TG97,Oil (sunflower),5.0
+TG97,Red chilli powder,1.0
+TG97,Mustard seeds,1.0
+TG97,Cumin seeds,1.0
+TG97,Turmeric,0.5
+TG97,Curry leaves,2.0
+TG98,Gongura leaves,60.0
+TG98,Chana dal,25.0
+TG98,Onion,35.0
+TG98,Garlic,5.0
+TG98,Oil (sunflower),8.0
+TG98,Green chilli,3.0
+TG98,Mustard seeds,1.0
+TG98,Cumin seeds,1.0
+TG98,Turmeric,0.5
+TG98,Curry leaves,2.0
+TG99,Tendli / dondakaya,130.0
+TG99,Fresh coconut,8.0
+TG99,Garlic,3.0
+TG99,Oil (sunflower),7.0
+TG99,Red chilli powder,1.0
+TG99,Mustard seeds,1.0
+TG99,Cumin seeds,1.0
+TG99,Turmeric,0.5
+TG99,Curry leaves,2.0
