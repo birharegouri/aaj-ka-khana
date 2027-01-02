@@ -19,12 +19,13 @@ WANT = ["lighter", "more protein", "quicker", "different"]
 TOOLS = [
     {"name": "change_meal", "description": "Change one meal of today's plan. Use it when the person tells you to change, replace or lighten a meal or a dish in it, such as 'make my dinner lighter', 'change breakfast to poha', 'replace the dal at lunch'. Call it once for each meal.",
      "input_schema": {"type": "object", "properties": {"meal": {"type": "string", "enum": MEALS}, "dish_now": {"type": "string", "description": "The exact name of the dish to take out, as written in todays_plan. Leave it out to change the meal as a whole."},
-                                                       "want": {"type": "string", "enum": WANT, "description": "How the new meal should differ. Leave it out if they named a food."}, "food": {"type": "string", "description": "The dish or food they want, in English letters. Leave it out if they did not name one."}}, "required": ["meal"]}},
+                                                       "want": {"type": "string", "enum": WANT, "description": "How the new meal should differ. Leave it out if they named a food."}, "food": {"type": "string", "description": "The dish or food they want, in English letters. Leave it out if they did not name one."}, "not_food": {"type": "string", "description": "A food they do not want in this meal, such as rice in 'something other than rice at lunch'"}}, "required": ["meal"]}},
     {"name": "leave_out_food", "description": "Leave one food out of the plan from now on, such as 'remove paneer', 'no brinjal please', 'I don't eat mushroom'. Call it once for each food. Not for allergies.", "input_schema": {"type": "object", "properties": {"food": {"type": "string", "description": "One food, in English letters"}}, "required": ["food"]}},
     {"name": "set_calorie_target", "description": "Set the calories for the whole day, such as 'make it 1500 calories a day'. Only when they give the number.", "input_schema": {"type": "object", "properties": {"kcal": {"type": "integer"}}, "required": ["kcal"]}},
     {"name": "set_food_choice", "description": "Change what they eat: vegetarian, egg, non-veg. Only when they clearly say that they now eat it or stopped eating it, such as 'I have started eating eggs'.", "input_schema": {"type": "object", "properties": {"choice": {"type": "string", "enum": list(DIETS)}}, "required": ["choice"]}},
     {"name": "new_day", "description": "Make a completely different plan for the whole day, such as 'show me another day' or 'change everything'.", "input_schema": {"type": "object", "properties": {}}}]
-RULES = """- Tools change the plan. Use them when the person tells you to change today's plan or their settings. If they ask for two changes, call two tools. If they only ask a question, want ideas or a recipe, or ask what they could eat instead, do not use a tool and answer in words. Never say that you changed something: the app shows the change and asks them first.
+RULES = """- When they name the dish or food they want in a meal, always fill in food. When they give a number of calories for the day, always use set_calorie_target, even if it is very low or high, because the app checks it.
+- Tools change the plan. Use them when the person tells you to change today's plan or their settings. If they ask for two changes, call two tools. If they only ask a question, want ideas or a recipe, or ask what they could eat instead, do not use a tool and answer in words. Never say that you changed something: the app shows the change and asks them first.
 - You cannot change allergies, age, height, weight or health details. Tell them to change those in the form on the page."""
 BREAD = {"Maharashtra": ["Jowar bhakri", "Ghadichi poli"], "Telugu": ["Steamed rice", "Jonna rotte"], "North India": ["Phulka / roti", "Bajra roti"]}          # goes with a dal or sabzi when the meal had a rice dish
 MAIN = ("Protein", "One-pot", "Staple", "Vegetable")
@@ -58,13 +59,16 @@ def _foods(r):
     return {x for x in re.sub(r"\d+ g ", "", str(r.uses)).split(" and ") if x} | ({"besan"} if re.search(r"besan|flour curry", r.description.lower()) else set())
 
 
-def _swap(plan, p, t, row, want="", like=None):
+def _swap(plan, p, t, row, want="", like=None, skip=""):
     """The best dish for one line, chosen by the same rules as the swap buttons."""
     from . import chat
     low = {"lighter": "lighter", "more protein": "more protein", "quicker": "quick", "different": "something else", "": ""}[want]
+    if skip: low = f"no {skip}"
     got = chat.swap_choices(plan, p, t, row, low, like or [], ["kcal", "protein_g"])
     d = _allowed(p); near = set().union(*[_foods(r) for i, r in zip(plan.index, plan.itertuples()) if i != row and r.meal == plan.meal[row] and r.dish_type in MAIN] or [set()])
     got = [f for f in got if like or not _foods(next(d[d.dish == f["name"]].itertuples())) & near]          # not two besan dishes in one meal
+    if want == "quicker":                          # really quicker than what is there now
+        by = d.set_index("dish").minutes; got = [f for f in got if by[f["name"]] <= plan.minutes[row] - 5 or (plan.ahead[row] and by[f["name"]] <= plan.minutes[row])]
     if not got: return None
     best = max(got, key=lambda f: f.get("for_all_portions", f)["protein_g"]) if want in ("lighter", "more protein") else got[0]
     new = d[d.dish == best["name"]].iloc[0].copy(); new["meal"], new["qty"] = plan.meal[row], best.get("portions_in_plan", 1); return apply_swap(plan, row, new)
@@ -98,11 +102,11 @@ def _kcal(plan, meal=None):
     x = plan if meal is None else plan[plan.meal == meal]; return float((x.kcal * x.qty).sum())
 
 
-def change_meal(plan, p, t, meal, dish_now="", want="", food=""):
+def change_meal(plan, p, t, meal, dish_now="", want="", food="", not_food="", rebuilt=False):
     if meal not in MEALS: raise No("I could not work out which meal to change. Please name breakfast, lunch, snack or dinner.")
     want = want if want in WANT else ""; here = [i for i in plan.index if plan.meal[i] == meal]
     one = [i for i in here if dish_now and dish_now.lower().split(" (")[0].strip() in plan.dish[i].lower()]
-    if dish_now and not one: raise No(f"{dish_now} is not in today's {meal.lower()}.")
+    if dish_now and not one and not rebuilt: raise No(f"{dish_now} is not in today's {meal.lower()}.")
     if food:
         text = understand(food); other = asks.outside_diet(text, p)
         if other: raise No(other["say"])
@@ -125,6 +129,15 @@ def change_meal(plan, p, t, meal, dish_now="", want="", food=""):
                         new = _put(plan, p, t, meal, d[d.dish_id == r.dish_id].iloc[0]); check_day(new, p, t); return new
                     except No: continue
         raise No(f"I could not find a dish with {food} that fits your {meal.lower()} and your day.")
+    if not_food and not food:                      # 'not rice at lunch'
+        w = understand(not_food).lower().split()[0] if not_food.strip() else ""; w = {"chawal": "rice", "annam": "rice", "bhaat": "rice"}.get(w, w)
+        rows = one or [i for i in here if re.search(chat_food(w), f"{plan.dish[i]} {plan.uses[i]} {plan.description[i]}".lower())]
+        if not rows: raise No(f"Your {meal.lower()} has no {not_food} today.")
+        for i in rows:
+            new = _swap(plan, p, t, i, "different", None, w)
+            if new is None: raise No(f"No dish without {not_food} fits in place of {plan.dish[i]} today.")
+            plan = new
+        return plan
     if one:
         new = _swap(plan, p, t, one[0], want or "different")
         if new is None: new = _swap(plan, p, t, one[0], "") if not want or want == "different" else None
@@ -133,6 +146,7 @@ def change_meal(plan, p, t, meal, dish_now="", want="", food=""):
     want = want or "different"; old = _kcal(plan, meal); now = plan
     for i in sorted(here, key=lambda i: -plan.kcal[i] * plan.qty[i]):
         if want == "lighter" and _kcal(now, meal) <= .8 * old: break
+        if plan.dish_type[i] not in (*MAIN, "Snack", "Fruit", "Drink"): continue          # a chutney or raita makes little difference
         if plan.dish_type[i] == "Staple" and len(here) > 1: continue          # the roti or rice stays
         new = _swap(now, p, t, i, want)
         if new is not None:
@@ -144,6 +158,12 @@ def change_meal(plan, p, t, meal, dish_now="", want="", food=""):
             if _kcal(less) >= max(FLOOR[p.sex], .75 * t["kcal"]): now = less; break
     if now is plan or (want == "lighter" and _kcal(now, meal) >= old): raise No({"lighter": f"I could not make your {meal.lower()} lighter and still give you enough food for the day.", "quicker": f"No quicker dish fits your {meal.lower()} today."}.get(want, f"Nothing else fits your {meal.lower()} today. You can press \"Show a different day\"."))
     return now
+
+
+def chat_food(word):
+    """The food as a pattern: rice is also bhaat, annam and khichdi."""
+    from .chat import FOODS
+    return FOODS.get(word, rf"\b{re.escape(word)}")
 
 
 def leave_out(plan, p, t, food, seed):
@@ -204,7 +224,7 @@ def propose(calls, p, plan, t, seed=1):
             elif name == "leave_out_food":
                 now, q, names = leave_out(now, q, t, str(a.get("food", ""))[:60], seed); said += ["Left out from now on: " + ", ".join(names)] if names else []
             else:
-                new = change_meal(now, q, t, a.get("meal"), str(a.get("dish_now") or "")[:80], a.get("want") or "", str(a.get("food") or "")[:80]); check_day(new, q, t); now = new
+                new = change_meal(now, q, t, a.get("meal"), str(a.get("dish_now") or "")[:80], a.get("want") or "", str(a.get("food") or "")[:80], str(a.get("not_food") or "")[:40], rebuilt); check_day(new, q, t); now = new
         except No as e:
             problems.append(str(e))
     if len(problems) == len(calls): raise No(" ".join(dict.fromkeys(problems)))
@@ -218,6 +238,7 @@ def propose(calls, p, plan, t, seed=1):
     x, y = totals(old), totals(now); notes = [*problems, *target_notes(q, t)]
     if y["protein_g"] < .97 * t["protein_g"]: notes.append(f"Protein will be {round(t['protein_g'] - y['protein_g'])} g below your goal of {t['protein_g']} g.")
     if abs(y["kcal"] - t["kcal"]) > .05 * t["kcal"]: notes.append(f"The day will be {abs(round(y['kcal'] - t['kcal'])):,} kcal {'below' if y['kcal'] < t['kcal'] else 'above'} your target of {t['kcal']:,} kcal.")
+    if said and not changes and any(x.startswith("Left out") for x in said): notes.append("Today's plan does not have it, so today stays the same. New plans will leave it out.")
     if not changes and not said: raise No("That would not change anything in today's plan.")
     return {"settings": said, "changes": changes, "before": {"kcal": round(x["kcal"]), "protein_g": round(x["protein_g"])}, "after": {"kcal": round(y["kcal"]), "protein_g": round(y["protein_g"])}, "target_kcal": t["kcal"], "notes": notes, "new_day": rebuilt,
             "person": {"diet": q.diet, "avoid": list(q.avoid), "own_kcal": q.own_kcal}, "items": [{"id": r.dish_id, "meal": r.meal, "qty": int(r.qty)} for r in now.itertuples()]}

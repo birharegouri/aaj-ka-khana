@@ -59,7 +59,7 @@ Rules:
 - not_allowed and closest_but_hidden list dishes left out for this person. If they asked for one of them, give the reason in the same words and suggest a close dish from dishes_found, which has dishes of the same kind. Give its recipe only if it is in can_be_made_without.
 - Suggest only dishes listed in FACTS, with their exact names. A dish that is already in today's plan is not a new option. If a meal is asked for, suggest only dishes with that meal in good_for_meals.
 - Write "oil" only. Never name a type of oil, except in oil_note.
-- If diet_note is there, the app prints that note above your answer, so do not repeat it. Then give what they asked for in the normal way, with the full recipe if they named a dish. End with one line that offers veg_option as the veg choice.
+- If diet_note is there, the app prints that note above your answer, so do not repeat it. Then give what they asked for in the normal way, with the full recipe if they named a dish. End with one line that offers veg_option as the veg choice. If veg_option is not in FACTS, never offer "a veg choice".
 - If not_in_their_diet is there, they want to change the plan. Say it first in the same words, then offer swap_options or dishes_found. Never give a recipe, calories or protein for the food that is left out.
 - If nothing_close is true, say you don't have it and nothing is really close, then offer dishes_found as other ideas. Never call them similar.
 """ + actions.RULES + """
@@ -632,7 +632,7 @@ def plain_answer(facts):
 def reply(message, p, plan, t, client=None, history=()):
     """The answer, with the non-veg note on top when it is needed. Code adds the note, so the AI cannot forget it."""
     r = _reply(message, p, plan, t, client, history); note = r["facts"].get("diet_note")
-    if note: r["text"] = f"{note}\n\n{r['text']}"
+    if note and "proposal" not in r: r["text"] = f"{note}\n\n{r['text']}"
     return r
 
 

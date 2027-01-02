@@ -252,6 +252,8 @@ def same_weight(message):
     """'Is egg better than paneer for protein': both foods for the same 100 g, so a big plate does not win."""
     low = message.lower()
     both = [(m.start(), k) for k in PROTEIN if (m := re.search(rf"\b{k}", low))]
+    if len(both) == 1 and re.search(r"(how much|how many|kitna|kiti)\b.*protein.*\b(in|is)\b|protein (in|of)\b|how much protein", low) and not re.search(r"\b(my|plan|today|lunch|dinner|breakfast|snack|dish|recipe|curry|sabzi|masala|biryani|egg ?plant)\b", low) and len(compared(message)) == 1:
+        k = both[0][1]; f = WEIGHED_DRY.get(k, k); return {"protein_g_in_100_g": {"protein_g": PROTEIN[k]}, "answer": f"100 g of {f} has about {PROTEIN[k]:g} g protein."}
     if len(both) < 2 or not re.search(COMPARE, low) or not re.search(r"protein|better|healthier|vs|versus|compare", low):
         return None
     x = {WEIGHED_DRY.get(k, k): PROTEIN[k] for _, k in sorted(both)[:3]}; top = max(x, key=x.get)

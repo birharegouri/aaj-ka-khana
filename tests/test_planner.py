@@ -462,3 +462,13 @@ def test_server_sends_and_accepts_the_offer(monkeypatch):
     c = TestClient(server.app); who = server.EXAMPLE.person.model_dump(); day = c.post("/api/plan", json={"person": who, "seed": 4}).json(); items = [{"id": d["id"], "meal": m["meal"], "qty": d["qty"]} for m in day["meals"] for d in m["dishes"]]
     monkeypatch.setattr(server, "ai_for_today", lambda: ToolFake(("leave_out_food", {"food": "curd"}))); x = c.post("/api/ask", json={"person": who, "items": items, "question": "remove curd"}).json()["proposal"]
     fresh = c.post("/api/day", json={"person": {**who, **x["person"]}, "items": x["items"]}); assert fresh.status_code == 200 and round(fresh.json()["totals"]["kcal"]) == x["after"]["kcal"]
+def test_repairs_after_the_action_run():          # 40 messages: the right action in 39. These offers were weak
+    p = P(region="Telugu"); plan, t, _ = make_plan(p, 18); rice = chat.FOODS["rice"]
+    for m in ("Lunch", "Dinner"):
+        try: x = actions.propose([("change_meal", {"meal": m, "not_food": "rice"})], p, plan, t)
+        except actions.No as e: assert "rice" in str(e); continue
+        assert not [d for c in x["changes"] for d in c["in"] if re.search(rice, d["dish"].lower())]
+    x = offer(("set_calorie_target", {"kcal": 1300}), ("change_meal", {"meal": "Snack", "dish_now": "A dish of the old plan", "food": "fruit"}), region="Telugu")[0]; assert any("ruit" in d["dish"] or load().set_index("dish").dish_type[d["dish"]] == "Fruit" for c in x["changes"] if c["meal"] == "Snack" for d in c["in"]) and len(x["settings"]) == 1
+    x = offer(("leave_out_food", {"food": "mushroom"}), region="Maharashtra")[0]; assert not x["changes"] and any("today stays the same" in n for n in x["notes"])
+    assert ask("how much protein is there in paneer")[0]["same_weight"]["answer"].startswith("100 g of paneer has about 18.9 g") and "same_weight" not in ask("how much protein in egg curry")[0]
+def test_no_note_on_an_offer(): p = P(); plan, t, _ = make_plan(p, 3); r = chat.reply("I have started eating eggs now", p, plan, t, ToolFake(("set_food_choice", {"choice": "Vegetarian + egg"}))); assert r["text"].startswith("Here is the change")
