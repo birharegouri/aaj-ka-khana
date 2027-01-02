@@ -196,5 +196,6 @@
    "question": "egg masala fry",
    "note": "Potato fry is a weak veg choice for an egg dish."
   }
- ]
+ ],
+ "after_repair": "The 20 weak questions were asked again after the fixes: 18 good on the first try, and all 20 good after 2 more repairs (version 09d6d79). This does not change the score of 80, because the app had then seen these questions."
 }
