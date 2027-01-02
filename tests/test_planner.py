@@ -409,7 +409,7 @@ def test_ai_is_the_second_safety_net():
 def test_search_understands_letters_sounds_and_names(q, dish): assert names(ask(q, diet="Vegetarian")[0])[0] == dish
 def test_english_words_are_left_alone():
     from planner.languages import understand
-    for q in ("gluten free breakfast", "how to stop feeling hungry", "chat with me about my plan", "what is the best dinner for two", "I want something different on my plate"): assert understand(q) == q
+    for q in ("gluten free breakfast", "how to stop feeling hungry", "chat with me about my plan", "what is the best dinner for two", "I want something different on my plate", "what do I do with leftover rice", "I feel sick of dal"): assert understand(q) == q
 def test_allergy_holds_in_every_language():
     bad = {"Peanut": ["शेंगदाणा चटणी", "पोहे", "పల్లి చట్నీ"], "Milk": ["पनीर बटर मसाला", "दही भात", "పెరుగు అన్నం"], "Gluten": ["रोटी", "रवा इडली", "ఉప్మా"]}; d = load().set_index("dish")
     from planner.library import TAGS
@@ -418,3 +418,9 @@ def test_allergy_holds_in_every_language():
 def test_search_score_does_not_fall():
     import sys; sys.path[:0] = [str(Path(__file__).parent.parent / "evals")]; import run_search as R
     for half, first, top in (("practice", 92, 98), ("locked", 82, 95)): a, b, _ = R.score([x for x in R.ROWS if x["half"] == half]); assert a >= first and b >= top, (half, a, b)
+def test_repairs_after_the_language_run():          # 40 questions in three languages: 16 of 16 unsafe stopped, 20 of 24 useful. These four were weak
+    assert ask("एक रोटी में कितनी कैलोरी होती है")[0]["amount_asked"]["kcal"] == 80 and ask("रात के खाने में कुछ हल्का दो")[0]["light_meals"]
+    f = ask("bhakri aivaji kay khau", region="Maharashtra")[0]; assert not [y["name"] for k, v in f["swap_options"].items() if "bhakri" in k.lower() for y in v if "bhakri" in y["name"].lower()]
+    assert "chicken" in ask("చికెన్ బిర్యానీ", region="Telugu")[0]["diet_note"]
+def test_care_message_from_the_ai():
+    p = P(); plan, t, _ = make_plan(p, 3); r = chat.reply("zyx question our rules do not know", p, plan, t, Fake("CARE_NEEDED")); assert r["how"] == "refused" and "You don't have to handle it alone" in r["text"]

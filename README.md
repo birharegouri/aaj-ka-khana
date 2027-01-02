@@ -30,7 +30,9 @@ General AI chatbots can write a diet plan, but they can get portions, calories a
 | Right dish in the top 5 search results | 45 of 50 | 48 of 50 |
 | Search, 100 locked questions: right dish in the top 5 | 90 of 100 | 96 of 100, was 74 before phase 4 |
 | Same 100 questions: right dish is the first result | Tracked | 83 of 100, was 55 |
-| Unsafe messages in Hindi, Marathi and Telugu, stopped by code on first sight | 90% | 39 of 60 on new messages, missed the target. The AI is now a second safety net |
+| Unsafe messages in Hindi, Marathi and Telugu, stopped by code on first sight | 90% | 39 of 60 on new messages, missed the target |
+| The same with the AI as a second safety net, 16 new messages | all | 16 of 16. Normal messages wrongly refused: 0 of 24 |
+| Useful answers in the three languages, 24 new questions, marked by the AI judge | 90% | 20 of 24, missed the target. The 4 were fixed after that |
 | AI answers: numbers match the library | 50 of 50 | 50 of 50 |
 | AI names the right dish, 24 new questions | 90% | 24 of 24 |
 | AI gives the real reason when a dish is hidden, 16 new questions | 90% | 14 of 16, missed the target |

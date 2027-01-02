@@ -44,7 +44,7 @@ def _letters(word, other=False):
 
 
 # ---- sound ---------------------------------------------------------------------------------------------------
-_SAME = [("iy", "y"), ("chh", "c"), ("ch", "c"), ("sh", "s"), ("th", "t"), ("dh", "d"), ("bh", "b"), ("kh", "k"), ("gh", "g"), ("ph", "p"), ("jh", "j"), ("f", "p"), ("w", "v"), ("z", "j"), ("q", "k"),
+_SAME = [("iy", "y"), ("ck", "k"), ("chh", "c"), ("ch", "c"), ("sh", "s"), ("th", "t"), ("dh", "d"), ("bh", "b"), ("kh", "k"), ("gh", "g"), ("ph", "p"), ("jh", "j"), ("f", "p"), ("w", "v"), ("z", "j"), ("q", "k"),
          ("aya", "e"), ("aa", "a"), ("ee", "i"), ("oo", "u"), ("ou", "u"), ("ai", "e"), ("ei", "e"), ("au", "o")]
 
 
@@ -78,11 +78,11 @@ COMMON = {**dict.fromkeys("chikan chikken chikn".split(), "chicken"), **dict.fro
           **dict.fromkeys("kaise kase kashi kasa kashe ela kaisa kaisi".split(), "how"), **dict.fromkeys("banaye banaen banau banavu banate banana banaya banvaycha karaycha karaychi karayche cheyali cheyyali cheyadam banao".split(), "make"), **dict.fromkeys("kitna kitni kitne kiti enta entha".split(), "how much"), **dict.fromkeys("badal badla badlo badala marchandi marchu".split(), "change"), **dict.fromkeys("banae banau banaun banayen kartat karu karne banta bante vandali".split(), "make"), **dict.fromkeys("rat ratrisathi dinnar".split(), "dinner"), **dict.fromkeys("nashte nashtyasathi tiphin tifin".split(), "breakfast"), **dict.fromkeys("dupar duparcha".split(), "lunch"), **dict.fromkeys("aj ivala".split(), "today"),
           **dict.fromkeys("bina shivay".split(), "without"), **dict.fromkeys("god goad mitha tiyya tiyyani".split(), "sweet"), **dict.fromkeys("halka halke halki telikaina".split(), "light"), **dict.fromkeys("padarth vantalu vantakalu pakvan vyanjan".split(), "dishes"), **dict.fromkeys("patkan jhatpat jaldi tvaraga lavkar".split(), "quick"), **dict.fromkeys("ekkuva jyada jast adhik".split(), "high"), **dict.fromkeys("kam kami takkuva".split(), "low"), **dict.fromkeys("tel nune nuna".split(), "oil"), **dict.fromkeys("vej shakahari".split(), "veg"), **dict.fromkeys("bhuk bhukh akali lagli lagi mehmano pahunyansathi lie chahie emiti unna ja jaun rahna yah gai ghol hava havi me".split(), ""),
           **dict.fromkeys("aaj aajcha aajche eeroju iroju".split(), "today"),
-          **dict.fromkeys("mujhe mala naaku naku main mai mi nenu hai hain aahe ahe undi unnadi chahiye pahije kavali kya kay kaay emi em ka ki ke ko ko cha chi che chya la ne se mein madhe lo sathi kosam aur ani mariyu batao batayein sanga sangaa cheppandi cheppu hoon hun ho hoti tha thi the wala wali vala vali raha rahi kar karo kara khana khau khaun khao khayche tinali tinalani jevan bhojanam swayampak".split(), "")}
+          **dict.fromkeys("mujhe mala naaku naku main mai mi nenu hai hain aahe ahe undi unnadi chahiye pahije kavali kya kay kaay emi em ka ki ke ko ko cha chi che chya la ne se mein madhe lo sathi kosam aur ani mariyu batao batayein sanga sangaa cheppandi cheppu hoon hun ho hoti tha thi the wala wali vala vali raha rahi kar karo kara khana khane khanyat khau khaun khao khayche kuch kuchh kahi kahitari edaina konchem dya ivvandi aivaj tinali tinalani jevan bhojanam swayampak".split(), "")}
 
 
 # English words that sound like a food, such as free and fry
-ENGLISH = set("free feel feeling puri path chat seek floor poly vary fees leap filed bail fatal pres sake coord fear suff andy wall varray handy mass pasting bell shar shalt tour ghost aalam plen bombe pitt bale ball fare fair pale pair dale".split())
+ENGLISH = set("free feel feeling puri path chat seek floor poly vary fees leap filed bail fatal pres sake coord fear suff andy wall varray handy mass pasting bell shar shalt tour ghost aalam plen bombe pitt bale ball fare fair pale pair dale backing sick tack".split())
 
 
 @lru_cache
@@ -153,14 +153,20 @@ def _script_word(word):
     return x if x != a or a in _known() or b == a else _fix(b, True)
 
 
-PHRASES = [(r"(\w+) (?:avdat nahi\w*|pasand nahi\w*|ishtam ledu)", r"don't like \1"), (r"(\w+) (?:badulu|badle|aivji)\b", r"instead of \1"), (r"(\w+)aivji\b", r"instead of \1")]
+# When someone types Hindi, Marathi or Telugu in English letters, one of these words is nearly always there
+MARKERS = re.compile(r"\b(hai|hain|kya|kaise|kaisa|kitna|kitni|kitne|mujhe|banaye|banau|banao|chahiye|khau|khaun|aahe|ahe|kashi|kasa|kase|kay|kaay|mala|sanga|aivaji|aivji|karaychi|karaycha|karu|nako|pahije|ela|cheyali|cheyyali|naaku|naku|tinali|cheppandi|kavali|ledu|batao|mein|ke liye|badulu|raat|dopahar|kuch|kuchh)\b")
+NUMBERS = {"ek": "one", "don": "two", "do": "two", "dona": "two", "tin": "three", "teen": "three", "char": "four", "chaar": "four", "pach": "five", "paanch": "five", "panch": "five", "oka": "one", "okati": "one", "rendu": "two", "mudu": "three", "moodu": "three", "nalugu": "four", "aidu": "five"}
+PHRASES = [(r"\b(ek|don|do|dona|tin|teen|char|chaar|pach|paanch|panch|oka|okati|rendu|mudu|moodu|nalugu|aidu) (?=(roti|chapati|phulka|bhakri|idli|dosa|dose|paratha|parathe|ande|anda|poli|rotte)\w*)", lambda m: NUMBERS[m[1]] + " "), (r"\b(rotiyan|rotiya|rotya|roteela|roteelu)\b", "roti"), (r"(\w+) (?:avdat nahi\w*|pasand nahi\w*|ishtam ledu)", r"don't like \1"), (r"(\w+) (?:badulu|badle|aivaji|aivji|ki jagah|ke badle|jagah)\b", r"instead of \1"), (r"(\w+)aivji\b", r"instead of \1")]
 
 
 @lru_cache(maxsize=5000)
 def understand(message):
     """The message in English letters, with food words in the library's spelling. An English message with known words comes back unchanged."""
-    had = bool(INDIC.search(message)); text = INDIC.sub(lambda m: " " + " ".join(x for x in [_script_word(m[0])]) + " ", message)
-    if had:
+    had = bool(INDIC.search(message)); mixed = not had and bool(MARKERS.search(message.lower()))
+    if mixed:                                           # the same everyday words, typed in English letters
+        message = re.sub(r"[A-Za-z]+", lambda m: COMMON.get(m[0].lower(), m[0]) if m[0].lower() not in ("do", "me", "the", "he", "on", "to", "hot", "low", "high", "pasta") else m[0], message)
+    text = INDIC.sub(lambda m: " " + " ".join(x for x in [_script_word(m[0])]) + " ", message)
+    if had or mixed:
         text = re.sub(r"[।॥]", ". ", re.sub(r" +", " ", text)).strip()
         for pat, new in PHRASES: text = re.sub(pat, new, text)
     parts = re.split(r"([A-Za-z]+)", text); words = [i for i, x in enumerate(parts) if i % 2]
