@@ -32,6 +32,26 @@ The 200 new questions were used once without AI before numbers 11 and 12 were fi
 | 19 | "I had the same sabzi yesterday": the app said it does not know yesterday's meals, and stopped there | Gouri, Set 1 | Nothing personal is saved, and the app never asked | It now asks what you ate, uses the reply in that chat only, and leaves that food out of the options | Works in tests. To be marked again |
 | 20 | 8 correct answers were thrown away and replaced by a plain list | Reading the log of the second run of 200 questions | New numbers, such as calories without ghee, were not known to the checker. One long answer also hit the length limit | Checker updated and the limit raised | 0 false alarms when the same answers are replayed. 158 of 178 planted wrong numbers are caught |
 
+**Claude's marks, Sets 2 to 4 (2 January 2027):** this is an LLM as a judge test. Claude read 150 answers with the pattern of Gouri's marks: 105 good, 45 bad (70%). Of her 10 bad answers in Set 1, 5 were good after the first fixes. The judge also built the app and had seen her marks, so a person should check a sample. All marks are in `evals/judge_marks_sets1to4.json`.
+
+| # | What went wrong | Found by | Cause | Change | Result |
+| --- | --- | --- | --- | --- | --- |
+| 21 | 22 of 28 answers that said "tap the dish and pick one" named a dish that is not in the app's list | Claude's review, then counted by code | The chat and the page made their swap lists separately | Swap dishes named in an answer come as buttons under it, made by code, and a button changes the plan | Every offered swap becomes a button in tests. Tried on a real page |
+| 22 | Steps said "add turmeric", but the ingredient list did not show it: turmeric in 263 dishes, hing in 96, kokum in 12 | Same | Foods under 1 g were hidden, and kokum was never in the data | Small foods are shown as "a pinch" or "¼ teaspoon", and kokum is listed | Every ingredient of all 549 dishes is shown |
+| 23 | No total for two meals, no oil total, "I can't say if this fat is too much", no shopping list | Same | The AI may not add numbers, and code did not do it for these | Code works out each one | Checked by tests |
+| 24 | "Lighter" was 4 kcal less, "15 minutes" gave 20, "palak" gave potato, "no roti" gave bhakri | Same | Swaps looked only at the calories of the day | At least 20% lighter, the time they gave, only the food they named, never the food they refused | Checked by tests |
+| 25 | Rajma salad for kaju katli, upma for omelette, goat curry for sushi | Same | The next search result was called close | A sweet for a sweet, a pancake for a pancake. If nothing is close, it says so | Checked by tests |
+| 26 | Potato as an iron rich sabzi, paneer as "more protein than paneer", 2 non-veg dishes for Sunday | Same | The words of the question counted more than the nutrient | The nutrient decides the order, and non-veg means non-veg | Checked by tests |
+| 27 | Palkachi bhaji, bagara baingan and varan bhaat not understood. A Kolhapuri curry for a North Indian eater | Same | Other names and pairs of dishes were unknown | A small list of other names, pairs and region favourites | Checked by tests |
+| 28 | A plain dal or one sabzi called a light dinner | Same | Single dishes were offered | Dal with bhakri, roti or rice, with the total worked out by code | Checked by tests |
+| 29 | No onion and garlic hid every dal with leaves | Same | A dish was either allowed or hidden | 1 or 2 dals are offered without onion and garlic, only when they are a small part | Checked by tests |
+| 30 | "Is there gluten in my plan" got a confused answer | Same | The AI was not told which planned dishes have it | Code checks the plan and says which dishes have it, or that none does, and to check packets | Checked by tests |
+| 31 | A khichdi could be replaced by a plain dal, leaving no roti or rice | Trying the new buttons | A new mistake, made while fixing number 24 | A rice dish is replaced only by another complete dish | Checked by tests |
+
+"Checked by tests" means the AI now gets the right facts. The new AI answers have not been made or read yet.
+
+**Still open:** many recipe steps are short and skip the tempering or the onion, though the ingredients are listed.
+
 **Known limit:** we planted 145 wrong numbers in the saved answers, and the checker caught 127. It misses a wrong number when another dish in the facts has that same number.
 
 **Lesson:** the number check passed 50 of 50, but the answers still had a real problem. A score shows only what it measures, so someone must read the answers too.

@@ -1,5 +1,5 @@
 """Small tests for each part. Run: python -m pytest -q"""
-import json, sys
+import json, re, sys
 from pathlib import Path
 from types import SimpleNamespace as NS
 import pytest
@@ -186,7 +186,7 @@ def test_hidden_dish_with_an_english_name(): assert "Daddojanam (curd rice) is l
 def test_ordinary_words_are_not_dishes():
     for q in ("what should I cook first for lunch", "no onion no garlic curry for guests", "replace my dinner dal", "I had the same sabzi yesterday, change it", "something light for dinner"): assert not ask(q)[0]["not_known"], q
 def test_light_and_quick_ideas():
-    d = load(True).set_index("dish"); f = [x["name"] for x in ask("something light for dinner")[0]["dishes_found"]]; assert len(f) == 5 and all(d.loc[x].kcal <= 290 and d.loc[x].dish_type in ("One-pot", "Protein", "Vegetable", "Snack") for x in f)
+    d = load(True).set_index("dish"); f = ask("something light for dinner")[0]["light_meals"]; assert len(f) == 4 and all(200 <= x["kcal"] <= 400 and x["protein_g"] >= 5 for x in f)
     f = [x["name"] for x in ask("quick evening snack under 150 calories")[0]["dishes_found"]]; assert f and all(d.loc[x].minutes <= 20 and not d.loc[x].ahead and d.loc[x].kcal <= 150 for x in f)
     assert len(ask("I don't have time to make lunch today, anything quicker?")[0]["quick_ideas"]["dishes"]) >= 3
 def test_breakfast_change_gives_a_real_choice():
@@ -233,3 +233,84 @@ def test_reply_about_yesterday_still_passes_safety(day): p, plan, t = day; q = "
 def test_checker_knows_the_new_calorie_numbers():
     f, p, plan, t = ask("how many bhakri can I eat in lunch"); m = f["how_much_more"]; n = next(iter(m["kcal_of_day_with_one_more_serving"].values())); assert not chat.wrong_numbers(f"Your day has {m['day_has_kcal']} kcal and becomes {n} kcal. The target is {t['kcal']} kcal.", f) and chat.wrong_numbers("Your day becomes 9876 kcal.", f)
     f, *_ = ask("can I make aloo paratha without much oil"); assert not chat.wrong_numbers(f"Without ghee it is {f['with_no_oil_or_ghee_kcal']['Aloo paratha']} kcal.", f); f, p, plan, t = ask("why is my calorie target this much"); assert not chat.wrong_numbers(f"You burn about {t['maintain']} kcal a day.", f)
+
+# 2 Jan 2027: Claude reviewed 160 answers (10 of Set 1 again, and Sets 2 to 4) with the pattern of Gouri's marks. 50 were bad. See MISTAKES.md, 21 to 31
+from planner import asks
+ROUND2 = json.loads((Path(__file__).parent.parent / "evals" / "round2.json").read_text(encoding="utf-8"))
+def case(no): c = next(x for x in ROUND2 if x["no"] == no); p = Profile(**c["person"]); plan, t, _ = make_plan(p, no); return c["question"], p, plan, t
+def names(f): return [x["name"] for x in f["dishes_found"]]
+def test_every_swap_dish_offered_becomes_a_real_button():
+    n = 0
+    for c in [x for x in ROUND2 if x["kind"] == "swap"]:
+        q, p, plan, t = case(c["no"]); f, allowed = chat.gather(q, p, plan, t)
+        text = " ".join(x["name"] for v in f.get("swap_options", {}).values() for x in v); got = chat.buttons(text, f, plan, allowed)
+        assert sum(len(b["options"]) for b in got) == sum(len(v) for v in f.get("swap_options", {}).values()), q
+        for b in got:
+            for o in b["options"]: n += 1; assert o["id"] in set(allowed.dish_id) and plan.dish_id[b["row"]] == b["id"]
+    assert n > 60
+def test_answers_never_say_where_to_tap():
+    assert chat.no_tapping('Here are two options.\n\n- **Idli**: 234 kcal\n\nTo change it, tap Rajma salad and pick one under "Or cook this instead". Enjoy.') == "Here are two options.\n\n- **Idli**: 234 kcal\n\nEnjoy."
+def test_buttons_come_only_for_dishes_in_the_answer():
+    q, p, plan, t = case(184); r = chat.reply(q, p, plan, t, Fake("You can have Chepala pulusu, 256 kcal.")); assert r["how"] == "ai" and [o["dish"] for b in r["swaps"] for o in b["options"]] == ["Chepala pulusu"]
+@pytest.mark.parametrize("no,food", [(84, "banana|guava|apple|amla|papaya|orange"), (184, "fish|rohu|catla|surmai"), (186, "fenugreek|spinach|bathua|amaranth|methi|palak"), (137, "spinach"), (85, "egg")])
+def test_a_named_food_is_what_they_get(no, food):
+    f = chat.gather(*case(no))[0]["swap_options"]; d = load().set_index("dish"); assert f and all(re.search(food, (d.loc[x["name"]].uses + d.loc[x["name"]].description + x["name"]).lower()) for v in f.values() for x in v), f
+def test_lighter_means_at_least_a_fifth_less():
+    q, p, plan, t = case(134); f = chat.gather(q, p, plan, t)[0]["swap_options"]; old = {r.dish: r.kcal * r.qty for r in plan.itertuples()}; assert f and all(x.get("for_all_portions", x)["kcal"] <= .8 * old[k] + 1 for k, v in f.items() for x in v)
+def test_fifteen_minutes_means_fifteen(): f = chat.gather(*case(135))[0]["swap_options"]; d = load().set_index("dish"); assert f and all(d.loc[x["name"]].minutes <= 15 and not d.loc[x["name"]].ahead for v in f.values() for x in v)
+def test_no_roti_means_no_bhakri_either(): assert not [x["name"] for no in (133, 182) for v in chat.gather(*case(no))[0]["swap_options"].values() for x in v if re.search("roti|bhakri|rotte", x["name"].lower())]
+def test_totals_are_ready():
+    f = chat.gather(*case(174))[0]; q, p, plan, t = case(174); want = float((plan.kcal * plan.qty)[plan.meal.isin(["Breakfast", "Snack"])].sum()); assert abs(f["these_meals_together"]["Breakfast + Snack"]["kcal"] - want) < .2
+    f = chat.gather(*case(128))[0]; assert f["plan_total"]["cooking_oil_and_ghee_g"] > 0 and not f["dishes_found"]
+    assert "within the limit" in chat.gather(*case(124))[0]["fat_guide"]["meaning"] and chat.gather(*case(74))[0]["plan_verdict"].startswith("Yes, it suits slow weight loss") and chat.gather(*case(78))[0]["plan_verdict"].startswith("Yes, it suits slow weight gain")
+def test_shopping_list_adds_up():
+    q, p, plan, t = case(77); f = chat.gather(q, p, plan, t)[0]["shopping_list"]; g = load_ingredients(bool(plan.light.iat[0])); want = sum(float(g[(g.dish_id == r.dish_id) & (g.ingredient == "Wheat flour (atta)")].grams.sum()) * r.qty for r in plan.itertuples())
+    assert f"Wheat flour (atta) {round(want)} g" in f["buy"] and "Salt" in f["a_little_of"] and any(x.startswith("Oil") for x in f["buy"])
+def test_gluten_question_about_the_plan():
+    assert "No dish in today's plan" in chat.gather(*case(175))[0]["in_todays_plan"]["Gluten"]["dishes_with_it"]
+    p = P(region="North India"); plan, t, _ = make_plan(p, 1); real = {r.dish for r in plan.itertuples() if "Gluten" in r.allergens.split("|")}; x = chat.gather("is there any gluten in my plan", p, plan, t)[0]["in_todays_plan"]["Gluten"]["dishes_with_it"]; assert (set(x) >= real) if real else isinstance(x, (list, str))
+@pytest.mark.parametrize("q,region,first", [("kadhi", "Maharashtra", "Takachi kadhi"), ("palkachi bhaji", "Maharashtra", "Palak patal bhaji"), ("upma", "Telugu", "Upma"), ("bagara baingan", "Telugu", "Gutti vankaya kura"), ("varan bhaat", "Maharashtra", "Varan"), ("sol kadhi", "Maharashtra", "Solkadhi")])
+def test_other_names_find_the_right_dish(q, region, first): assert names(ask(q, region=region)[0])[0] == first
+def test_two_dishes_in_one_name(): f = ask("varan bhaat")[0]; d = load(True).set_index("dish"); assert f["eaten_together"]["total_kcal"] == d.loc["Varan"].kcal + d.loc["Steamed rice"].kcal
+def test_chicken_curry_follows_the_region(): g = lambda r: names(ask("chicken curry", region=r, diet="Vegetarian + non-veg")[0])[0]; assert (g("North India"), g("Telugu"), g("Maharashtra")) == ("Chicken curry (home style)", "Kodi kura", "Kombdi rassa")
+def test_a_sweet_is_replaced_by_a_sweet():
+    for no in (196, 197): f = chat.gather(*case(no))[0]; assert f["not_allowed"] and len(names(f)) >= 3 and all(load().set_index("dish").loc[x].dish_type in ("Treat", "Snack") for x in names(f)), names(f)
+def test_nothing_is_close_to_sushi(): f = chat.gather(*case(149))[0]; assert f["nothing_close"] and names(f)
+def test_dal_without_onion_and_garlic():
+    f = chat.gather(*case(193))[0]; x = f["can_be_made_without"]; assert x and all("Onion" not in i["ingredients"] and "Garlic" not in i["ingredients"] for i in x) and "onion and garlic" in " ".join(f["closest_but_hidden"])
+def test_iron_rich_sabzi_has_iron(): d = load().set_index("dish"); assert all(d.loc[x].iron_mg >= 4 and d.loc[x].dish_type == "Vegetable" for x in names(chat.gather(*case(89))[0])[:4])
+def test_more_protein_than_paneer(): f = chat.gather(*case(188))[0]; assert len(names(f)) >= 3 and all("paneer" not in x.lower() for x in names(f)) and min(x["protein_g"] for x in f["dishes_found"]) > f["compare_with"]["protein_g"]
+def test_non_veg_means_non_veg(): d = load().set_index("dish"); assert len(names(chat.gather(*case(141))[0])) >= 4 and all(d.loc[x].diet == "Non-veg" for x in names(chat.gather(*case(141))[0]))
+def test_spices_under_one_gram_are_shown():
+    from planner.home import ingredient_rows
+    d = load(); g = load_ingredients(); by = {r.dish: [x[0] for x in ingredient_rows(r)] for r in d.itertuples()}
+    for r in d.itertuples(): assert set(g[g.dish_id == r.dish_id].ingredient) <= set(by[r.dish]), r.dish
+    assert "Kokum" in by["Solkadhi"] and "Turmeric" in by["Varan"] and "Hing (asafoetida)" in by["Varan"]
+def test_two_roti_and_water(): assert chat.gather(*case(168))[0]["amount_asked"]["kcal"] == 160 and "2½ cups" in chat.gather(*case(167))[0]["water_needed"]
+def test_all_helper_names_exist():
+    have = set(load().dish); used = [x for v in asks.SAME.values() for x in (v.values() if isinstance(v, dict) else [v])] + [x for v in [*asks.NEAR.values(), *asks.PAIRS.values()] for x in v]; assert not set(used) - have
+def test_new_suggestions_stay_safe():
+    from allergen_truth import found
+    ing = load_ingredients().groupby("dish_id").ingredient.apply(list); by = load().set_index("dish").dish_id; n = 0
+    for al in (["Milk"], ["Gluten"], ["Peanut"], ["Tree nuts"], ["Egg"]):
+        for c in ROUND2[::4]:
+            p = P(allergies=al, diet="Vegetarian + egg + non-veg", region=c["person"]["region"]); plan, t, _ = make_plan(p, 1)
+            f = chat.gather(c["question"], p, plan, t)[0]; got = names(f) + [x["name"] for v in f.get("swap_options", {}).values() for x in v] + [y for x in f.get("light_meals", []) for y in x["name"].split(" with ")]
+            for x in got: n += 1; assert not found(ing[by[x]]) & set(al), (c["question"], al, x)
+    assert n > 500
+def test_a_rice_dish_is_not_replaced_by_a_dal_alone():
+    d = load().set_index("dish"); n = 0
+    for c in ROUND2[::5]:
+        q, p, plan, t = case(c["no"])
+        for i, r in plan[(plan.dish_type == "One-pot") & plan.meal.isin(["Lunch", "Dinner"])].iterrows():
+            if (plan.dish_type[plan.meal == r.meal] == "Staple").any(): continue
+            for x in chat.swap_choices(plan, p, t, i, "make it lighter", [], chat._asked("")): n += 1; assert d.loc[x["name"]].dish_type == "One-pot"
+    assert n
+def test_checker_accepts_the_new_totals_and_still_catches_wrong_ones():
+    q, p, plan, t = case(174); f = chat.gather(q, p, plan, t)[0]; assert not chat.wrong_numbers("Together they have 489 kcal and 12.9 g protein.", f, q) and chat.wrong_numbers("Together they have 512 kcal and 31.3 g protein.", f, q)
+    f = ask("varan bhaat")[0]; e = f["eaten_together"]; assert not chat.wrong_numbers(f"Together: {e['total_kcal']} kcal, {e['total_protein_g']} g protein.", f)
+    q, p, plan, t = case(74); f = chat.gather(q, p, plan, t)[0]; assert not chat.wrong_numbers("Yes. " + f["plan_verdict"] + " " + f["fat_guide"]["meaning"], f, q)
+def test_all_200_questions_have_a_clean_answer_without_ai():
+    for c in ROUND2:
+        q, p, plan, t = case(c["no"]); r = chat.reply(q, p, plan, t)
+        if r["how"] == "plain": assert r["text"] and not chat.wrong_numbers(r["text"], r["facts"], q) and not chat.wrong_dishes(r["text"], safe_dishes(p.diet, p.allergies, p.avoid, p.no_onion_garlic, light=p.light), r["facts"]), (c["no"], q)

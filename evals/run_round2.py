@@ -15,7 +15,7 @@ def answer(c, client):
         said = next((x.dish for x in plan.itertuples() if x.dish_type == "Vegetable"), plan.dish[0]) + " and rajma"
         before = f"App asks: {r['text']}\n\nPerson says: {said}\n\nApp: "; r = chat.reply(said, p, plan, t, client, [("user", c["question"]), ("assistant", r["text"])])
     day = "\n".join(f"{m}: " + ", ".join(f"{x.dish} ({serving(x.qty, x.portion)}, {x.kcal * x.qty:.0f} kcal)" for x in g.itertuples()) for m, g in plan.groupby("meal", sort=False))
-    return {**c, "day": day, "how": r["how"], "text": before + r["text"], "rejected": r["rejected"], "error": r.get("error"), "tokens": r.get("tokens"), "seconds": r.get("seconds"),
+    return {**c, "day": day, "how": r["how"], "text": before + r["text"], "buttons": [{"instead_of": s["dish"], "meal": s["meal"], "dishes": [o["dish"] for o in s["options"]]} for s in r.get("swaps", [])], "rejected": r["rejected"], "error": r.get("error"), "tokens": r.get("tokens"), "seconds": r.get("seconds"),
             "wrong_numbers": chat.wrong_numbers(r["text"], r["facts"], c["question"]) if r["how"] != "refused" else [], "found": [d["name"] for d in r["facts"].get("dishes_found", [])]}
 
 

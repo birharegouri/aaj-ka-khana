@@ -19,8 +19,8 @@ WORDS = {"dahi": "curd", "flattened": "poha", "turai": "tori ridge", "turia": "t
          "ragi": "ragi", "nachni": "ragi", "millet": "ragi jowar bajra millet", "jonna": "jowar", "sorghum": "jowar", "sajja": "bajra", "shengdana": "peanut", "palli": "peanut", "groundnut": "peanut",
          "mungfali": "peanut", "sprouts": "sprouted", "chickpea": "chana", "chickpeas": "chana", "gram flour": "besan", "lentil": "dal", "lentils": "dal", "pappu": "dal", "varan": "dal", "sabji": "sabzi vegetable",
          "sabzi": "vegetable", "bhaji": "vegetable", "kura": "vegetable curry", "koora": "vegetable curry", "sago": "sabudana", "kidney beans": "rajma", "sorrel": "gongura", "roti": "roti flatbread", "chapati": "phulka", "chapathi": "phulka", "nutri": "soya", "nutrela": "soya",
-         "buttermilk": "curd chaas majjiga", "fasting": "fasting upvas", "upvas": "fasting", "vrat": "fasting", "sweet": "sweet jaggery sugar", "amti": "curry", "rassa": "curry", "usal": "curry", "jhunka": "zunka"}
-STOP = set("a an the is are i me my can you give tell what which how to of for with in on and or some any something please made make making style cook want need like do does have has dish dishes recipe recipes food eat good best suggest show idea ideas use using there it that from today tonight calorie calories kcal under over below above less more than high low rich gram grams within max min least most protein iron calcium fibre fiber light heavy lighter quick quicker quickly fast first guest guests family friends husband wife kids people yesterday tomorrow time times minute minutes day days take takes put keep much many should could would will when why who where one two three plate katori bowl serving piece pieces another else other same different option options main choice healthy tasty simple easy office party home thing things something without anything everything nothing today now later please thanks okay suggest suggestion options change changed replace swap instead had ate eat eating".split())
+         "buttermilk": "curd chaas majjiga", "fasting": "fasting upvas", "upvas": "fasting", "vrat": "fasting", "sweet": "sweet jaggery sugar", "amti": "curry", "rassa": "curry", "usal": "curry", "jhunka": "zunka", "leafy": "spinach fenugreek amaranth bathua gongura mustard sorrel", "greens": "spinach fenugreek amaranth bathua gongura mustard sorrel", "kaju": "cashew", "badam": "almond", "pista": "pistachio", "akhrot": "walnut", "saag": "spinach mustard bathua", "palkachi": "spinach", "methichi": "fenugreek", "keema": "mince", "kheema": "mince"}
+STOP = set("a an the is are i me my can you give tell what which how to of for with in on and or some any something please made make making style cook want need like do does have has dish dishes recipe recipes food eat good best suggest show idea ideas use using there it that from today tonight calorie calories kcal under over below above less more than high low rich gram grams within max min least most protein iron calcium fibre fiber light heavy lighter quick quicker quickly fast first guest guests family friends husband wife kids people yesterday tomorrow time times minute minutes day days take takes put keep much many should could would will when why who where one two three plate katori bowl serving piece pieces another else other same different option options main choice healthy tasty simple easy office party home thing things something without anything everything nothing today now later please thanks okay suggest suggestion options change changed replace swap instead had ate eat eating having non veg nonveg vegetarian sunday saturday weekend special monsoon rainy rain season winter summer grandmother grandma mother mom mummy nani dadi aaji ajji amma home-made homemade traditional style ok okay per person favourite weight gain loss lose maintain list buy shopping grocery groceries boring bored hate hates this these those suit suits left leftover skip remove good bad enough getting total together full whole only used use just too cut".split())
 PLAIN = re.compile(r"[a-z]+ [a-z]+( [a-z]+)?")
 MEAL = {"Breakfast": r"breakfast|nashta|tiffin|morning", "Lunch": r"\blunch", "Dinner": r"\bdinner|\bnight", "Snack": r"snack|evening|tea time"}
 REGION = {"Maharashtra": r"maharashtra|marathi|maharashtrian|kolhapur|malvani|khandesh", "Telugu": r"telugu|andhra|telangana|hyderabadi?", "North India": r"north indian?|punjabi|rajasthani|kashmiri"}
@@ -28,6 +28,9 @@ MORE = {"protein_g": r"(high|more|rich|good|extra).{0,12}protein|protein.{0,6}ri
         "calcium_mg": r"(high|more|rich|good|extra).{0,12}calcium|calcium.{0,6}rich", "fibre_g": r"(high|more|rich|good|extra).{0,12}fib(re|er)|fib(re|er).{0,6}rich"}
 LESS = {"kcal": r"(low|less|fewer|light).{0,12}(calorie|kcal)|\blight\b", "fat_g": r"(low|less).{0,12}(fat|oil)"}
 QUICK = r"\bquick|\bfast\b(?! food)|no time|(don'?t|do not) have (much )?time|hurry|(5|10|15|20) min|easy"
+NONVEG = r"\bnon.?veg"
+OCCASION = r"sunday|weekend|monsoon|rainy|grand ?(ma|mother)|\bnani\b|\bdadi\b|aaji|ajji|amma\b|traditional"
+THAN = r"(?:more|less|higher|lower|better)\s+(?:\w+\s+)?than\s+([a-z]+)"          # 'more protein than paneer' is not a search for paneer
 TYPE = {"Chutney": r"chutney|pachadi|\bpodi\b", "Drink": r"\bdrink", "Salad": r"salad|koshimbir", "Treat": r"\bsweets?\b|dessert|\bmithai", "One-pot": r"rice dish|one.?pot"}
 
 
@@ -73,9 +76,13 @@ def search(question, allowed=None, n=5, light=False, region=None):
     d, fields, idf, c, Cn = _index()
     if light:                                          # same dishes in the same order, with less oil
         d = load(True)
-    q = question.lower()
+    q = question.lower(); than = {x for x in re.findall(THAN, q)}; q = re.sub(THAN, lambda m: m[0].split(" than")[0], q)
+    q = re.sub(r"instead of (the |my )?[a-z]+", " ", q)          # 'instead of fish give chicken' is a search for chicken
+    if re.search(r"\bleafy|\bgreens\b", q):
+        q = re.sub(r"\bvegetables?\b|\bsabzis?\b", " ", q)          # 'leafy' already says what kind of vegetable
+    nonveg = re.search(NONVEG, q); q = re.sub(NONVEG + r"\w*", " ", q)          # before 'non' or 'veg' is read as a food
     without = re.findall(r"(?:without|no|not|avoid|except)\s+([a-z]+)(?:\s+(?:or|and)\s+([a-z]+))?", q)
-    banned = {x for pair in without for x in pair if x} - {"more", "than", "too"}
+    banned = {x for pair in without for x in pair if x} - {"more", "than", "too"} | {x for x in than if x in WORDS or x in _index()[2]}
     clean = re.sub(r"(?:without|no|not|avoid|except)\s+[a-z]+(?:\s+(?:or|and)\s+[a-z]+)?", " ", q)
     topic = clean
     for pat in [*REGION.values(), *MEAL.values()]:     # these are already used as filters below
@@ -83,8 +90,8 @@ def search(question, allowed=None, n=5, light=False, region=None):
     words = _query(topic, idf)
     known = [a for a in words if a & idf.keys()]
     quick = re.search(QUICK, clean)
-    filters = [QUICK, *MEAL.values(), *TYPE.values(), *MORE.values(), *LESS.values(), r"\d ?k?cal"]
-    only_filters = not known and re.search("|".join(filters), clean)        # such as 'dinner under 200 calories' or 'quick evening snack'
+    filters = [QUICK, *MEAL.values(), *TYPE.values(), *MORE.values(), *LESS.values(), r"\d ?k?cal", OCCASION]
+    only_filters = not known and (re.search("|".join(filters), clean) or nonveg)        # such as 'dinner under 200 calories' or 'quick evening snack'
     weight = [max((idf.get(x, 0) for x in alt), default=0) or 6.0 for alt in words]
     score = np.zeros(len(d))
     for i, (name, ingr, meth) in enumerate(fields):
@@ -104,6 +111,20 @@ def search(question, allowed=None, n=5, light=False, region=None):
     for m, pat in MEAL.items():
         if re.search(pat, clean):
             keep &= d.meals.str.contains(m).values
+    if re.search(r"monsoon|rainy", clean):                 # something warm, not a sweet or a cold drink
+        keep &= d.dish_type.isin(["Snack", "Treat"]).values & ~d.description.str.contains("sweet|jaggery|milk|salad|curd", case=False).values
+    if re.search(r"\bdal\b", clean) and re.search(r"\bleafy|\bgreens\b", clean):
+        keep &= (d.dish_type == "Protein").values
+    if nonveg:
+        keep &= (d.diet == "Non-veg").values
+        if re.search(OCCASION, clean) and not re.search("|".join(MEAL.values()), clean):       # a Sunday dish may take time
+            score += .2 * (d.minutes >= 40).values
+    elif only_filters and re.search(OCCASION, clean) and not re.search("|".join(MEAL.values()), clean):       # 'something my grandmother would make'
+        keep &= (d.dish_type.isin(["Protein", "Vegetable", "One-pot"]) & (d.region == region if region else True)).values
+    if re.search(r"sabzi|sabji|bhaji\b(?! pav)|vegetable", clean) and any(re.search(x, clean) for x in MORE.values()):      # 'iron rich sabzi': the kind is fixed, and the nutrient decides the order
+        keep &= (d.dish_type == "Vegetable").values
+        if all(alt & {"vegetable", "sabzi", "sabji", "bhaji"} for alt in words):
+            score = 0.1 + (0.15 * (d.region == region).values if region else 0)
     for r, pat in REGION.items():
         if re.search(pat, clean):
             keep &= d.region.isin([r]).values
@@ -119,7 +140,9 @@ def search(question, allowed=None, n=5, light=False, region=None):
         for col, pat in group.items():
             if re.search(pat, clean):
                 rank = d[col].astype(float).rank(pct=True).values
-                score += 0.5 * (rank if sign > 0 else 1 - rank)
+                score += (0.5 if words or not only_filters else 0.9) * (rank if sign > 0 else 1 - rank)
+                if sign > 0 and not re.search("|".join([*TYPE.values(), MEAL["Snack"]]), clean):
+                    keep &= d.dish_type.isin(["Protein", "Vegetable", "One-pot", "Snack"]).values
                 if col == "kcal":
                     keep &= (~d.dish_type.isin(["Chutney", "Drink"])).values
     if re.search(r"\bcurr(y|ies)\b(?! leaves| leaf)", clean):
@@ -128,7 +151,8 @@ def search(question, allowed=None, n=5, light=False, region=None):
         keep &= ((d.minutes <= 20) & (d.ahead == "")).values
     if only_filters and re.search("|".join([MEAL["Breakfast"], MEAL["Lunch"], MEAL["Dinner"]]), clean) and not re.search("|".join(TYPE.values()), clean):
         keep &= (d.dish_type.isin(["One-pot", "Protein", "Vegetable"]) | d.dish.str.contains("soup")).values        # a meal idea means a main dish, not a chutney or a raita
-        keep &= ~((d.dish_type == "Vegetable") & bool(re.search(MEAL["Breakfast"], clean))).values
+        if re.search(MEAL["Breakfast"], clean):          # a sabzi, or a bowl of sambar alone, is not a breakfast
+            keep &= (~((d.dish_type == "Vegetable") | (d.dish_type == "Protein") & d.portion.str.contains("katori|bowl") & ~d.dish.str.contains("bhurji", case=False))).values
     if only_filters and re.search(LESS["kcal"], clean):
         keep &= d.kcal.between(90, 280).values & (d.protein_g >= 5).values
     m = re.search(r"(under|below|less than|within|max)\s+(\d{2,4})\s*(k?cal|calories)", clean)

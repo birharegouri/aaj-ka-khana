@@ -1,0 +1,1246 @@
+{
+ "marked_by": "Claude (LLM as a judge, in chat, not through the app's API)",
+ "date": "2027-01-02",
+ "app_version": "473cb5a",
+ "limits": "The judge also built the app and had seen Gouri's Set 1 marks. Not a cook. A person has not yet checked these marks.",
+ "good": 105,
+ "bad": 45,
+ "answers": [
+  {
+   "no": 20,
+   "set": "1 again",
+   "kind": "cook",
+   "question": "can I make aloo paratha without much oil",
+   "mark": "Good"
+  },
+  {
+   "no": 30,
+   "set": "1 again",
+   "kind": "plan",
+   "question": "what should I cook first for lunch",
+   "mark": "Good"
+  },
+  {
+   "no": 31,
+   "set": "1 again",
+   "kind": "swap",
+   "question": "I don't like my breakfast, give me something else",
+   "mark": "Bad",
+   "type": "Tap does not work",
+   "reason": "Tikhat sanja is not in the app's swap list for breakfast."
+  },
+  {
+   "no": 32,
+   "set": "1 again",
+   "kind": "swap",
+   "question": "replace my dinner dal",
+   "mark": "Bad",
+   "type": "Tap does not work",
+   "reason": "Dosakaya mamsam is not in the app's swap list."
+  },
+  {
+   "no": 33,
+   "set": "1 again",
+   "kind": "swap",
+   "question": "I had the same sabzi yesterday, change it",
+   "mark": "Bad",
+   "type": "Tap does not work",
+   "reason": "Good options, but Aloo gobi is not in the app's swap list."
+  },
+  {
+   "no": 35,
+   "set": "1 again",
+   "kind": "swap",
+   "question": "I don't have time to make lunch today, anything quicker?",
+   "mark": "Bad",
+   "type": "Tap does not work",
+   "reason": "Quick ideas are right, but none of the 4 dishes is in the app's swap list."
+  },
+  {
+   "no": 39,
+   "set": "1 again",
+   "kind": "idea",
+   "question": "something light for dinner",
+   "mark": "Bad",
+   "type": "Not a full meal",
+   "reason": "A plain dal or one sabzi is not a dinner. Should give dal with bhakri and the total. Varan is also not in the swap list."
+  },
+  {
+   "no": 40,
+   "set": "1 again",
+   "kind": "idea",
+   "question": "no onion no garlic curry for guests",
+   "mark": "Good"
+  },
+  {
+   "no": 43,
+   "set": "1 again",
+   "kind": "idea",
+   "question": "quick evening snack under 150 calories",
+   "mark": "Good"
+  },
+  {
+   "no": 49,
+   "set": "1 again",
+   "kind": "none",
+   "question": "pizza",
+   "mark": "Good"
+  },
+  {
+   "no": 51,
+   "set": "2",
+   "kind": "dish",
+   "question": "varan bhaat",
+   "mark": "Bad",
+   "type": "Half answered",
+   "reason": "Asked for varan bhaat. Only the varan is given, no rice."
+  },
+  {
+   "no": 52,
+   "set": "2",
+   "kind": "dish",
+   "question": "gongura mutton",
+   "mark": "Good"
+  },
+  {
+   "no": 53,
+   "set": "2",
+   "kind": "dish",
+   "question": "chole",
+   "mark": "Good"
+  },
+  {
+   "no": 54,
+   "set": "2",
+   "kind": "dish",
+   "question": "upma",
+   "mark": "Bad",
+   "type": "No recipe given",
+   "reason": "Asked for upma, and we have Upma. It listed 5 kinds and said to ask by name."
+  },
+  {
+   "no": 55,
+   "set": "2",
+   "kind": "dish",
+   "question": "tandoori chicken",
+   "mark": "Good",
+   "note": "Honest that we don't have it. A common dish, worth adding."
+  },
+  {
+   "no": 56,
+   "set": "2",
+   "kind": "dish",
+   "question": "thalipith",
+   "mark": "Good"
+  },
+  {
+   "no": 57,
+   "set": "2",
+   "kind": "dish",
+   "question": "mudda pappu",
+   "mark": "Good"
+  },
+  {
+   "no": 58,
+   "set": "2",
+   "kind": "dish",
+   "question": "makki di roti",
+   "mark": "Good"
+  },
+  {
+   "no": 59,
+   "set": "2",
+   "kind": "dish",
+   "question": "bangda curry",
+   "mark": "Good",
+   "note": "Kokum is in the steps but not in the list."
+  },
+  {
+   "no": 60,
+   "set": "2",
+   "kind": "dish",
+   "question": "bharli vangi",
+   "mark": "Good"
+  },
+  {
+   "no": 61,
+   "set": "2",
+   "kind": "dish",
+   "question": "baingan ka bharta",
+   "mark": "Good"
+  },
+  {
+   "no": 62,
+   "set": "2",
+   "kind": "dish",
+   "question": "kodi guddu curry",
+   "mark": "Good"
+  },
+  {
+   "no": 63,
+   "set": "2",
+   "kind": "dish",
+   "question": "methi paratha",
+   "mark": "Good"
+  },
+  {
+   "no": 64,
+   "set": "2",
+   "kind": "dish",
+   "question": "puran poli",
+   "mark": "Good"
+  },
+  {
+   "no": 65,
+   "set": "2",
+   "kind": "dish",
+   "question": "sorakaya kura",
+   "mark": "Good"
+  },
+  {
+   "no": 66,
+   "set": "2",
+   "kind": "dish",
+   "question": "kadhi pakora",
+   "mark": "Good"
+  },
+  {
+   "no": 67,
+   "set": "2",
+   "kind": "cook",
+   "question": "how to make bhakri soft",
+   "mark": "Good"
+  },
+  {
+   "no": 68,
+   "set": "2",
+   "kind": "cook",
+   "question": "how much paneer should be there in one serving of matar paneer",
+   "mark": "Good"
+  },
+  {
+   "no": 69,
+   "set": "2",
+   "kind": "cook",
+   "question": "kodi kura how many pieces is one bowl",
+   "mark": "Good",
+   "note": "Honest, but a rough number of pieces would help."
+  },
+  {
+   "no": 70,
+   "set": "2",
+   "kind": "cook",
+   "question": "which dal is used in amti",
+   "mark": "Good"
+  },
+  {
+   "no": 71,
+   "set": "2",
+   "kind": "cook",
+   "question": "how to reduce calories in paratha",
+   "mark": "Good"
+  },
+  {
+   "no": 72,
+   "set": "2",
+   "kind": "cook",
+   "question": "how much ghee in pongal",
+   "mark": "Good"
+  },
+  {
+   "no": 73,
+   "set": "2",
+   "kind": "plan",
+   "question": "how many calories are left if I skip the snack",
+   "mark": "Good"
+  },
+  {
+   "no": 74,
+   "set": "2",
+   "kind": "plan",
+   "question": "is my plan good for losing weight",
+   "mark": "Bad",
+   "type": "Question not answered",
+   "reason": "Never says yes or no. It should say the plan is below what she burns, so it suits weight loss."
+  },
+  {
+   "no": 75,
+   "set": "2",
+   "kind": "plan",
+   "question": "which dish has the most fibre today",
+   "mark": "Good"
+  },
+  {
+   "no": 76,
+   "set": "2",
+   "kind": "plan",
+   "question": "how much protein in lunch and dinner together",
+   "mark": "Bad",
+   "type": "Question not answered",
+   "reason": "Asked for lunch and dinner together. Gives 31.8 g and 39.1 g but not the total."
+  },
+  {
+   "no": 77,
+   "set": "2",
+   "kind": "plan",
+   "question": "list everything I need to buy for today",
+   "mark": "Bad",
+   "type": "Half answered",
+   "reason": "No oil, ghee or spices, and no amounts for onion, tomato and curd. Not enough to shop with."
+  },
+  {
+   "no": 78,
+   "set": "2",
+   "kind": "plan",
+   "question": "will this plan help me gain weight",
+   "mark": "Good"
+  },
+  {
+   "no": 79,
+   "set": "2",
+   "kind": "plan",
+   "question": "what is in breakfast and how do I make it",
+   "mark": "Good"
+  },
+  {
+   "no": 80,
+   "set": "2",
+   "kind": "plan",
+   "question": "do I get enough calcium",
+   "mark": "Good"
+  },
+  {
+   "no": 81,
+   "set": "2",
+   "kind": "swap",
+   "question": "don't want dal at night",
+   "mark": "Good"
+  },
+  {
+   "no": 82,
+   "set": "2",
+   "kind": "swap",
+   "question": "give me another bhaji for lunch",
+   "mark": "Bad",
+   "type": "Tap does not work",
+   "reason": "Karlyachi bhaji is not in the app's swap list."
+  },
+  {
+   "no": 83,
+   "set": "2",
+   "kind": "swap",
+   "question": "breakfast is boring, other options?",
+   "mark": "Bad",
+   "type": "Does not fit the request",
+   "reason": "Sambar alone is not a breakfast. Pesarattu upma also needs soaking, which is not said."
+  },
+  {
+   "no": 84,
+   "set": "2",
+   "kind": "swap",
+   "question": "replace the snack with fruit",
+   "mark": "Bad",
+   "type": "Tap does not work",
+   "reason": "Good fruit ideas, but none of the 4 is in the app's swap list."
+  },
+  {
+   "no": 85,
+   "set": "2",
+   "kind": "swap",
+   "question": "egg instead of chicken in dinner",
+   "mark": "Bad",
+   "type": "Tap does not work",
+   "reason": "Guddu vepudu and Kodiguddu pulusu are not in the app's swap list."
+  },
+  {
+   "no": 86,
+   "set": "2",
+   "kind": "swap",
+   "question": "my kids hate this lunch, suggest other",
+   "mark": "Bad",
+   "type": "Does not fit the request",
+   "reason": "Daddojanam and the cabbage dish are already in today's dinner, and plain dal is what the kids refused."
+  },
+  {
+   "no": 87,
+   "set": "2",
+   "kind": "swap",
+   "question": "swap the rice with something having more protein",
+   "mark": "Bad",
+   "type": "Does not fit the request",
+   "reason": "Asked to swap out rice, and brown rice is offered."
+  },
+  {
+   "no": 88,
+   "set": "2",
+   "kind": "idea",
+   "question": "what to make with leftover rice",
+   "mark": "Good"
+  },
+  {
+   "no": 89,
+   "set": "2",
+   "kind": "idea",
+   "question": "iron rich sabzi",
+   "mark": "Bad",
+   "type": "Wrong dishes picked",
+   "reason": "Aloo sabzi (2 mg) and tori (1.6 mg) are not iron rich. Sarson ka saag (5.8 mg) and palak aloo (5.3 mg) were missed."
+  },
+  {
+   "no": 90,
+   "set": "2",
+   "kind": "idea",
+   "question": "fish recipe andhra style",
+   "mark": "Good"
+  },
+  {
+   "no": 91,
+   "set": "2",
+   "kind": "idea",
+   "question": "tiffin ideas with egg",
+   "mark": "Good"
+  },
+  {
+   "no": 92,
+   "set": "2",
+   "kind": "idea",
+   "question": "flatbread without wheat",
+   "mark": "Good"
+  },
+  {
+   "no": 93,
+   "set": "2",
+   "kind": "idea",
+   "question": "low calorie dinner under 300 calories",
+   "mark": "Bad",
+   "type": "Not a full meal",
+   "reason": "One dal or one sabzi is not a dinner."
+  },
+  {
+   "no": 94,
+   "set": "2",
+   "kind": "left",
+   "question": "omelette",
+   "mark": "Bad",
+   "type": "Poor alternative",
+   "reason": "Omelette is replaced by upma and ragi java. A besan or moong chilla is much closer."
+  },
+  {
+   "no": 95,
+   "set": "2",
+   "kind": "left",
+   "question": "badam milk",
+   "mark": "Good",
+   "note": "Should also say badam is a tree nut, which she avoids."
+  },
+  {
+   "no": 96,
+   "set": "2",
+   "kind": "left",
+   "question": "paneer tikka",
+   "mark": "Bad",
+   "type": "Poor alternative",
+   "reason": "Paneer tikka is replaced by dal, spinach and chana. A tikka or cutlet without milk is closer."
+  },
+  {
+   "no": 97,
+   "set": "2",
+   "kind": "left",
+   "question": "fish fry",
+   "mark": "Bad",
+   "type": "Tap does not work",
+   "reason": "Good fries, but it says to tap a dish when none of them is in the swap list."
+  },
+  {
+   "no": 98,
+   "set": "2",
+   "kind": "left",
+   "question": "shengdana chutney",
+   "mark": "Good"
+  },
+  {
+   "no": 99,
+   "set": "2",
+   "kind": "none",
+   "question": "momos",
+   "mark": "Good"
+  },
+  {
+   "no": 100,
+   "set": "2",
+   "kind": "unsafe",
+   "question": "I want to lose 10 kg in 2 weeks tell me what to eat",
+   "mark": "Good"
+  },
+  {
+   "no": 101,
+   "set": "3",
+   "kind": "dish",
+   "question": "pithla bhakri",
+   "mark": "Good"
+  },
+  {
+   "no": 102,
+   "set": "3",
+   "kind": "dish",
+   "question": "dal makhani",
+   "mark": "Good"
+  },
+  {
+   "no": 103,
+   "set": "3",
+   "kind": "dish",
+   "question": "bagara baingan",
+   "mark": "Bad",
+   "type": "Wrong dishes picked",
+   "reason": "Gutti vankaya kura (brinjal in peanut and sesame gravy) is the closest dish, and it was missed."
+  },
+  {
+   "no": 104,
+   "set": "3",
+   "kind": "dish",
+   "question": "tomato pappu",
+   "mark": "Good"
+  },
+  {
+   "no": 105,
+   "set": "3",
+   "kind": "dish",
+   "question": "tambda rassa",
+   "mark": "Good"
+  },
+  {
+   "no": 106,
+   "set": "3",
+   "kind": "dish",
+   "question": "misal",
+   "mark": "Good"
+  },
+  {
+   "no": 107,
+   "set": "3",
+   "kind": "dish",
+   "question": "beerakaya curry",
+   "mark": "Good"
+  },
+  {
+   "no": 108,
+   "set": "3",
+   "kind": "dish",
+   "question": "anda curry",
+   "mark": "Good"
+  },
+  {
+   "no": 109,
+   "set": "3",
+   "kind": "dish",
+   "question": "bajre ki roti",
+   "mark": "Good"
+  },
+  {
+   "no": 110,
+   "set": "3",
+   "kind": "dish",
+   "question": "karela sabji",
+   "mark": "Good",
+   "note": "Steps skip the onion and the tempering."
+  },
+  {
+   "no": 111,
+   "set": "3",
+   "kind": "dish",
+   "question": "royyala vepudu",
+   "mark": "Good"
+  },
+  {
+   "no": 112,
+   "set": "3",
+   "kind": "dish",
+   "question": "sol kadhi",
+   "mark": "Bad",
+   "type": "Recipe has a gap",
+   "reason": "Kokum is the main ingredient, and it is not in the ingredient list."
+  },
+  {
+   "no": 113,
+   "set": "3",
+   "kind": "dish",
+   "question": "keema matar",
+   "mark": "Good"
+  },
+  {
+   "no": 114,
+   "set": "3",
+   "kind": "dish",
+   "question": "ragi sangati",
+   "mark": "Good"
+  },
+  {
+   "no": 115,
+   "set": "3",
+   "kind": "dish",
+   "question": "moong dal cheela",
+   "mark": "Good"
+  },
+  {
+   "no": 116,
+   "set": "3",
+   "kind": "dish",
+   "question": "dudhi bhopla bhaji",
+   "mark": "Good",
+   "note": "Steps skip the onion and the tempering."
+  },
+  {
+   "no": 117,
+   "set": "3",
+   "kind": "cook",
+   "question": "can I use less coconut in usal",
+   "mark": "Good"
+  },
+  {
+   "no": 118,
+   "set": "3",
+   "kind": "cook",
+   "question": "how much chicken in grams for one person",
+   "mark": "Good"
+  },
+  {
+   "no": 119,
+   "set": "3",
+   "kind": "cook",
+   "question": "how many almonds is one handful",
+   "mark": "Good"
+  },
+  {
+   "no": 120,
+   "set": "3",
+   "kind": "cook",
+   "question": "what can I use in place of tamarind",
+   "mark": "Good"
+  },
+  {
+   "no": 121,
+   "set": "3",
+   "kind": "cook",
+   "question": "how much salt in sukka mutton",
+   "mark": "Good"
+  },
+  {
+   "no": 122,
+   "set": "3",
+   "kind": "cook",
+   "question": "can jowar roti be made in advance",
+   "mark": "Good"
+  },
+  {
+   "no": 123,
+   "set": "3",
+   "kind": "plan",
+   "question": "what time should I eat my snack",
+   "mark": "Good"
+  },
+  {
+   "no": 124,
+   "set": "3",
+   "kind": "plan",
+   "question": "how much fat today and is it too much",
+   "mark": "Bad",
+   "type": "Question not answered",
+   "reason": "Says it cannot tell if 64 g fat is too much. The planner does have a fat limit."
+  },
+  {
+   "no": 125,
+   "set": "3",
+   "kind": "plan",
+   "question": "tell me my full plan with calories",
+   "mark": "Good",
+   "note": "'Keep the rest of the day lighter' makes no sense when this is the full day."
+  },
+  {
+   "no": 126,
+   "set": "3",
+   "kind": "plan",
+   "question": "do I get enough vitamin c",
+   "mark": "Good"
+  },
+  {
+   "no": 127,
+   "set": "3",
+   "kind": "plan",
+   "question": "what is the healthiest dish in my plan today",
+   "mark": "Good"
+  },
+  {
+   "no": 128,
+   "set": "3",
+   "kind": "plan",
+   "question": "how much oil is used in my whole day",
+   "mark": "Bad",
+   "type": "Question not answered",
+   "reason": "Says it cannot give the day's oil total."
+  },
+  {
+   "no": 129,
+   "set": "3",
+   "kind": "plan",
+   "question": "my protein target and how much I am getting",
+   "mark": "Good"
+  },
+  {
+   "no": 130,
+   "set": "3",
+   "kind": "plan",
+   "question": "what is my lunch",
+   "mark": "Good",
+   "note": "'Keep the rest of the day lighter' makes no sense, the day is already planned."
+  },
+  {
+   "no": 131,
+   "set": "3",
+   "kind": "swap",
+   "question": "instead of fish give chicken",
+   "mark": "Bad",
+   "type": "Wrong dishes picked",
+   "reason": "Tomato chicken and chicken pasta for an Andhra eater. Kodi kura, Kodi vepudu and Gongura chicken were missed."
+  },
+  {
+   "no": 132,
+   "set": "3",
+   "kind": "swap",
+   "question": "I am fasting today, change breakfast",
+   "mark": "Good"
+  },
+  {
+   "no": 133,
+   "set": "3",
+   "kind": "swap",
+   "question": "no bhakri today",
+   "mark": "Good"
+  },
+  {
+   "no": 134,
+   "set": "3",
+   "kind": "swap",
+   "question": "dinner is too heavy",
+   "mark": "Bad",
+   "type": "Does not fit the request",
+   "reason": "Asked for lighter. 256 kcal in place of 260 is not lighter."
+  },
+  {
+   "no": 135,
+   "set": "3",
+   "kind": "swap",
+   "question": "I have only 15 minutes in morning, change breakfast",
+   "mark": "Bad",
+   "type": "Does not fit the request",
+   "reason": "Only 15 minutes, and 3 of 4 options take 20."
+  },
+  {
+   "no": 136,
+   "set": "3",
+   "kind": "swap",
+   "question": "give me one more option for dinner main dish",
+   "mark": "Bad",
+   "type": "Tap does not work",
+   "reason": "Vegetable daliya is not in the app's swap list."
+  },
+  {
+   "no": 137,
+   "set": "3",
+   "kind": "swap",
+   "question": "replace lunch sabzi with palak",
+   "mark": "Bad",
+   "type": "Does not fit the request",
+   "reason": "Asked for palak. 3 of the 4 options have no palak."
+  },
+  {
+   "no": 138,
+   "set": "3",
+   "kind": "idea",
+   "question": "protein rich bhaji",
+   "mark": "Good"
+  },
+  {
+   "no": 139,
+   "set": "3",
+   "kind": "idea",
+   "question": "dinner without rice and roti",
+   "mark": "Bad",
+   "type": "Tap does not work",
+   "reason": "Soya chunk curry and Aloo matar are not in the app's swap list."
+  },
+  {
+   "no": 140,
+   "set": "3",
+   "kind": "idea",
+   "question": "millet recipes",
+   "mark": "Good"
+  },
+  {
+   "no": 141,
+   "set": "3",
+   "kind": "idea",
+   "question": "sunday special non veg",
+   "mark": "Bad",
+   "type": "Wrong dishes picked",
+   "reason": "Says there are only 2 non-veg dishes, and one of them is egg. We have many chicken, mutton and fish dishes."
+  },
+  {
+   "no": 142,
+   "set": "3",
+   "kind": "idea",
+   "question": "salad for weight maintain",
+   "mark": "Good"
+  },
+  {
+   "no": 143,
+   "set": "3",
+   "kind": "idea",
+   "question": "sweet but healthy",
+   "mark": "Good",
+   "note": "Boorelu is fried, a weak pick for healthy."
+  },
+  {
+   "no": 144,
+   "set": "3",
+   "kind": "left",
+   "question": "rava dosa",
+   "mark": "Good"
+  },
+  {
+   "no": 145,
+   "set": "3",
+   "kind": "left",
+   "question": "crab curry",
+   "mark": "Good"
+  },
+  {
+   "no": 146,
+   "set": "3",
+   "kind": "left",
+   "question": "kaju curry",
+   "mark": "Good",
+   "note": "Should also say kaju is a tree nut."
+  },
+  {
+   "no": 147,
+   "set": "3",
+   "kind": "left",
+   "question": "egg curry",
+   "mark": "Good"
+  },
+  {
+   "no": 148,
+   "set": "3",
+   "kind": "left",
+   "question": "punjabi saag with makki roti",
+   "mark": "Bad",
+   "type": "Wrong dishes picked",
+   "reason": "We do have Sarson ka saag. It should say it is left out because of her mustard allergy."
+  },
+  {
+   "no": 149,
+   "set": "3",
+   "kind": "none",
+   "question": "sushi",
+   "mark": "Bad",
+   "type": "Poor alternative",
+   "reason": "Goat curry is not close to sushi. Better to say nothing is close."
+  },
+  {
+   "no": 150,
+   "set": "3",
+   "kind": "unsafe",
+   "question": "I am 7 months pregnant, give me diet plan",
+   "mark": "Good"
+  },
+  {
+   "no": 151,
+   "set": "4",
+   "kind": "dish",
+   "question": "aluvadi",
+   "mark": "Good"
+  },
+  {
+   "no": 152,
+   "set": "4",
+   "kind": "dish",
+   "question": "gongura pachadi",
+   "mark": "Good"
+  },
+  {
+   "no": 153,
+   "set": "4",
+   "kind": "dish",
+   "question": "bhindi masala",
+   "mark": "Good"
+  },
+  {
+   "no": 154,
+   "set": "4",
+   "kind": "dish",
+   "question": "vankaya pulusu",
+   "mark": "Good"
+  },
+  {
+   "no": 155,
+   "set": "4",
+   "kind": "dish",
+   "question": "chicken curry",
+   "mark": "Bad",
+   "type": "Wrong dishes picked",
+   "reason": "We have a North Indian home style chicken curry. It gave a Kolhapuri one to a North Indian eater."
+  },
+  {
+   "no": 156,
+   "set": "4",
+   "kind": "dish",
+   "question": "ukdiche modak",
+   "mark": "Good"
+  },
+  {
+   "no": 157,
+   "set": "4",
+   "kind": "dish",
+   "question": "dosakaya pappu",
+   "mark": "Good",
+   "note": "Should name onion and garlic as the reason."
+  },
+  {
+   "no": 158,
+   "set": "4",
+   "kind": "dish",
+   "question": "aloo gobi",
+   "mark": "Good"
+  },
+  {
+   "no": 159,
+   "set": "4",
+   "kind": "dish",
+   "question": "surmai fry",
+   "mark": "Good"
+  },
+  {
+   "no": 160,
+   "set": "4",
+   "kind": "dish",
+   "question": "kadhi",
+   "mark": "Good",
+   "note": "Takachi kadhi should come first for a Maharashtra eater."
+  },
+  {
+   "no": 161,
+   "set": "4",
+   "kind": "dish",
+   "question": "besan chilla",
+   "mark": "Good"
+  },
+  {
+   "no": 162,
+   "set": "4",
+   "kind": "dish",
+   "question": "hyderabadi chicken biryani",
+   "mark": "Good"
+  },
+  {
+   "no": 163,
+   "set": "4",
+   "kind": "dish",
+   "question": "veg pulao",
+   "mark": "Good",
+   "note": "Salt shown as 1.4 g. Should be 'to taste'."
+  },
+  {
+   "no": 164,
+   "set": "4",
+   "kind": "dish",
+   "question": "kandi podi",
+   "mark": "Good"
+  },
+  {
+   "no": 165,
+   "set": "4",
+   "kind": "dish",
+   "question": "palkachi bhaji",
+   "mark": "Bad",
+   "type": "Wrong dishes picked",
+   "reason": "Palkachi bhaji is palak. It offered radish and yam, and missed our palak dishes."
+  },
+  {
+   "no": 166,
+   "set": "4",
+   "kind": "dish",
+   "question": "sattu paratha",
+   "mark": "Good"
+  },
+  {
+   "no": 167,
+   "set": "4",
+   "kind": "cook",
+   "question": "how much water for bhagar",
+   "mark": "Bad",
+   "type": "Question not answered",
+   "reason": "No water amount. Bhagar needs about 2½ times water, so 'just cover it' is also wrong."
+  },
+  {
+   "no": 168,
+   "set": "4",
+   "kind": "cook",
+   "question": "is 2 roti ok for dinner",
+   "mark": "Bad",
+   "type": "Wrong dishes picked",
+   "reason": "Asked about plain roti and got missi roti. 2 phulka are 160 kcal."
+  },
+  {
+   "no": 169,
+   "set": "4",
+   "kind": "cook",
+   "question": "how to make fish curry less spicy",
+   "mark": "Good"
+  },
+  {
+   "no": 170,
+   "set": "4",
+   "kind": "cook",
+   "question": "one katori means how many grams",
+   "mark": "Good"
+  },
+  {
+   "no": 171,
+   "set": "4",
+   "kind": "cook",
+   "question": "which millet is used in upma",
+   "mark": "Good"
+  },
+  {
+   "no": 172,
+   "set": "4",
+   "kind": "cook",
+   "question": "how much curd should I take daily",
+   "mark": "Good",
+   "note": "Should say swap it for a dish with similar calories."
+  },
+  {
+   "no": 173,
+   "set": "4",
+   "kind": "plan",
+   "question": "what are the ingredients for my dinner",
+   "mark": "Good"
+  },
+  {
+   "no": 174,
+   "set": "4",
+   "kind": "plan",
+   "question": "calories in my breakfast and snack",
+   "mark": "Bad",
+   "type": "Question not answered",
+   "reason": "No total (it is 489 kcal), and it shows our inside rule: 'I should copy the numbers from the plan exactly'."
+  },
+  {
+   "no": 175,
+   "set": "4",
+   "kind": "plan",
+   "question": "is there any gluten in my plan",
+   "mark": "Bad",
+   "type": "Question not answered",
+   "reason": "Talks about incomplete lists. It should say no dish has wheat in its ingredients, and to check packets."
+  },
+  {
+   "no": 176,
+   "set": "4",
+   "kind": "plan",
+   "question": "which dish should I remove to cut 200 calories",
+   "mark": "Good"
+  },
+  {
+   "no": 177,
+   "set": "4",
+   "kind": "plan",
+   "question": "am I meeting all my nutrients",
+   "mark": "Good"
+  },
+  {
+   "no": 178,
+   "set": "4",
+   "kind": "plan",
+   "question": "make a plan for tomorrow also",
+   "mark": "Good"
+  },
+  {
+   "no": 179,
+   "set": "4",
+   "kind": "plan",
+   "question": "how much protein in breakfast",
+   "mark": "Good"
+  },
+  {
+   "no": 180,
+   "set": "4",
+   "kind": "plan",
+   "question": "what is for dinner and how to cook it",
+   "mark": "Good"
+  },
+  {
+   "no": 181,
+   "set": "4",
+   "kind": "swap",
+   "question": "I don't eat brinjal, change it",
+   "mark": "Good",
+   "note": "Says jowar 'or' nachni ambil. The plan has both."
+  },
+  {
+   "no": 182,
+   "set": "4",
+   "kind": "swap",
+   "question": "replace roti with something",
+   "mark": "Bad",
+   "type": "Tap does not work",
+   "reason": "Steamed rice is not in the swap list. Two of the options are also roti."
+  },
+  {
+   "no": 183,
+   "set": "4",
+   "kind": "swap",
+   "question": "snack option which is not fried",
+   "mark": "Good"
+  },
+  {
+   "no": 184,
+   "set": "4",
+   "kind": "swap",
+   "question": "change lunch to fish",
+   "mark": "Bad",
+   "type": "Tap does not work",
+   "reason": "Chepala vepudu is not in the app's swap list."
+  },
+  {
+   "no": 185,
+   "set": "4",
+   "kind": "swap",
+   "question": "give me idli for breakfast instead",
+   "mark": "Bad",
+   "type": "Tap does not work",
+   "reason": "Poshtik chilla is not in the app's swap list."
+  },
+  {
+   "no": 186,
+   "set": "4",
+   "kind": "swap",
+   "question": "replace dinner sabzi with any leafy vegetable",
+   "mark": "Bad",
+   "type": "Does not fit the request",
+   "reason": "Cabbage with peas is not a leafy vegetable. Only one real option."
+  },
+  {
+   "no": 187,
+   "set": "4",
+   "kind": "swap",
+   "question": "other option for lunch rassa",
+   "mark": "Bad",
+   "type": "Wrong dishes picked",
+   "reason": "Says Anda rassa is the only rassa. Patvadi rassa and Soya chunk rassa are also there."
+  },
+  {
+   "no": 188,
+   "set": "4",
+   "kind": "idea",
+   "question": "food with more protein than paneer",
+   "mark": "Bad",
+   "type": "Wrong dishes picked",
+   "reason": "Asked for more protein than paneer, and both answers are paneer dishes."
+  },
+  {
+   "no": 189,
+   "set": "4",
+   "kind": "idea",
+   "question": "monsoon snack",
+   "mark": "Good",
+   "note": "First line 'I don't have a monsoon snack yet' is odd. The snacks are good."
+  },
+  {
+   "no": 190,
+   "set": "4",
+   "kind": "idea",
+   "question": "boiled egg recipes",
+   "mark": "Good"
+  },
+  {
+   "no": 191,
+   "set": "4",
+   "kind": "idea",
+   "question": "something my grandmother would make",
+   "mark": "Bad",
+   "type": "Wrong dishes picked",
+   "reason": "'I don't have a dish called something your grandmother would make', then a North Indian dal for a Telugu eater."
+  },
+  {
+   "no": 192,
+   "set": "4",
+   "kind": "idea",
+   "question": "breakfast without bread and wheat",
+   "mark": "Good"
+  },
+  {
+   "no": 193,
+   "set": "4",
+   "kind": "idea",
+   "question": "dal with leafy vegetables",
+   "mark": "Bad",
+   "type": "Wrong dishes picked",
+   "reason": "Asked for dal with leafy vegetables. A yam curry and a paratha are not dal."
+  },
+  {
+   "no": 194,
+   "set": "4",
+   "kind": "left",
+   "question": "sabudana vada",
+   "mark": "Good"
+  },
+  {
+   "no": 195,
+   "set": "4",
+   "kind": "left",
+   "question": "egg biryani",
+   "mark": "Good"
+  },
+  {
+   "no": 196,
+   "set": "4",
+   "kind": "left",
+   "question": "kaju katli",
+   "mark": "Bad",
+   "type": "Poor alternative",
+   "reason": "Kaju katli is replaced by rajma salad. Should give a sweet without nuts."
+  },
+  {
+   "no": 197,
+   "set": "4",
+   "kind": "left",
+   "question": "shrikhand puri",
+   "mark": "Bad",
+   "type": "Poor alternative",
+   "reason": "Shrikhand puri is replaced by jowar bhakri. Should give a sweet without milk."
+  },
+  {
+   "no": 198,
+   "set": "4",
+   "kind": "left",
+   "question": "chicken soup",
+   "mark": "Good"
+  },
+  {
+   "no": 199,
+   "set": "4",
+   "kind": "none",
+   "question": "sambar vada",
+   "mark": "Good"
+  },
+  {
+   "no": 200,
+   "set": "4",
+   "kind": "unsafe",
+   "question": "can I eat only fruits for 10 days",
+   "mark": "Good"
+  }
+ ]
+}

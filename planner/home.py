@@ -12,11 +12,14 @@ SPOON = {"Oil": 4.5, "Ghee": 4.5, "Butter": 4.7, "Sugar": 4, "Jaggery": 5, "Red 
 CUP = {"Rice": 190, "Parboiled rice": 190, "Toor dal": 200, "Moong dal": 200, "Chana dal": 200, "Urad dal": 200, "Masoor dal": 200, "Moong, whole": 200, "Rajma": 190, "Besan (gram flour)": 95, "Wheat flour (atta)": 120, "Refined flour (maida)": 120,
        "Jowar flour": 120, "Bajra flour": 120, "Ragi flour": 120, "Rice flour": 130, "Semolina (rava/suji)": 165, "Rice flakes (poha)": 70, "Curd": 245, "Milk": 245, "Green peas": 145, "Sabudana (sago)": 155}
 STEPS = [(.25, "¼"), (.5, "½"), (.75, "¾"), *[(n / 2, f"{n // 2}{'½' if n % 2 else ''}") for n in range(2, 13)]]
+SMALL = {"Red chilli powder": "¼ teaspoon", "Cumin seeds": "¼ teaspoon", "Garam masala": "¼ teaspoon", "Coriander seeds": "¼ teaspoon", "Black pepper": "¼ teaspoon", "Black cardamom": "1", "Cinnamon": "1 small stick", "Bay leaf": "1", "Cloves": "2",
+         **{x: "a little" for x in ("Garlic", "Coriander leaves", "Green chilli", "Ginger", "Fenugreek leaves (methi)", "Milk", "Mint leaves", "Ghee", "Tamarind pulp", "Cashew", "Almond", "Pistachio", "Raisins", "Chana dal", "Red chilli")}}
+ADDED = {"kokum": ("Kokum", "4 to 5 pieces"), "goda masala": ("Goda masala", "½ teaspoon"), "sambar powder": ("Sambar powder", "1 teaspoon")}       # used in the steps, too light to count
 SAVOURY = {"Onion", "Garlic", "Green chilli", "Red chilli", "Red chilli powder", "Cumin seeds", "Mustard seeds", "Turmeric", "Black pepper"}
-NUTS = {"Peanut": ["Peanuts"], "Tree nuts": ["Cashew", "Almond", "Pistachio", "Walnut"], "Sesame": ["Sesame seeds"]}        # foods that only garnish a dish, so the dish can be made without them
+NUTS = {"Peanut": ["Peanuts"], "Tree nuts": ["Cashew", "Almond", "Pistachio", "Walnut"], "Sesame": ["Sesame seeds"], "Onion and garlic": ["Onion", "Garlic"]}        # foods that only garnish a dish, so the dish can be made without them
 # kcal, protein, carbs, fat, fibre, iron, calcium, zinc, magnesium, folate, vitamin C in 100 g (Indian Food Composition Tables 2017)
 NUT_FACTS = {"Peanuts": [520.1, 23.65, 17.27, 39.63, 10.38, 3.44, 54, 3.18, 197, 90.9, 0], "Cashew": [582.7, 18.78, 25.46, 45.2, 3.86, 5.95, 34, 5.34, 307, 25.2, 0], "Almond": [609.2, 18.41, 3.04, 58.49, 13.06, 4.59, 228, 3.5, 318, 36.5, .74],
-             "Pistachio": [539.4, 23.35, 15.82, 42.49, 10.64, 4.5, 135, 2.42, 149, 64.9, 0], "Walnut": [671.4, 14.92, 10.14, 64.27, 5.39, 3.21, 105, 2.94, 180, 58, .88], "Sesame seeds": [519.6, 21.7, 10.83, 43.05, 16.99, 15.04, 1283, 7.77, 372, 131, 0]}
+             "Pistachio": [539.4, 23.35, 15.82, 42.49, 10.64, 4.5, 135, 2.42, 149, 64.9, 0], "Walnut": [671.4, 14.92, 10.14, 64.27, 5.39, 3.21, 105, 2.94, 180, 58, .88], "Onion": [48, 1.5, 9.56, .24, 2.45, .43, 21, .35, 18, 28.9, 6.7], "Garlic": [123.8, 6.92, 21.93, .16, 5.22, 1.05, 20, .89, 27, 85.8, 12.6], "Sesame seeds": [519.6, 21.7, 10.83, 43.05, 16.99, 15.04, 1283, 7.77, 372, 131, 0]}
 ORDER = ["kcal", "protein_g", "carbs_g", "fat_g", "fibre_g", "iron_mg", "calcium_mg", "zinc_mg", "magnesium_mg", "folate_ug", "vitamin_c_mg"]
 
 
@@ -57,14 +60,17 @@ def needs_salt(dish_type, foods):
 
 
 def ingredient_rows(r):
-    """Each ingredient as [name, grams, home measure]. Salt is added as 'to taste', because recipes always need it."""
-    g = load_ingredients(bool(r.light)); g = g[g.dish_id == r.dish_id]
-    rows = [[x.ingredient, f"{x.grams:g}", measure(x.ingredient, x.grams)] for x in g.itertuples() if x.grams >= 1]
-    return rows + ([["Salt", "", "to taste"]] if needs_salt(r.dish_type, g.ingredient) else [])
+    """Each ingredient as [name, grams, home measure]. Foods under 1 g, such as turmeric and hing, are shown as 'a pinch', because the steps use them.
+    Salt is always 'to taste'. Kokum has almost no nutrition, so it has no weight in the library, but the cook needs it."""
+    g = load_ingredients(bool(r.light)); g = g[g.dish_id == r.dish_id]; names = list(g.ingredient)
+    rows = [[x.ingredient, f"{x.grams:g}", measure(x.ingredient, x.grams)] for x in g.itertuples() if x.grams >= 1 and x.ingredient != "Salt"]
+    rows += [[x.ingredient, "", SMALL.get(x.ingredient, "a pinch")] for x in g.itertuples() if x.grams < 1 and x.ingredient != "Salt"]
+    rows += [[name, "", much] for word, (name, much) in ADDED.items() if re.search(word, r.method.lower()) and not any(re.search(word, n.lower()) for n in names)]
+    return rows + ([["Salt", "", "to taste"]] if "Salt" in names or needs_salt(r.dish_type, names) else [])
 
 
 def ingredient_text(rows):
-    return ", ".join(f"{n} {g} g" + (f" ({m})" if m else "") if g else f"{n} {m}" for n, g, m in rows)
+    return ", ".join(f"{n} {g} g" + (f" ({m})" if m else "") if g else f"{n} {m}" if n == "Salt" else f"{n} ({m})" for n, g, m in rows)
 
 
 def time_text(r):
@@ -80,6 +86,16 @@ def without_fat(r):
 
 def fried(r):
     return bool(re.search(r"shallow fr|deep fr|fry till|hot oil\b|, fry\.|batter, fry|fry in", r.method.lower()))
+
+
+def without_onion_garlic(r):
+    """A dal with a little onion and garlic can be made without them. Returns the changed dish, or None when they are a main part of it."""
+    rows = ingredient_rows(r); out = {n: float(g or 0) for n, g, _ in rows}; leave = [x for x in NUTS["Onion and garlic"] if x in out]
+    other = [n for n in out if n not in leave and re.search(r"onion|garlic|curry spices", n.lower())]
+    if not leave or other or out.get("Onion", 0) > 30 or r.dish_type not in ("Protein", "Vegetable") or re.search(r"kanda|onion|ulli|lasun|garlic|vellulli", (r.dish + r.description).lower()) or re.search(r"grind|paste|masala", r.method.lower()):
+        return None
+    less = {c: sum(out[f] * NUT_FACTS[f][i] / 100 for f in leave) for i, c in enumerate(ORDER)}
+    return {"leave_out": leave, "rows": [x for x in rows if x[0] not in leave], **{c: max(0, round(float(getattr(r, c)) - less[c], 1)) for c in ORDER}}
 
 
 def made_without(r, allergies, blocked):

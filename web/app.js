@@ -114,13 +114,29 @@ function rich(text) {               // the answers use only **bold** and *italic
     ...line.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).map(s => s.startsWith("**") && s.length > 4 ? el("b", { textContent: s.slice(2, -2) }) : /^\*[^*]+\*$/.test(s) ? s.slice(1, -1) : s)])));
 }
 
+function swapBox(s) {               // the dishes named in the answer, as buttons that really change the plan
+  const list = el("div", { className: "instead" }), box = el("div", { className: "change" }, el("h4", { textContent: `${s.meal}: cook one of these instead of ${s.dish}` }), list);
+  list.append(...s.options.map(o => {
+    const b = el("button", { type: "button" }, el("b", { textContent: o.dish }), el("small", { textContent: `${o.serving}, ${o.kcal} kcal${o.day_kcal ? `. Your day becomes ${o.day_kcal.toLocaleString("en-IN")} kcal` : ""}` }));
+    b.onclick = async () => {
+      const next = day ? items() : [], i = next.findIndex(x => x.id === s.id && x.meal === s.meal), now = turn;
+      if (i < 0) { box.replaceChildren(el("p", { className: "small", textContent: "Your plan has changed since this answer. Please ask again." })); return; }
+      next[i] = { id: o.id, meal: s.meal, qty: o.qty }; b.disabled = true;
+      try { const fresh = await call("/api/day", { person, items: next }); if (now === turn) { show(fresh); box.replaceChildren(el("p", { role: "status", textContent: `Done. ${o.dish} is now in your ${s.meal.toLowerCase()} in place of ${s.dish}.` })); } }
+      catch (x) { b.disabled = false; box.append(el("p", { className: "small", textContent: [].concat(x)[0] })); }
+    };
+    return b;
+  }));
+  return box;
+}
+
 $("ask-form").onsubmit = async e => {
   e.preventDefault(); const question = $("q").value.trim(); if (!question || !day) return;
   const b = e.target.querySelector("button"), now = turn; b.disabled = true; $("q").value = "";
   const body = el("div", {}, el("p", { textContent: "Looking it up…" })), box = el("div", { className: "qa" }, el("p", { className: "q", textContent: question }), body); $("answers").prepend(box);
   try {
     const r = await call("/api/ask", { person, items: items(), question, history: history.slice(-2) });
-    if (now === turn) { body.replaceChildren(...rich(r.text)); history.push({ question, answer: r.text.slice(0, 4000) }); }
+    if (now === turn) { body.replaceChildren(...rich(r.text), ...(r.swaps || []).map(swapBox)); history.push({ question, answer: r.text.slice(0, 4000) }); }
   } catch (x) { body.replaceChildren(el("p", { textContent: [].concat(x)[0] })); }
   b.disabled = false; $("q").focus();
 };
