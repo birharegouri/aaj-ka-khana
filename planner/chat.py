@@ -658,7 +658,7 @@ def _reply(message, p, plan, t, client=None, history=()):
     rejected, good, used, start = [], None, {"input": 0, "output": 0}, time.time()
     for how in ("ai", "ai_retry"):
         try:
-            r = client.messages.create(model=MODEL, max_tokens=4000, system=SYSTEM, messages=msgs, tools=actions.TOOLS)
+            r = client.messages.create(model=MODEL, max_tokens=4000, system=SYSTEM, messages=msgs, tools=actions.TOOLS, tool_choice={"type": "any" if how == "ai" and plan is not None and actions.is_order(message) else "auto"})
             text = "".join(b.text for b in r.content if b.type == "text").strip()
             if getattr(r, "usage", None):
                 used["input"] += r.usage.input_tokens; used["output"] += r.usage.output_tokens

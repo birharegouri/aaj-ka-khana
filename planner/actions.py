@@ -15,7 +15,7 @@ from .plan import MEALS, apply_swap, make_plan, serving, totals
 from .search import search
 from .targets import CEILING, FLOOR, stops, target_notes, targets
 
-WANT = ["lighter", "more protein", "quicker", "different"]
+WANT = ["lighter", "bigger", "more protein", "quicker", "different"]
 TOOLS = [
     {"name": "change_meal", "description": "Change one meal of today's plan. Use it when the person tells you to change, replace or lighten a meal or a dish in it, such as 'make my dinner lighter', 'change breakfast to poha', 'replace the dal at lunch'. Call it once for each meal.",
      "input_schema": {"type": "object", "properties": {"meal": {"type": "string", "enum": MEALS}, "dish_now": {"type": "string", "description": "The exact name of the dish to take out, as written in todays_plan. Leave it out to change the meal as a whole."},
@@ -28,6 +28,15 @@ RULES = """- When they name the dish or food they want in a meal, always fill in
 - Tools change the plan. Use them when the person tells you to change today's plan or their settings. If they ask for two changes, call two tools. If they only ask a question, want ideas or a recipe, or ask what they could eat instead, do not use a tool and answer in words. Never say that you changed something: the app shows the change and asks them first.
 - You cannot change allergies, age, height, weight or health details. Tell them to change those in the form on the page."""
 BREAD = {"Maharashtra": ["Jowar bhakri", "Ghadichi poli"], "Telugu": ["Steamed rice", "Jonna rotte"], "North India": ["Phulka / roti", "Bajra roti"]}          # goes with a dal or sabzi when the meal had a rice dish
+# A plain order to change the plan. Then the AI must pick an action and may not answer with a list of ideas
+ORDER = re.compile(r"\bmake (?:my|today'?s|this|tomorrow'?s|the whole) (breakfast|lunch|dinner|snack|plan|day)\b|\b(change|replace|swap|switch|cut|set|lighten|update|redo) (?:(?:my|the|today'?s|this|tomorrow'?s|whole|entire|full) )*(breakfast|lunch|dinner|snack|plan|day|calories|calorie|kcal|meals?)\b|^(?:please |and |also |ok |just )*(remove|take out|leave out|drop) (?!(?:my |the )?(?:breakfast|lunch|dinner|snack)\b)[a-z]+|\b(set|make it|cut (?:it|my day)?)\b.{0,20}\b\d{3,4} ?(k?cal|calories)")
+ASKS = re.compile(r"\?|\b(what|how|why|which|when|who|can i|could i|should i|is it|are there|ideas?|options?|suggest\w*|recipes?|happens|if i|allerg\w*|weight|height|my age|fasting|upvas|yesterday|guests?|minutes?)\b|\b(under|below|within) \d")
+
+
+def is_order(message):
+    low = message.lower().strip(); return bool(ORDER.search(low)) and not ASKS.search(low)
+
+
 MAIN = ("Protein", "One-pot", "Staple", "Vegetable")
 
 
@@ -62,7 +71,7 @@ def _foods(r):
 def _swap(plan, p, t, row, want="", like=None, skip=""):
     """The best dish for one line, chosen by the same rules as the swap buttons."""
     from . import chat
-    low = {"lighter": "lighter", "more protein": "more protein", "quicker": "quick", "different": "something else", "": ""}[want]
+    low = {"lighter": "lighter", "bigger": "", "more protein": "more protein", "quicker": "quick", "different": "something else", "": ""}[want]
     if skip: low = f"no {skip}"
     got = chat.swap_choices(plan, p, t, row, low, like or [], ["kcal", "protein_g"])
     d = _allowed(p); near = set().union(*[_foods(r) for i, r in zip(plan.index, plan.itertuples()) if i != row and r.meal == plan.meal[row] and r.dish_type in MAIN] or [set()])
@@ -143,6 +152,11 @@ def change_meal(plan, p, t, meal, dish_now="", want="", food="", not_food="", re
         if new is None: new = _swap(plan, p, t, one[0], "") if not want or want == "different" else None
         if new is None: raise No(f"No other dish fits in place of {plan.dish[one[0]]} today" + (f" and is {want}" if want in ("lighter", "quicker") else "") + ".")
         return new
+    if want == "bigger":                           # a second serving of the main dish, if the day has room
+        for i in sorted((i for i in here if plan.qty[i] == 1 and plan.dish_type[i] in MAIN), key=lambda i: (plan.dish_type[i] == "Staple", plan.kcal[i])):
+            more = plan.copy(); more.at[i, "qty"] = 2
+            if _kcal(more) <= 1.12 * t["kcal"]: return more
+        raise No(f"A bigger {meal.lower()} would take your day well above your target of {t['kcal']:,} kcal. To eat more, set a higher daily target.")
     want = want or "different"; old = _kcal(plan, meal); now = plan
     for i in sorted(here, key=lambda i: -plan.kcal[i] * plan.qty[i]):
         if want == "lighter" and _kcal(now, meal) <= .8 * old: break

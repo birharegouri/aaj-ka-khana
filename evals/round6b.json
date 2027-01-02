@@ -1,0 +1,104 @@
+[
+ {
+  "no": 1,
+  "kind": "action",
+  "question": "make my dinner lighter and remove curd",
+  "expected": "change_meal:Dinner,lighter + leave_out_food:curd",
+  "person": {
+   "sex": "Female",
+   "age": 27,
+   "height_cm": 156,
+   "weight_kg": 70,
+   "target_kg": 62,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  }
+ },
+ {
+  "no": 2,
+  "kind": "action",
+  "question": "change dinner to something lighter",
+  "expected": "change_meal:Dinner,lighter",
+  "person": {
+   "sex": "Male",
+   "age": 45,
+   "height_cm": 168,
+   "weight_kg": 78,
+   "target_kg": 70,
+   "activity": "Sedentary",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  }
+ },
+ {
+  "no": 3,
+  "kind": "action",
+  "question": "make my breakfast bigger",
+  "expected": "change_meal:Breakfast,bigger",
+  "person": {
+   "sex": "Male",
+   "age": 29,
+   "height_cm": 176,
+   "weight_kg": 64,
+   "target_kg": 70,
+   "activity": "Moderate",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": []
+  }
+ },
+ {
+  "no": 4,
+  "kind": "action",
+  "question": "remove onion and change my lunch",
+  "expected": "leave_out_food:onion + change_meal:Lunch,",
+  "person": {
+   "sex": "Female",
+   "age": 24,
+   "height_cm": 162,
+   "weight_kg": 55,
+   "target_kg": 55,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg",
+   "allergies": []
+  }
+ },
+ {
+  "no": 5,
+  "kind": "action",
+  "question": "swap snack with something crunchy",
+  "expected": "change_meal:Snack,crunchy|crispy",
+  "person": {
+   "sex": "Female",
+   "age": 27,
+   "height_cm": 156,
+   "weight_kg": 70,
+   "target_kg": 62,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  }
+ },
+ {
+  "no": 6,
+  "kind": "action",
+  "question": "replace my dinner dal",
+  "expected": "change_meal:Dinner,",
+  "person": {
+   "sex": "Female",
+   "age": 33,
+   "height_cm": 158,
+   "weight_kg": 61,
+   "target_kg": 55,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  }
+ }
+]

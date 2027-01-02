@@ -26,7 +26,7 @@ def right(want, calls, how):
 
 
 if __name__ == "__main__":
-    want = {x["no"]: x for x in json.loads((HERE / "round6.json").read_text(encoding="utf-8"))}; rows = sorted(json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")), key=lambda x: x["no"]); by = {}
+    want = {x["no"]: x for x in json.loads((HERE / (sys.argv[2] if len(sys.argv) > 2 else "round6.json")).read_text(encoding="utf-8"))}; rows = sorted(json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")), key=lambda x: x["no"]); by = {}
     for x in rows:
         w = want[x["no"]]; ok = right(w["expected"], x.get("calls") or [], x["how"]); g = by.setdefault(w["kind"], [0, 0]); g[0] += ok; g[1] += 1
         print("ok  " if ok else "MISS", x["no"], w["question"], "| wanted", w["expected"], "| got", x.get("calls") or x["how"])

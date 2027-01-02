@@ -475,3 +475,7 @@ def test_no_note_on_an_offer(): p = P(); plan, t, _ = make_plan(p, 3); r = chat.
 def test_both_allergen_checks_agree_on_every_dish():
     sys.path[:0] = [str(Path(__file__).parent.parent / "evals")]; import allergen_truth as truth; by = load_ingredients().groupby("dish_id").ingredient.apply(list); same = {"Crustacean": "Shellfish", "Shellfish (mollusc)": "Shellfish", "Hing": "Gluten"}
     assert not [(r.dish, x) for r in load().itertuples() for x in truth.found(by[r.dish_id]) - {same.get(t, t) for t in _tags(r)}]
+
+def test_a_plain_order_must_use_an_action():          # live on 2 Jan 2027: 'make my dinner lighter and remove curd' got a list of ideas
+    for q in ("make my dinner lighter and remove curd", "change dinner to something lighter", "remove paneer", "set my calories to 2000 a day", "replace my dinner dal", "make my breakfast bigger"): assert actions.is_order(q), q
+    for q in ("what can I eat instead of the dal at dinner", "can I change my lunch?", "give me ideas for a light dinner", "make dinner for 4 guests", "how do I make bhakri soft", "what happens if I remove the snack", "remove my milk allergy from the settings", "change my weight to 60 kg", "recipe for lunch", "I am fasting today, change breakfast"): assert not actions.is_order(q), q
