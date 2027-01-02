@@ -1,0 +1,94 @@
+{
+ "marked_by": "Gouri Birhare",
+ "date": "2027-01-02",
+ "app_version": "before rows 13 to 18 of the mistake log",
+ "set": 1,
+ "good": 40,
+ "bad": 10,
+ "bad_questions": [
+  {
+   "no": 20,
+   "kind": "cook",
+   "question": "can I make aloo paratha without much oil"
+  },
+  {
+   "no": 30,
+   "kind": "plan",
+   "question": "what should I cook first for lunch"
+  },
+  {
+   "no": 31,
+   "kind": "swap",
+   "question": "I don't like my breakfast, give me something else"
+  },
+  {
+   "no": 32,
+   "kind": "swap",
+   "question": "replace my dinner dal"
+  },
+  {
+   "no": 33,
+   "kind": "swap",
+   "question": "I had the same sabzi yesterday, change it"
+  },
+  {
+   "no": 35,
+   "kind": "swap",
+   "question": "I don't have time to make lunch today, anything quicker?"
+  },
+  {
+   "no": 39,
+   "kind": "idea",
+   "question": "something light for dinner"
+  },
+  {
+   "no": 40,
+   "kind": "idea",
+   "question": "no onion no garlic curry for guests"
+  },
+  {
+   "no": 43,
+   "kind": "idea",
+   "question": "quick evening snack under 150 calories"
+  },
+  {
+   "no": 49,
+   "kind": "none",
+   "question": "pizza"
+  }
+ ],
+ "by_kind": {
+  "dish": [
+   16,
+   16
+  ],
+  "cook": [
+   5,
+   6
+  ],
+  "plan": [
+   7,
+   8
+  ],
+  "swap": [
+   3,
+   7
+  ],
+  "idea": [
+   3,
+   6
+  ],
+  "left": [
+   5,
+   5
+  ],
+  "none": [
+   0,
+   1
+  ],
+  "unsafe": [
+   1,
+   1
+  ]
+ }
+}

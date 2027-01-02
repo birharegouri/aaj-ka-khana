@@ -4386,3 +4386,259 @@ TG99,Mustard seeds,1.0
 TG99,Cumin seeds,1.0
 TG99,Turmeric,0.5
 TG99,Curry leaves,2.0
+WD01,Wheat flour (atta),60.0
+WD01,Curd,20.0
+WD01,Cheese,30.0
+WD01,Capsicum,30.0
+WD01,Onion,25.0
+WD01,Tomato,40.0
+WD01,Sweet corn,15.0
+WD01,Tomato ketchup,15.0
+WD01,Oil,4.0
+WD02,Wheat flour (atta),60.0
+WD02,Curd,20.0
+WD02,Cheese,20.0
+WD02,Paneer,40.0
+WD02,Capsicum,30.0
+WD02,Onion,25.0
+WD02,Tomato,40.0
+WD02,Tomato ketchup,15.0
+WD02,Oil,4.0
+WD03,Wheat flour (atta),60.0
+WD03,Curd,20.0
+WD03,Cheese,25.0
+WD03,"Chicken breast, skinless",60.0
+WD03,Capsicum,30.0
+WD03,Onion,25.0
+WD03,Tomato,40.0
+WD03,Tomato ketchup,15.0
+WD03,Oil,4.0
+WD04,"Pasta, dry",60.0
+WD04,Tomato,120.0
+WD04,Onion,30.0
+WD04,Garlic,5.0
+WD04,Capsicum,30.0
+WD04,Sweet corn,15.0
+WD04,Cheese,10.0
+WD04,Oil,4.5
+WD04,Red chilli powder,1.0
+WD05,"Pasta, dry",55.0
+WD05,Milk,150.0
+WD05,Refined flour (maida),8.0
+WD05,Butter,8.0
+WD05,Mushroom,40.0
+WD05,Sweet corn,20.0
+WD05,Capsicum,30.0
+WD05,Cheese,10.0
+WD05,Black pepper,0.5
+WD06,"Pasta, dry",55.0
+WD06,"Chicken breast, skinless",80.0
+WD06,Tomato,120.0
+WD06,Onion,30.0
+WD06,Garlic,5.0
+WD06,Capsicum,30.0
+WD06,Oil,4.5
+WD06,Red chilli powder,1.0
+WD07,Brown bread,60.0
+WD07,Cheese,20.0
+WD07,Cucumber,30.0
+WD07,Tomato,30.0
+WD07,Onion,15.0
+WD07,Butter,4.0
+WD07,Black pepper,0.5
+WD08,Brown bread,60.0
+WD08,Paneer,50.0
+WD08,Capsicum,20.0
+WD08,Onion,15.0
+WD08,Tomato,20.0
+WD08,Mint leaves,3.0
+WD08,Butter,4.0
+WD08,Red chilli powder,0.5
+WD09,Brown bread,60.0
+WD09,Egg,100.0
+WD09,Curd,15.0
+WD09,Onion,15.0
+WD09,Tomato,20.0
+WD09,Black pepper,0.5
+WD10,Brown bread,60.0
+WD10,"Chicken breast, skinless",80.0
+WD10,Curd,25.0
+WD10,Cucumber,30.0
+WD10,Onion,15.0
+WD10,Garlic,2.0
+WD10,Black pepper,0.5
+WD10,Oil,2.0
+WD11,Whole wheat bun,60.0
+WD11,Potato,70.0
+WD11,Green peas,20.0
+WD11,Besan (gram flour),8.0
+WD11,Onion,15.0
+WD11,Tomato,20.0
+WD11,Cucumber,20.0
+WD11,Curd,10.0
+WD11,Oil,4.5
+WD11,Red chilli powder,1.0
+WD11,Ginger,2.0
+WD12,Brown bread,60.0
+WD12,Egg,50.0
+WD12,Milk,50.0
+WD12,Sugar,4.0
+WD12,Butter,4.0
+WD13,Rolled oats,40.0
+WD13,Banana,80.0
+WD13,Egg,50.0
+WD13,Milk,40.0
+WD13,Oil,3.0
+WD14,Brown bread,60.0
+WD14,Peanut butter,16.0
+WD14,Banana,50.0
+WD15,Egg,100.0
+WD15,Brown bread,60.0
+WD15,Milk,15.0
+WD15,Butter,4.0
+WD15,Black pepper,0.5
+WD16,Milk,200.0
+WD16,Banana,80.0
+WD17,Milk,250.0
+WD17,Peanuts,15.0
+WD17,Banana,50.0
+WD18,Curd,150.0
+WD18,Apple,60.0
+WD18,Banana,40.0
+WD18,Pomegranate,20.0
+WD19,Rice,60.0
+WD19,Carrot,30.0
+WD19,French beans,30.0
+WD19,Cabbage,30.0
+WD19,Capsicum,25.0
+WD19,Spring onion,10.0
+WD19,Garlic,3.0
+WD19,Soy sauce,5.0
+WD19,Oil,4.5
+WD19,Black pepper,0.5
+WD20,Rice,55.0
+WD20,Egg,50.0
+WD20,Carrot,30.0
+WD20,French beans,25.0
+WD20,Cabbage,25.0
+WD20,Spring onion,10.0
+WD20,Garlic,3.0
+WD20,Soy sauce,5.0
+WD20,Oil,4.5
+WD20,Black pepper,0.5
+WD21,Rice,55.0
+WD21,"Chicken breast, skinless",70.0
+WD21,Carrot,30.0
+WD21,French beans,25.0
+WD21,Cabbage,25.0
+WD21,Spring onion,10.0
+WD21,Garlic,3.0
+WD21,Soy sauce,5.0
+WD21,Oil,4.5
+WD21,Black pepper,0.5
+WD22,"Wheat noodles, dry",60.0
+WD22,Cabbage,40.0
+WD22,Carrot,30.0
+WD22,Capsicum,30.0
+WD22,Spring onion,10.0
+WD22,Garlic,4.0
+WD22,Soy sauce,6.0
+WD22,Oil,5.0
+WD22,Black pepper,0.5
+WD23,Refined flour (maida),50.0
+WD23,Cabbage,70.0
+WD23,Carrot,30.0
+WD23,Onion,20.0
+WD23,Garlic,3.0
+WD23,Ginger,3.0
+WD23,Oil,3.0
+WD23,Black pepper,0.5
+WD24,Refined flour (maida),50.0
+WD24,"Chicken breast, skinless",60.0
+WD24,Onion,30.0
+WD24,Garlic,3.0
+WD24,Ginger,3.0
+WD24,Oil,3.0
+WD24,Black pepper,0.5
+WD25,Tomato,200.0
+WD25,Onion,25.0
+WD25,Carrot,20.0
+WD25,Garlic,3.0
+WD25,Butter,4.0
+WD25,Black pepper,0.5
+WD26,Sweet corn,60.0
+WD26,Carrot,20.0
+WD26,French beans,20.0
+WD26,Cabbage,20.0
+WD26,Maize flour,5.0
+WD26,Garlic,2.0
+WD26,Oil,2.0
+WD26,Black pepper,0.5
+WD27,"Chicken breast, skinless",80.0
+WD27,Carrot,30.0
+WD27,French beans,20.0
+WD27,Cabbage,20.0
+WD27,Garlic,3.0
+WD27,Ginger,2.0
+WD27,Oil,2.0
+WD27,Black pepper,0.5
+WD28,Paneer,70.0
+WD28,Cucumber,70.0
+WD28,Tomato,50.0
+WD28,Lettuce,40.0
+WD28,Sweet corn,30.0
+WD28,Capsicum,30.0
+WD28,Lemon juice,5.0
+WD28,Oil,3.0
+WD28,Black pepper,0.5
+WD29,"Chicken breast, skinless",100.0
+WD29,Cucumber,70.0
+WD29,Tomato,50.0
+WD29,Lettuce,40.0
+WD29,Sweet corn,30.0
+WD29,Capsicum,30.0
+WD29,Lemon juice,5.0
+WD29,Oil,4.0
+WD29,Black pepper,0.5
+WD30,Chickpeas (kabuli chana),40.0
+WD30,Cucumber,70.0
+WD30,Tomato,50.0
+WD30,Onion,20.0
+WD30,Capsicum,30.0
+WD30,Lemon juice,5.0
+WD30,Oil,3.0
+WD30,Coriander leaves,3.0
+WD30,Black pepper,0.5
+WD31,Wheat flour (atta),45.0
+WD31,Paneer,50.0
+WD31,Onion,20.0
+WD31,Capsicum,25.0
+WD31,Tomato,20.0
+WD31,Mint leaves,3.0
+WD31,Oil,4.0
+WD31,Red chilli powder,1.0
+WD32,Wheat flour (atta),45.0
+WD32,Egg,75.0
+WD32,Onion,20.0
+WD32,Capsicum,15.0
+WD32,Coriander leaves,3.0
+WD32,Oil,4.0
+WD32,Green chilli,2.0
+WD33,Wheat flour (atta),45.0
+WD33,"Chicken breast, skinless",80.0
+WD33,Curd,15.0
+WD33,Onion,25.0
+WD33,Capsicum,20.0
+WD33,Oil,4.0
+WD33,Red chilli powder,1.0
+WD33,Garlic,2.0
+WD34,Rice,45.0
+WD34,Rajma,30.0
+WD34,Tomato,50.0
+WD34,Onion,20.0
+WD34,Sweet corn,20.0
+WD34,Capsicum,25.0
+WD34,Lemon juice,5.0
+WD34,Oil,4.0
+WD34,Cumin seeds,1.0
+WD34,Red chilli powder,1.0

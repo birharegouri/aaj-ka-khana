@@ -62,7 +62,7 @@ def test_every_region_and_diet_with_swaps(web, region, lang, diet):
         new = web.post("/api/swaps", json={**body, "items": now, "row": row}).json()
         if new:
             now[row] = {"id": new[0]["id"], "meal": now[row]["meal"], "qty": new[0]["qty"]}; after = web.post("/api/day", json={**body, "items": now}).json()
-            assert items(after) == now and abs(after["totals"]["kcal"] - after["target"]["kcal"]) <= .05 * after["target"]["kcal"] + 1; swapped += 1
+            assert items(after) == now and (abs(after["totals"]["kcal"] - new[0]["day_kcal"]) <= 1 and abs(new[0]["day_kcal"] - after["target"]["kcal"]) <= .12 * after["target"]["kcal"] + 1 if "day_kcal" in new[0] else abs(after["totals"]["kcal"] - after["target"]["kcal"]) <= .05 * after["target"]["kcal"] + 1); swapped += 1
     g = library.load_ingredients()
     assert swapped and not any({"Milk", "Peanut"} & found(g[g.dish_id == i["id"]].ingredient) for i in now)
 
@@ -111,3 +111,8 @@ def test_own_target_through_the_server(web):
     low = plan(web, own_kcal=900); assert low.status_code == 409 and "1,200" in low.json()["detail"][0]
     assert plan(web, own_kcal="lots").status_code == 422 and plan(web, diet="Non-vegetarian").status_code == 422
     after = web.post("/api/day", json={"person": {**ME, "own_kcal": 1200}, "items": items(d)}).json(); assert any("big cut" in n for n in after["notes"])      # the warning stays after a swap
+
+def test_follow_up_about_yesterday(web):
+    d = plan(web, region="North India").json(); body = {"person": {**ME, "region": "North India"}, "items": items(d)}; q = "I had the same sabzi yesterday, change it"
+    a = web.post("/api/ask", json={**body, "question": q}).json(); assert a["how"] == "asked"
+    r = web.post("/api/ask", json={**body, "question": "palak paneer", "history": [{"question": q, "answer": a["text"]}]}).json(); assert r["how"] != "asked" and "Instead of" in r["text"]

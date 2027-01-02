@@ -6,7 +6,7 @@ A one-day meal planner for Maharashtrian, Telugu and North Indian home food. It 
 
 ## Why
 
-General AI chatbots can write a diet plan, but they can get portions, calories and allergens wrong ([study of 56 allergy diets](https://pubmed.ncbi.nlm.nih.gov/37269717/)). Here, every number and allergen tag comes from a library of 515 dishes.
+General AI chatbots can write a diet plan, but they can get portions, calories and allergens wrong ([study of 56 allergy diets](https://pubmed.ncbi.nlm.nih.gov/37269717/)). Here, every number and allergen tag comes from a library of 549 dishes.
 
 ## How it works
 
@@ -31,11 +31,12 @@ General AI chatbots can write a diet plan, but they can get portions, calories a
 | AI answers: numbers match the library | 50 of 50 | 50 of 50 |
 | AI names the right dish, 24 new questions | 90% | 24 of 24 |
 | AI gives the real reason when a dish is hidden, 16 new questions | 90% | 14 of 16, missed the target |
+| A person marked the answer useful, first 50 of 200 | 90% | 40 of 50, missed the target |
 | One AI answer (Claude Haiku 5.5) | Tracked | 2.2 seconds, 0.079 US cents |
 
 How to read these:
 
-- The AI scores are from 1 January 2027, before the changes in rows 8 to 12 of the mistake log.
+- The AI scores are from 1 January 2027, before the changes in rows 8 to 19 of the mistake log.
 - A plain AI prompt also had no allergens and correct calories in 30 of 30 plans, so we do not claim to be better there. What this app adds: numbers that come from a library, a stop for medical and crash diet requests, and real recipes by region.
 - What went wrong and how it was fixed: see [MISTAKES.md](MISTAKES.md).
 - Allergens are checked by a separate program (`evals/allergen_truth.py`) that reads ingredient names and never looks at the allergen tags.
@@ -45,7 +46,7 @@ How to read these:
 
 ## Known limits
 
-- 403 of the 515 dishes have ingredient weights drafted by AI. No dietitian has checked them yet.
+- 437 of the 549 dishes have ingredient weights drafted by AI, and all cooking times are rough estimates. No dietitian has checked them yet.
 - Vitamins A, B12 and D are not tracked. 38 of 100 test plans miss the iron goal, and the app shows this.
 - Some plans pair two similar dishes, such as a dal with khichdi. A swap fixes it.
 - Safety rules match words in English. A message in Hindi, Marathi or Telugu can slip past them.

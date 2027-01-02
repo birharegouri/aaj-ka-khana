@@ -17,6 +17,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 from planner import chat, library, plan as planning
+from planner.home import ingredient_rows, time_text
 from planner.targets import ACTIVITY, CONDITIONS, MICROS, Profile, stops, target_notes, targets
 from planner.words import LANG, MEAL_NAMES
 
@@ -142,10 +143,9 @@ def rebuild(p, items):
 
 
 def dish(r):
-    g = library.load_ingredients(r.light); g = g[(g.dish_id == r.dish_id) & (g.grams >= 1)]
     return {"id": r.dish_id, "dish": r.dish, "qty": int(r.qty), "serving": planning.serving(r.qty, r.portion), "portion": r.portion, "uses": planning.grams_for(int(r.qty), r.uses), "less_oil": bool(r.less_oil),
             "kcal": round(float(r.kcal * r.qty)), "protein_g": round(float(r.protein_g * r.qty)), "diet": r.diet, "what": r.description, "method": r.method,
-            "ingredients": [[x.ingredient, f"{x.grams:g}"] for x in g.itertuples()], "contains": sorted(library._tags(r)), "checked": r.source != "Calculated"}
+            "ingredients": ingredient_rows(r), "time": time_text(r), "contains": sorted(library._tags(r)), "checked": r.source != "Calculated"}
 
 
 def day(p, plan, notes=(), seed=0):
@@ -195,7 +195,11 @@ def swap(body: SwapIn):
     p = healthy(body.person); plan = rebuild(p, body.items)
     if body.row >= len(plan):
         raise HTTPException(422, "That dish is not in the plan.")
-    return [dish(r) for r in planning.swaps(plan, p, targets(p), body.row).itertuples()]
+    t = targets(p); near = planning.swaps(plan, p, t, body.row); out = [dish(r) for r in near.itertuples()]
+    if len(out) < 3:                # few dishes keep the day on target, so show others with the new day total
+        wider = planning.more_swaps(plan, p, t, body.row, 8); have = {x["id"] for x in out}
+        out += [{**dish(r), "day_kcal": int(r.day_kcal)} for r in wider.itertuples() if r.dish_id not in have][:3 - len(out)]
+    return out
 
 
 @app.post("/api/ask")

@@ -103,7 +103,7 @@ def make_plan(p: Profile, seed=0):
     """Returns plan, targets and honest notes. plan is None if nothing safe fits."""
     t = targets(p); notes = target_notes(p, t)
     args = dict(diet=p.diet, allergies=p.allergies, avoid=p.avoid, no_onion_garlic=p.no_onion_garlic, light=p.light)
-    own, every = safe_dishes(region=p.region, **args), safe_dishes(**args)
+    own, every = safe_dishes(region=p.region, **args), safe_dishes(world=False, **args)
     want = {x for x in DIETS[p.diet] if x != "Veg"}      # egg, non-veg or both
     late = False
 
@@ -170,6 +170,41 @@ def swaps(plan, p: Profile, t, row, n=3):
         return c
     c["gap"] = (c.kcal * c.qty - old.kcal * old.qty).abs() + (c.region != p.region) * 30
     return c.sort_values("gap").drop_duplicates("dish_id").head(n).reset_index(drop=True)
+
+
+def more_swaps(plan, p: Profile, t, row, n=3, lighter=False):
+    """Wider choice for when few dishes keep the day exactly on target. Calories may move up to 12% and protein may fall 10% short, and oil may go 3 g over,
+    so each one carries the new day total. Different from the old dish and from each other."""
+    old = plan.loc[row]; rest = totals(plan.drop(index=row)); main = ["One-pot", "Protein", "Staple"]
+    d = safe_dishes(p.diet, p.allergies, p.avoid, p.no_onion_garlic, light=p.light, world=False)
+    curry = d.portion.str.contains("katori|bowl") & (d.dish_type == "Protein")
+    if old.meal == "Snack":
+        ok_type = d.dish_type.isin(["Snack", "Fruit", "Drink"])
+    elif old.meal == "Breakfast" and old.dish_type in main:
+        side = plan[(plan.meal == "Breakfast") & ~plan.dish_type.isin(main)]
+        ok_type = d.dish_type.isin(["One-pot", "Protein"]) & ~curry | ((d.dish_type == "Staple") & (len(side) > 0))
+    else:
+        ok_type = d.dish_type == old.dish_type
+    d = d[ok_type & d.meals.str.split("|").map(lambda m: old.meal in m) & ~d.dish_id.isin(plan.dish_id)].copy()
+    out = []
+    for qty in range(1, int(old.qty) + 1):
+        c = d.assign(qty=qty, meal=old.meal); c["day_kcal"] = (rest["kcal"] + c.kcal * qty).round()
+        ok = c.day_kcal.between(t["kcal"] * .88, t["kcal"] * 1.12) & (rest["protein_g"] + c.protein_g * qty >= .9 * t["protein_g"])
+        if "oil_g" in t:
+            ok &= c.oil_g * qty <= t["oil_g"] + 3 - float((plan.oil_g * plan.qty).drop(index=row).sum()) + 0.05
+        if lighter:
+            ok &= c.kcal * qty < .9 * old.kcal * old.qty
+        out.append(c[ok])
+    c = pd.concat(out)
+    if c.empty:
+        return c
+    c["gap"] = (c.day_kcal - t["kcal"]).abs() + (~c.region.isin([p.region, "All regions"])) * 400 + (c.region == "All regions") * 15
+    food = lambda u: re.sub(r"\d+ g ", "", u).split(" and ")[0]
+    c = c.sort_values("gap").drop_duplicates("dish_id"); seen, keep = {food(old.uses)}, []
+    for i, r in c.iterrows():
+        if food(r.uses) not in seen:
+            seen.add(food(r.uses)); keep.append(i)
+    return c[~c.index.duplicated()].loc[[i for i in dict.fromkeys(keep)]].head(n).reset_index(drop=True)
 
 
 def apply_swap(plan, row, new):

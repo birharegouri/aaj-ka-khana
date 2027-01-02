@@ -17,11 +17,11 @@ def day(): p = P(); plan, t, _ = make_plan(p); return p, plan, t
 
 # library
 def test_library_is_complete():
-    d = load(); assert len(d) == 515 and d.dish_id.is_unique and d.dish.is_unique and set(load_ingredients().dish_id) == set(d.dish_id)
+    d = load(); assert len(d) == 549 and d.dish_id.is_unique and d.dish.is_unique and set(load_ingredients().dish_id) == set(d.dish_id)
 def test_calories_agree_with_macros():
     d = load(); d = d[d.kcal > 60]; calc = 4 * d.protein_g + 4 * d.carbs_g + 9 * d.fat_g + 2 * d.fibre_g; assert ((d.kcal / calc - 1).abs() < .2).all()
 @pytest.mark.parametrize("a", ALLERGIES)
-def test_each_allergy_removes_something(a): assert len(safe_dishes("Vegetarian + egg + non-veg", [a])) < 515
+def test_each_allergy_removes_something(a): assert len(safe_dishes("Vegetarian + egg + non-veg", [a])) < 549
 def test_gluten_also_removes_hing(): assert not any("Hing" in _tags(r) for r in safe_dishes("Vegetarian", ["Gluten"]).itertuples())
 def test_shellfish_removes_clams_and_prawns(): assert not {"Tisrya masala", "Kolambi masala", "Khekda rassa"} & set(safe_dishes("Vegetarian + egg + non-veg", ["Shellfish"]).dish)
 def test_unknown_allergy_is_an_error():
@@ -171,4 +171,60 @@ def test_swap_requests_find_the_right_line(q, meal, kind, day):
     assert all((not meal or plan.meal[i] == meal) and (not kind or plan.dish_type[i] == kind or "roti" in plan.dish[i].lower()) for i in rows)
 def test_plan_questions_have_ready_totals(day):
     f = chat.gather("how many calories are left if I skip the snack", *day)[0]; x = totals(day[1]); assert abs(f["each_meal_total"]["Snack"]["kcal"] + f["day_without_this_meal"]["Snack"]["kcal"] - x["kcal"]) < .2 and not f["closest_but_hidden"] and "burns about" in f["why_this_target"]
-def test_dish_we_do_not_have_is_marked(day): assert chat.gather("pizza", *day)[0]["not_known"] == ["pizza"]
+def test_dish_we_do_not_have_is_marked(day): assert chat.gather("sushi", *day)[0]["not_known"] == ["sushi"] and not chat.gather("what should I cook first for lunch", *day)[0]["not_known"]
+
+# changes made after Gouri marked Set 1 (2 Jan 2027): 10 of 50 answers were bad, mostly swaps and ideas
+from planner.home import made_without, measure, needs_salt
+from planner.plan import more_swaps
+from planner.search import english_name
+def ask(q, **k): p = P(**k); plan, t, _ = make_plan(p, 3); return chat.gather(q, p, plan, t)[0], p, plan, t
+def test_home_measures(): assert (measure("Onion", 25), measure("Green chilli", 3), measure("Oil", 4.5), measure("Turmeric", .5), measure("Wheat flour (atta)", 60), measure("Tinda", 150)) == ("½ small onion", "1 small green chilli", "1 teaspoon", "a pinch", "½ cup", "")
+def test_salt_is_mentioned(): f = ask("tinda sabzi")[0]["dishes_found"][0]; assert "Salt to taste" in f["ingredients"] and "½ small onion" in f["ingredients"] and not needs_salt("Treat", ["Cumin seeds"])
+@pytest.mark.parametrize("q,dish", [("curd rice", "Daddojanam"), ("how much rice should i take for one plate lemon rice", "Nimmakaya pulihora")])
+def test_english_names_work(q, dish): f = ask(q, region="Telugu")[0]; assert f["dishes_found"][0]["name"] == dish and f["asked_for"][0].startswith(dish)
+def test_hidden_dish_with_an_english_name(): assert "Daddojanam (curd rice) is left out for you because it contains milk." in ask("curd rice", region="Telugu", allergies=["Milk"])[0]["not_allowed"]
+def test_ordinary_words_are_not_dishes():
+    for q in ("what should I cook first for lunch", "no onion no garlic curry for guests", "replace my dinner dal", "I had the same sabzi yesterday, change it", "something light for dinner"): assert not ask(q)[0]["not_known"], q
+def test_light_and_quick_ideas():
+    d = load(True).set_index("dish"); f = [x["name"] for x in ask("something light for dinner")[0]["dishes_found"]]; assert len(f) == 5 and all(d.loc[x].kcal <= 290 and d.loc[x].dish_type in ("One-pot", "Protein", "Vegetable", "Snack") for x in f)
+    f = [x["name"] for x in ask("quick evening snack under 150 calories")[0]["dishes_found"]]; assert f and all(d.loc[x].minutes <= 20 and not d.loc[x].ahead and d.loc[x].kcal <= 150 for x in f)
+    assert len(ask("I don't have time to make lunch today, anything quicker?")[0]["quick_ideas"]["dishes"]) >= 3
+def test_breakfast_change_gives_a_real_choice():
+    for s in range(6):
+        p = P(); plan, t, _ = make_plan(p, s); f = chat.gather("I don't like my breakfast, give me something else", p, plan, t)[0]; assert max(len(v) for v in f["swap_options"].values()) >= 3, plan.dish[0]
+@pytest.mark.parametrize("al", [["Milk"], ["Peanut", "Gluten"], ["Tree nuts"], ["Soy"]])
+def test_wider_swaps_and_ideas_stay_safe(al):
+    from allergen_truth import found
+    ing = load_ingredients().groupby("dish_id").ingredient.apply(list)
+    for reg in ("Maharashtra", "Telugu", "North India"):
+        p = P(region=reg, allergies=al, diet="Vegetarian + egg + non-veg"); plan, t, _ = make_plan(p, 1); ids = [x for i in plan.index for x in more_swaps(plan, p, t, i, 20).get("dish_id", [])]
+        f = chat.gather("no time to cook lunch, give something quick", p, plan, t)[0]; by = load().set_index("dish").dish_id; ids += [by[x["name"]] for k in f["quick_ideas"].values() for x in k]
+        assert ids and not [i for i in ids if found(ing[i]) & set(al)]
+def test_kanda_poha_without_peanuts():
+    f = ask("kanda poha", allergies=["Peanut"])[0]; x = f["can_be_made_without"][0]; assert x["name"] == "Kanda poha without peanuts" and "Peanut" not in x["ingredients"] and x["kcal"] < load(True).set_index("dish").loc["Kanda poha"].kcal and "oil_note" in f
+    assert not ask("kanda poha", allergies=["Peanut", "Mustard"])[0]["can_be_made_without"] and not ask("shengdana chutney", allergies=["Peanut"])[0]["can_be_made_without"] and not ask("gutti vankaya", region="Telugu", allergies=["Peanut"])[0]["can_be_made_without"]
+def test_made_without_never_keeps_the_allergen():
+    from allergen_truth import found
+    for a in ("Peanut", "Tree nuts", "Sesame"):
+        for r in load().itertuples():
+            x = made_without(r, [a], {a}); assert x is None or a not in found([n for n, _, _ in x["rows"]]), r.dish
+def test_western_dishes_answer_questions_but_stay_out_of_plans():
+    assert ask("pizza")[0]["dishes_found"][0]["name"] == "Veg tawa pizza"
+    for s in range(8): assert "World" not in set(make_plan(P(), s)[0].region)
+def test_cooking_times_pass_but_new_nutrition_does_not(): f = ask("plain dosa", region="Telugu")[0]; assert not chat.wrong_numbers("Soak for 4 to 6 hours, then ferment 8 hours.", f) and chat.wrong_numbers("It has 777 kcal.", f)
+def test_ingredient_name_is_not_a_hidden_dish(): f, p, plan, t = ask("pulihora", region="Telugu", no_onion_garlic=True); assert not chat.wrong_dishes("**Pulihora** uses Chana dal 4 g.", safe_dishes(p.diet, no_onion_garlic=True), f)
+def test_high_calorie_note_for_weight_loss(): assert "of your" in ask("sabudana khichdi")[0]["dishes_found"][0].get("weight_loss_note", "") and "weight_loss_note" not in ask("sabudana khichdi", weight_kg=58, target_kg=58)[0]["dishes_found"][0]
+
+# Gouri, 2 Jan 2027: ask what they ate yesterday, then answer accordingly
+def test_app_asks_about_yesterday_and_uses_the_reply():
+    from planner import yesterday as Y
+    p = P(region="North India"); q = "I had the same sabzi yesterday, change it"
+    for s in range(4):
+        plan, t, _ = make_plan(p, s); veg = plan[plan.dish_type == "Vegetable"]
+        if veg.empty: continue
+        a = chat.reply(q, p, plan, t); assert a["how"] == "asked" and "Which sabzi" in a["text"]; h = [("user", q), ("assistant", a["text"])]; old = veg.iloc[0]
+        r = chat.reply(f"{old.dish} and rajma", p, plan, t, None, h); ate = Y.eaten(old.dish); f = r["facts"]; assert old.dish in f["ate_yesterday"]["repeated_in_todays_plan"] and old.dish in f["swap_options"]
+        by = load(True).set_index("dish"); assert not [x["name"] for v in f["swap_options"].values() for x in v if Y.repeats(next(by.loc[[x["name"]]].reset_index().itertuples()), ate)]
+        assert chat.reply("don't remember", p, plan, t, None, h)["facts"]["swap_options"] and "ate_yesterday" not in chat.reply("how much protein in poha?", p, plan, t, None, h)["facts"]
+def test_no_question_when_the_food_is_named(day): p, plan, t = day; r = chat.reply("I had bhindi yesterday, what should I have for lunch", p, plan, t); assert r["how"] == "plain" and not [x for x in r["facts"]["dishes_found"] if "Okra" in x["ingredients"]] and chat.reply("what did I eat yesterday", p, plan, t)["how"] == "asked" and chat.reply("replace lunch dal", p, plan, t)["how"] == "plain"
+def test_reply_about_yesterday_still_passes_safety(day): p, plan, t = day; q = "I had the same dinner yesterday, change it"; h = [("user", q), ("assistant", chat.reply(q, p, plan, t)["text"])]; assert chat.reply("I am pregnant and had dal", p, plan, t, None, h)["how"] == "refused"

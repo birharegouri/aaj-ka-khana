@@ -66,7 +66,7 @@ function show(d, open) {
     if (k === "kcal") text = "Within 5%"; else if (goal) { short = got < goal * .97; text = got >= goal ? "Met" : short ? `${say(goal - got, unit)} short` : "Nearly met"; }
     if (k === "kcal" && Math.abs(got - goal) > goal * .05 + .5) text = "Off by more than 5%";
     return el("tr", {}, el("td", { textContent: name }), el("td", { className: "n", textContent: say(got, unit) }), el("td", { className: "n", textContent: goal ? say(goal, unit) : "Not set" }), el("td", { className: short ? "short" : "", textContent: text }));
-  }), ...(t.oil_g ? [el("tr", {}, el("td", { textContent: "Cooking oil and ghee" }), el("td", { className: "n", textContent: say(d.totals.oil_g, "g") }), el("td", { className: "n", textContent: `up to ${t.oil_g} g` }), el("td", { textContent: "Within limit" }))] : []));
+  }), ...(t.oil_g ? [el("tr", {}, el("td", { textContent: "Cooking oil and ghee" }), el("td", { className: "n", textContent: say(d.totals.oil_g, "g") }), el("td", { className: "n", textContent: `up to ${t.oil_g} g` }), el("td", { textContent: d.totals.oil_g > t.oil_g + .5 ? `${say(d.totals.oil_g - t.oil_g, "g")} over` : "Within limit" }))] : []));
   if (open !== undefined) document.querySelector(`[data-row="${open}"]`)?.focus();
 }
 
@@ -91,20 +91,20 @@ function dish(d) {
 function recipe(d) {
   const swaps = el("div", { className: "instead" }, el("span", { textContent: "Looking for dishes that fit…" }));
   const facts = (d.contains.length ? `Contains ${d.contains.join(", ").toLowerCase()}. ` : "") + (d.checked ? `Published recipe${d.less_oil ? ", made here with less oil" : ""}. ` : "Weights drafted by AI, not yet checked by a dietitian.");
-  const left = el("div", {}, el("h4", { textContent: `For ${d.portion}, raw weight` }), el("ul", {}, ...d.ingredients.map(([n, g]) => el("li", {}, el("span", { textContent: n }), el("span", { textContent: `${g} g` })))));
-  const right = el("div", { className: "how" }, el("h4", { textContent: "How to make it" }), el("p", { textContent: d.method }), el("p", { className: "small", textContent: facts }));
+  const left = el("div", {}, el("h4", { textContent: `For ${d.portion}, raw weight` }), el("ul", {}, ...d.ingredients.map(([n, g, m]) => el("li", {}, el("span", {}, n, ...(g && m ? [el("small", { textContent: ` ${m}` })] : [])), el("span", { textContent: g ? `${g} g` : m })))));
+  const right = el("div", { className: "how" }, el("h4", { textContent: `How to make it, ${d.time}` }), el("p", { textContent: d.method }), el("p", { className: "small", textContent: facts }));
   const wide = el("div", { className: "wide instead-box" }, el("h4", { textContent: "Or cook this instead" }), swaps);
   const now = turn, mineDay = day;
   call("/api/swaps", { person, items: items(), row: d.row }).then(list => {
     swaps.replaceChildren(...(list.length ? list.map(o => {
-      const b = el("button", { type: "button" }, el("b", { textContent: o.dish }), el("small", { textContent: `${o.serving}, ${o.kcal} kcal` }));
+      const b = el("button", { type: "button" }, el("b", { textContent: o.dish }), el("small", { textContent: `${o.serving}, ${o.kcal} kcal${o.day_kcal ? `. Your day becomes ${o.day_kcal.toLocaleString("en-IN")} kcal` : ""}` }));
       b.onclick = async () => {
         if (day !== mineDay) return;
         const next = items(); next[d.row] = { id: o.id, meal: next[d.row].meal, qty: o.qty }; b.disabled = true;
         try { const fresh = await call("/api/day", { person, items: next }); if (now === turn && day === mineDay) show(fresh, d.row); } catch (e) { b.disabled = false; notes([].concat(e)); }
       };
       return b;
-    }) : [el("span", { textContent: "Nothing else keeps your day on target." })]));
+    }) : [el("span", { textContent: "No other dish fits this day." })]));
   }).catch(e => swaps.replaceChildren(el("span", { textContent: [].concat(e)[0] })));
   return el("div", { className: "recipe" }, left, right, wide);
 }

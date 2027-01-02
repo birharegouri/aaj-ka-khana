@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-REGIONS = ["Maharashtra", "Telugu", "North India"]
+REGIONS = ["Maharashtra", "Telugu", "North India"]      # the library also has "All regions" and "World" (western and quick dishes)
 DIETS = {"Vegetarian": ["Veg"], "Vegetarian + egg": ["Veg", "Egg"], "Vegetarian + non-veg": ["Veg", "Non-veg"], "Vegetarian + egg + non-veg": ["Veg", "Egg", "Non-veg"]}
 ALLERGIES = ["Milk", "Gluten", "Peanut", "Tree nuts", "Egg", "Fish", "Shellfish", "Soy", "Chickpea", "Mustard", "Sesame", "Coconut"]
 # One choice on screen can cover more than one tag in the library.
@@ -69,7 +69,7 @@ def _tags(row):
     return set(filter(None, (row.allergens + "|" + row.other_triggers).split("|")))
 
 
-def safe_dishes(diet, allergies=(), avoid=(), no_onion_garlic=False, region=None, light=False):
+def safe_dishes(diet, allergies=(), avoid=(), no_onion_garlic=False, region=None, light=False, world=True):
     """Every dish this person may eat. This is the ONLY door to the library for plans, swaps and chat."""
     unknown = set(allergies) - set(ALLERGIES)
     if unknown:  # never ignore an allergy silently
@@ -87,6 +87,8 @@ def safe_dishes(diet, allergies=(), avoid=(), no_onion_garlic=False, region=None
         d = d[~d.dish_id.isin(bad)]
     if no_onion_garlic:
         d = d[d.onion_garlic == "No"]
+    if not world:                                # western dishes come up in questions, never by themselves in a regional plan
+        d = d[d.region != "World"]
     if region:
         d = d[d.region.isin([region, "All regions"])]
     return d.reset_index(drop=True)

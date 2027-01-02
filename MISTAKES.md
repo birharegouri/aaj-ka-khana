@@ -19,6 +19,18 @@ What went wrong, how it was found, and what changed. Model: Claude Haiku 5.5.
 
 The 200 new questions were used once without AI before numbers 11 and 12 were fixed, so those scores will be a little kind to us.
 
+**Human marks, Set 1 (2 January 2027):** Gouri marked 50 answers: 40 good, 10 bad. Recipes were 16 of 16 good, but swaps and food ideas only 6 of 13. Every one of the 10 bad answers had passed all code checks.
+
+| # | What went wrong | Found by | Cause | Change | Result |
+| --- | --- | --- | --- | --- | --- |
+| 13 | "I don't have a dish called first", "a curry made for guests", "a dinner dal dish" | Gouri, Set 1 | We had told the AI to report every word it did not know | Only a food name we do not have is reported. Ordinary words are ignored | To be marked again |
+| 14 | Asked for something light or quick, the AI said it had no such information | Gouri, Set 1 | No cooking times in the data, and "light" gave raitas | A rough time for all 549 dishes, and light main dishes | To be marked again |
+| 15 | "Something else for breakfast" gave one option | Gouri, Set 1 | Only dishes that kept calories within 5% were offered | Up to 4 different dishes, and the new day total when it moves more | At least 3 options in the test days |
+| 16 | "I don't have lemon rice" and "I don't have curd rice" | Gouri, Set 1 | Both are there, as Nimmakaya pulihora and Daddojanam. The English name was not matched | English names are matched by code | Both found |
+| 17 | No pizza, sandwich or pasta | Gouri, Set 1 | Regional dishes only | 34 western and quick dishes. They answer questions but do not enter a regional plan by themselves | Live in search |
+| 18 | Kanda poha refused for a peanut allergy, though peanuts are only a garnish | Gouri, Set 1 | A dish was either allowed or hidden | The recipe is offered without the nut, with new numbers, only when the nut is a small garnish and no spice mix may hide it | Checked on all dishes by the separate allergen program |
+| 19 | "I had the same sabzi yesterday": the app said it does not know yesterday's meals, and stopped there | Gouri, Set 1 | Nothing personal is saved, and the app never asked | It now asks what you ate, uses the reply in that chat only, and leaves that food out of the options | Works in tests. To be marked again |
+
 **Known limit:** we planted 145 wrong numbers in the saved answers, and the checker caught 127. It misses a wrong number when another dish in the facts has that same number.
 
 **Lesson:** the number check passed 50 of 50, but the answers still had a real problem. A score shows only what it measures, so someone must read the answers too.
