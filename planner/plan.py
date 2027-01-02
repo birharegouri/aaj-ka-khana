@@ -50,6 +50,8 @@ def _solve(d, t, region, want, seed, shares, short=None):
     add(Q(k), t["kcal"] * (1 - TOLERANCE), t["kcal"] * (1 + TOLERANCE))
     add(Q(f.protein_g.values.astype(float)), t["protein_g"], np.inf)
     add(Q(9 * f.fat_g.values - FAT_CAP * k), -np.inf, 0)
+    if "oil_g" in t:
+        add(Q(f.oil_g.values.astype(float)), -np.inf, t["oil_g"])
     add(Q(f.fibre_g.values.astype(float)), -np.inf, FIBRE_CAP * t["kcal"] / 1000)
     if shares:
         for m, (lo, hi) in SHARES.items():
@@ -100,7 +102,7 @@ def _solve(d, t, region, want, seed, shares, short=None):
 def make_plan(p: Profile, seed=0):
     """Returns plan, targets and honest notes. plan is None if nothing safe fits."""
     t = targets(p); notes = target_notes(p, t)
-    args = dict(diet=p.diet, allergies=p.allergies, avoid=p.avoid, no_onion_garlic=p.no_onion_garlic)
+    args = dict(diet=p.diet, allergies=p.allergies, avoid=p.avoid, no_onion_garlic=p.no_onion_garlic, light=p.light)
     own, every = safe_dishes(region=p.region, **args), safe_dishes(**args)
     want = {x for x in DIETS[p.diet] if x != "Veg"}      # egg, non-veg or both
     late = False
@@ -138,6 +140,11 @@ def serving(qty, portion):
     return f"{int(m[1]) * qty} " + re.sub(r"\b(bowl|plate|piece|glass)$", lambda w: w[0] + ("es" if w[0] == "glass" else "s"), m[2])
 
 
+def grams_for(qty, uses):
+    """'60 g jowar flour' twice is '120 g jowar flour'."""
+    return uses if qty == 1 else re.sub(r"(\d+) g", lambda m: f"{int(m[1]) * qty} g", uses)
+
+
 def totals(plan: pd.DataFrame):
     return {c: round(float((plan[c] * plan.qty).sum()), 1) for c in NUTRIENTS}
 
@@ -145,7 +152,7 @@ def totals(plan: pd.DataFrame):
 def swaps(plan, p: Profile, t, row, n=3):
     """Dishes that can replace one line of the plan and still keep the day on target."""
     old = plan.loc[row]; rest = totals(plan.drop(index=row))
-    d = safe_dishes(p.diet, p.allergies, p.avoid, p.no_onion_garlic, p.region)
+    d = safe_dishes(p.diet, p.allergies, p.avoid, p.no_onion_garlic, p.region, p.light)
     d = d[(d.dish_type == old.dish_type) & d.meals.str.split("|").map(lambda m: old.meal in m) & ~d.dish_id.isin(plan.dish_id)].copy()
     is_curry = lambda x: bool(re.search("katori|bowl", x))
     if old.meal == "Breakfast" and old.dish_type == "Protein":
@@ -155,6 +162,8 @@ def swaps(plan, p: Profile, t, row, n=3):
         c = d.assign(qty=qty, meal=old.meal)
         kc = rest["kcal"] + c.kcal * qty
         ok = kc.between(t["kcal"] * (1 - TOLERANCE), t["kcal"] * (1 + TOLERANCE)) & (rest["protein_g"] + c.protein_g * qty >= t["protein_g"])
+        if "oil_g" in t:
+            ok &= c.oil_g * qty <= max(t["oil_g"] - float((plan.oil_g * plan.qty).drop(index=row).sum()), 0) + 0.05
         out.append(c[ok])
     c = pd.concat(out)
     if c.empty:
