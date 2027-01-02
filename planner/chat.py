@@ -36,20 +36,22 @@ What to write:
 - Ideas: start with one friendly line, such as "Here are a few light dinners. Pick what you feel like." Then give 3 to 5 different dishes, each with its serving, calories and protein. Use the time if they want something quick. If light_meals is there, give those, because they are whole meals. Never offer one dal or one sabzi as a full dinner.
 - "What should I cook": use today's plan for that meal first.
 - A swap: start with what is in the plan now, then give only the dishes in swap_options, and quick_ideas if it is there. If one has day_would_be_kcal, say what the day becomes. If the meal does not have the kind of dish they named, say what it has and give options for its main dish. If swap_options is empty, say nothing else fits that day. Do not explain how to change the plan, because buttons appear under your answer.
+- fasting_dishes: when they are fasting, give these first. They are common fasting foods, but rules differ from home to home.
+- whole_meal_ideas: dishes that can replace the whole meal. Give these first, then swap_options.
 - quick_ideas: whole quick meals. Give 2 or 3 and say they can be cooked in place of the full meal.
 - ate_yesterday: say which dish in today's plan repeats what they ate, or that none does, then give swap_options. These already leave that food out.
 - can_be_made_without: if the dish they want is there, say it can be made without that food, and give that recipe and its numbers.
 - how_much_more: when they ask how many or how much they can eat, say what is already planned, how many kcal are left, and what the day becomes with one more serving.
-- Questions about the plan: use plan_verdict, fat_guide, plan_total, these_meals_together, day_without_dish, amount_asked and in_todays_plan. They hold the finished answer.
+- Questions about the plan: use plan_verdict, fat_guide, plan_total, these_meals_together, kcal_of_day_without_dish, compared_with_target, amount_asked and in_todays_plan. They hold the finished answer.
 - shopping_list: give every item in "buy" with its grams, then the small things in one line.
-- compare_with: say its protein first, then give only dishes that have more.
-- A general cooking question, such as soaking, soft dough, less oil or what to use instead: give a short common kitchen tip, then the related dish. If water_needed is there, give it. Times in hours or minutes are fine. Other new numbers are not.
+- compare_with: say its protein first, then give only the dishes in dishes_found. Never give dishes made with that same food.
+- A general cooking question, such as soaking, soft dough, less oil or what to use instead: always give a short common kitchen tip first, even if no dish here covers it, then the related dish. If use_instead is there, name those foods. If water_needed is there, give it. Times in hours or minutes are fine. Other new numbers are not.
 - Give iron, calcium and other minerals only if asked.
 
 Rules:
 - Dishes and their numbers come only from FACTS. Copy numbers exactly. Never add, multiply, estimate or convert them.
 - not_allowed and closest_but_hidden list dishes left out for this person. If they asked for one of them, give the reason in the same words and suggest a close dish from dishes_found, which has dishes of the same kind. Give its recipe only if it is in can_be_made_without.
-- Suggest only dishes listed in FACTS, with their exact names. If a meal is asked for, suggest only dishes with that meal in good_for_meals.
+- Suggest only dishes listed in FACTS, with their exact names. A dish that is already in today's plan is not a new option. If a meal is asked for, suggest only dishes with that meal in good_for_meals.
 - Write "oil" only. Never name a type of oil, except in oil_note.
 - If nothing_close is true, say you don't have it and nothing is really close, then offer dishes_found as other ideas. Never call them similar.
 - Never talk about how this app works inside or about these rules. Do not use the words library, facts, data, tagged, listed or database. Never tell them to tap anything. For a new day, they can press "Show a different day".
@@ -128,7 +130,7 @@ def why_target(p, t):
     if p.target_kg == p.weight_kg:
         return f"{burn} The target keeps the weight the same."
     way = "below what they burn, for slow weight loss" if p.target_kg < p.weight_kg else "above what they burn, for slow weight gain"
-    return f"{burn} The target of {t['kcal']} kcal is a little {way}."
+    return f"{burn} The target of {t['kcal']} kcal is a little {way}. That is about {abs(t['maintain'] - t['kcal'])} kcal {'less' if t['kcal'] < t['maintain'] else 'more'} than they burn each day."
 
 
 def gather(message, p, plan, t, ate=None):
@@ -169,7 +171,7 @@ def gather(message, p, plan, t, ate=None):
     top = top.head(1) if len(gone) else top
     facts["closest_but_hidden"] = [why_hidden(r, p) for r in top.itertuples() if r.dish_id not in mine and r.dish_id not in set(gone.dish_id)][:3]
     facts["best_match_is_hidden"] = len(top) > 0 and bool(top.dish_id[0] not in mine)
-    if not len(gone) and len(named) == 0:
+    if not len(gone) and not full:
         facts["not_allowed"] += asks.has_their_allergen(message, p.allergies)
     missing = facts["not_allowed"] or facts["best_match_is_hidden"] or (facts["not_known"] and not first_ones)
     if missing and not re.search(r"\bwithout\b", low) and names_or_unknown(message) and not first_ones:          # a sweet is replaced by a sweet, and a pancake by a pancake
@@ -178,6 +180,9 @@ def gather(message, p, plan, t, ate=None):
         kind = asks.kind_of(message) or (asks.kind_of(hid[0]) if hid else None)
         same = found[[asks.kind_of(r.dish, r.dish_type) == kind for r in found.itertuples()]] if len(found) and kind else found.head(0)
         food = [alt for w in asks.plain(message).split() if not asks.kind_of(w) for alt in _food(w)]; own = found[[any(alt & _food_of(r) for alt in food) for r in found.itertuples()]] if len(found) else found       # other bottle gourd dishes before other curries
+        if kind == "rice": own, same = [x[x.dish_type == "One-pot"] if len(x) else x for x in (own, same)]          # plain rice does not replace curd rice
+        if len(same): same = same.assign(near=same.region != p.region).sort_values("near", kind="stable").drop(columns="near")
+        if len(like) and len(same): same = same[same.region == p.region] if (same.region == p.region).any() or (like.region == p.region).sum() >= 3 else same
         if len(like) or len(same) or len(own): found = pd.concat([own, same, like]).drop_duplicates("dish_id")
         elif facts["not_known"] and found.empty:
             facts["nothing_close"] = True; found = search("traditional", allowed, 4, p.light, p.region)
@@ -192,7 +197,8 @@ def gather(message, p, plan, t, ate=None):
     about_plan = bool(re.search(ABOUT_PLAN, low)) and not (len(named) or names_food(re.sub(r"\b(oil|ghee|fat|protein|calcium|iron|fibre|vitamin|nutrients?|plan|target|dish)\b", " ", low))) and not re.search(SWAP, low)
     if about_plan:                             # 'how much protein in lunch and dinner' needs the plan, not five other dishes
         facts["dishes_found"] = []; facts["nothing_close"] = False
-    facts["about_plan"] = about_plan
+    facts["about_plan"] = about_plan; facts["asks_target"] = about_plan and bool(re.search(r"why.*target|target.*why", low))
+    facts["not_known"] = [] if full else facts["not_known"]
     if close and first_ones:
         facts["closest_dish"] = f"They asked for {asks.plain(message)}. You don't have it. The closest dish is {first_ones[0]}."
     if re.search(r"how (many|much)\b.*\b(eat|have|take)\b|can i (eat|have|take)", low) and plan is not None and len(facts["dishes_found"]):
@@ -210,6 +216,8 @@ def gather(message, p, plan, t, ate=None):
     if (m := re.search(THAN, low)) and re.search("protein", low) and len(x := search(m[1], allowed, 20)):
         x = x[x.kcal < 200].head(1) if (x.kcal < 200).any() else x.head(1); base = next(x.itertuples()); facts["compare_with"] = {"name": base.dish, "serving": with_grams(base.portion, base.uses), "kcal": _tidy(base.kcal), "protein_g": _tidy(base.protein_g)}
         facts["dishes_found"] = [f for f in facts["dishes_found"] if f["protein_g"] > base.protein_g and m[1] not in (f["name"] + f["ingredients"]).lower()]
+    if x := asks.instead_of(message, p.allergies):
+        facts["use_instead"] = x
     if w := asks.water(message, [f["name"] for f in facts["dishes_found"][:2]]):
         facts["water_needed"] = w
     if a := asks.amount_asked(message, allowed):
@@ -224,8 +232,10 @@ def gather(message, p, plan, t, ate=None):
         facts["plan_total"] = totals(plan)
         facts["daily_target"] = {("cooking_oil_and_ghee_limit_g" if k == "oil_g" else k): v for k, v in t.items() if k not in ("bmi", "suggested", "maintain")}
         facts["plan_total"]["cooking_oil_and_ghee_g"] = _tidy((plan.oil_g * plan.qty).sum())
-        fat, most = facts["plan_total"]["fat_g"], round(FAT_CAP * t["kcal"] / 9); facts["fat_guide"] = {"fat_g": most, "meaning": f"The day should have at most {most} g fat, which is about one third of its calories. Today has {_tidy(fat)} g, so it is {'within the limit' if fat <= most + 1 else 'above the limit'}."}
+        fat, most = facts["plan_total"]["fat_g"], -int(-FAT_CAP * t["kcal"] // 9); facts["fat_guide"] = {"fat_g": most, "meaning": f"The day should have at most {most} g fat, which is about one third of its calories. Today has {_tidy(fat)} g, so it is {'within the limit' if fat <= most + 1 else 'above the limit'}."}
         facts["plan_verdict"] = verdict(p, plan, t)
+        more = lambda k: _tidy(facts["plan_total"][k] - t[k])
+        if about_plan: facts["compared_with_target"] = {("above_target" if more(k) >= 0 else "below_target") + "_" + k.split("_")[0]: {k: abs(more(k))} for k in ("kcal", "protein_g")}
         whole = lambda x: {"kcal": _tidy((x.kcal * x.qty).sum()), "protein_g": _tidy((x.protein_g * x.qty).sum()), "carbs_g": _tidy((x.carbs_g * x.qty).sum()), "fat_g": _tidy((x.fat_g * x.qty).sum()), "fibre_g": _tidy((x.fibre_g * x.qty).sum())}
         facts["each_meal_total"] = {m: whole(plan[plan.meal == m]) for m in MEALS}
         facts["day_without_this_meal"] = {m: whole(plan[plan.meal != m]) for m in MEALS}
@@ -233,14 +243,14 @@ def gather(message, p, plan, t, ate=None):
         if len(several) > 1:
             facts["these_meals_together"] = {" + ".join(several): whole(plan[plan.meal.isin(several)])}
         if re.search(r"remove|skip|\bcut\b|leave out|drop", low):
-            facts["day_without_dish"] = {r.dish: _tidy(round(facts["plan_total"]["kcal"] - r.kcal * r.qty)) for r in plan.itertuples()}
+            facts["kcal_of_day_without_dish"] = {r.dish: _tidy(round(facts["plan_total"]["kcal"] - r.kcal * r.qty)) for r in plan.itertuples()}
         if re.search(r"\bbuy\b|shop|grocer|ingredients? list", low):
             facts["shopping_list"] = asks.shopping(plan)
         if re.search(r"\b(my|today'?s?|plan|this|lunch|dinner|breakfast|snack)\b", low) and not re.search(SWAP, low) and re.search(r"any|is there|contain|have|has|free|without|safe", low) and (x := asks.in_plan(message, plan)):
             facts["in_todays_plan"] = x
         facts["why_this_target"] = why_target(p, t)
         if re.search(SWAP, message.lower()) or ate is not None:
-            whole_rows = {r.dish_id: r for r in allowed.itertuples()}; want = wanted(message); like = [i for i in search(want, allowed, 60, p.light).dish_id] if want else []           # 'change lunch to fish' puts fish dishes first
+            whole_rows = {r.dish_id: r for r in allowed.itertuples()}; want = "fasting" if re.search(r"fasting|upvas|\bvrat|ekadashi|navratri", low) else wanted(message); like = [i for i in search(want, allowed, 60, p.light).dish_id] if want else []           # 'change lunch to fish' puts fish dishes first
             lines = lines_to_swap(re.sub(yesterday.WHEN, " ", first.lower()), plan)
             if ate is not None:
                 again = [i for i, r in zip(plan.index, plan.itertuples()) if yesterday.repeats(r, ate)]
@@ -249,14 +259,22 @@ def gather(message, p, plan, t, ate=None):
             if re.search(DISLIKE + "|" + QUICK, low) and len(lines) > 1:          # they dislike the meal, or are short of time: change the dal and the sabzi, and keep the roti
                 lines = [i for i in lines if plan.dish_type[i] != "Staple"] or lines
             twice = plan.dish[lines][plan.dish[lines].duplicated(keep=False)].index
+            real = like
             if (foods := [a for a in _food(re.sub(r"vegetables?|sabzi|bhaji", " ", want))] if want else []) and (real := [i for i in like if all(a & _food_of(whole_rows[i]) for a in foods)]):
                 like = real                    # 'leafy' means leaves, not a potato dish with mustard seeds
             facts["swap_options"] = {plan.dish[i] + (f" ({plan.meal[i]})" if i in twice else ""): swap_choices(plan, p, t, i, low, like, show, ate) for i in lines[:3]}
             if any(facts["swap_options"].values()):
                 facts["swap_options"] = {k: v for k, v in facts["swap_options"].items() if v}
             if any(facts["swap_options"].values()) or not want:          # only dishes that can really be put in the plan
+                here = {plan.meal[i] for i in lines[:3]}
+                facts["fasting_dishes"] = [_dish(whole_rows[i], 1, show, None, False) for i in real[:5] if here & set(whole_rows[i].meals.split("|")) and whole_rows[i].dish not in planned] if want == "fasting" else []
                 facts["dishes_found"] = []
                 facts["asked_for"] = []
+            other = [m for m in ("Lunch", "Dinner") if re.search(MEAL[m], low)]
+            if re.search(DISLIKE, low) and other:
+                d = allowed[(allowed.dish_type == "One-pot") & (allowed.region != "World") & allowed.meals.str.contains(other[0]) & ~allowed.dish.isin(planned)]; d = d.assign(near=(d.region == p.region) * 2 + d.protein_g / 10).sort_values("near", ascending=False, kind="stable").drop(columns="near")
+                facts["whole_meal_ideas"] = [_dish(r, 1, show, None, False) for r in d.head(4).itertuples()]
+                facts["swap_options"] = {k: v for k, v in facts["swap_options"].items() if not (re.search(FOODS["dal"], k.lower()) and all(re.search(FOODS["dal"], f"{x['name']} {x['serving']}".lower()) for x in v))}
         if re.search(QUICK, low) and not re.search(MEAL["Snack"], low):
             facts["quick_ideas"] = quick_ideas(low, allowed, p, show)
     return facts, allowed
@@ -283,7 +301,7 @@ def _without(r, p, show):
     if x is None:
         return None
     return {"name": f"{r.dish} without {' and '.join(f.lower() for f in x['leave_out'])}", "serving": with_grams(r.portion, r.uses), "time": time_text(r), "ingredients": ingredient_text(x["rows"]), "method": f"{r.method} Leave out the {' and '.join(f.lower() for f in x['leave_out'])}, and use a clean pan and spoon." if "Onion" not in x["leave_out"] and "Garlic" not in x["leave_out"] else f"{r.method} Leave out the {' and '.join(f.lower() for f in x['leave_out'])}.",
-            **{c: _tidy(x[c]) for c in show}}
+            **{c: _tidy(round(x[c]) if c == "kcal" else x[c]) for c in show}}
 
 
 def swap_choices(plan, p, t, row, low, like, show, ate=None):
@@ -398,7 +416,7 @@ def quick_ideas(low, allowed, p, show):
 
 SWAP = r"swap|replace|instead|change|don'?t (like|want|eat|have time)|do not (like|want|eat)|hates?\b|bor(ed|ing)|other than|(any|some)(thing)? (else|other)|something else|another|(other|more) option|one more|suggest other|too heavy|lighter|had the same|(ate|had) .{0,20}yesterday|^no \w+ (today|tonight)"
 KINDS = {"Vegetable": r"sabzi|sabji|bhaji|vegetable|\bkura", "Protein": r"\bdal\b|main dish|rassa|curry|usal|pappu|chicken|fish|mutton|egg", "Staple": r"roti|bhakri|chapati|phulka|\brice\b|dosa|idli", "One-pot": r"\brice\b|biryani|khichdi|pulao"}
-ABOUT_PLAN = r"\b(my|today'?s?|this|the|whole|full|for) (whole |full )?(plan|day|today|lunch|dinner|breakfast|snack)\b|\bam i\b|\bdo i get\b|how much (fat|protein|oil|fibre|carbs|iron|calcium)|how many calories|which dish|\bbuy\b|calories in"
+ABOUT_PLAN = r"\b(my|today'?s?|this|the|whole|full|for) (whole |full )?(plan|day|today|lunch|dinner|breakfast|snack)\b|\bam i\b|\bdo i get\b|how much (fat|protein|oil|fibre|carbs|iron|calcium)|how many calories|which dish|\bbuy\b|calories in|\btarget\b"
 DISLIKE = r"hates?\b|don'?t like|do not like|bor(ed|ing)"
 WHEN = {"Breakfast": r"breakfast|morning|nashta|tiffin", "Lunch": r"lunch|afternoon", "Snack": r"snack|evening", "Dinner": r"dinner|night"}
 
@@ -433,7 +451,7 @@ def _collect(o, key, out, under=False):
     if isinstance(o, dict):
         for k, v in o.items():
             hit = under or k.endswith(key) or (key == "kcal" and "kcal" in k)
-            out.append(float(v)) if hit and isinstance(v, (int, float)) else _collect(v, key, out, hit and k != key)
+            out.append(float(v)) if hit and isinstance(v, (int, float)) else _collect(v, key, out, (hit or key == "kcal" and "kcal" in k) and k != key)
     elif isinstance(o, str) and key == "kcal":
         out.extend(float(x) for x in re.findall(r"(\d+(?:\.\d+)?) kcal", o))
     elif isinstance(o, list):
@@ -454,7 +472,7 @@ def wrong_numbers(answer, facts, message=""):
     bad = [n for n in re.findall(num, text) if not _same(float(n), known)]
     for key, w in WORD.items():          # '12 g protein' must match a protein value, not any 12
         vals = []; _collect(facts, key, vals)
-        pats = [rf"{num}\s*k?cal"] if key == "kcal" else [rf"{num}\s*(?:mg|g|µg|mcg)\s*(?:of\s+)?{w}\b", rf"\b{w}\s*[:(]\s*{num}", rf"(?:^|[,;:(|*\n]|\band)\s*{w}\s+{num}\s*(?:mg|g|µg|mcg)\b"]
+        pats = [rf"{num}\s*k?cal"] if key == "kcal" else [rf"{num}\s*(?:mg|g|µg|mcg)\s*(?:of\s+)?{w}\b", rf"\b{w}\s*[:(]\s*{num}(?![\d.]|\s*k?cal)", rf"(?:^|[,;:(|*\n]|\band)\s*{w}\s+{num}\s*(?:mg|g|µg|mcg)\b"]
         for pat in pats:
             bad += [n for n in re.findall(pat, text) if not _same(float(n), vals + [float(x) for x in re.findall(num, message)])]
     return sorted(set(bad))
@@ -462,7 +480,7 @@ def wrong_numbers(answer, facts, message=""):
 
 def wrong_dishes(answer, allowed, facts):
     """Dishes named in the answer that this person should not be offered."""
-    ok = json.dumps([facts.get(k, []) for k in ("not_allowed", "closest_but_hidden", "can_be_made_without", "dishes_found", "todays_plan", "swap_options", "quick_ideas", "light_meals", "compare_with", "eaten_together")]).lower()       # a name that is also an ingredient, such as chana dal, is fine
+    ok = json.dumps([facts.get(k, []) for k in ("not_allowed", "closest_but_hidden", "can_be_made_without", "dishes_found", "todays_plan", "swap_options", "quick_ideas", "whole_meal_ideas", "fasting_dishes", "light_meals", "compare_with", "eaten_together")]).lower()       # a name that is also an ingredient, such as chana dal, is fine
     d = load(); d = d[~d.dish_id.isin(allowed.dish_id)]
     safe = " | ".join(allowed.dish).lower()
     bad = [n for n in _named(answer, d.dish) if n.lower() not in ok and n.lower().split(" (")[0] not in safe]
@@ -496,6 +514,7 @@ def plain_answer(facts):
     for x in facts.get("light_meals", []):
         out.append(f"**{x['name']}**, {x['serving']}: {x['kcal']} kcal, {x['protein_g']} g protein.")
     if not facts["dishes_found"] and not out and "plan_total" in facts and facts.get("about_plan"):
+        if facts.get("asks_target"): return facts["why_this_target"].replace("This person burns", "You burn").replace("and weighs", "and weigh").replace("They typed in their own", "You typed in your own").replace("than they burn", "than you burn").replace("what they burn", "what you burn")
         x = facts["plan_total"]; out.append(f"Today's plan: {x['kcal']} kcal, {x['protein_g']} g protein, {x['fat_g']} g fat, {x['cooking_oil_and_ghee_g']} g oil and ghee. {facts['fat_guide']['meaning']}")
     if not facts["dishes_found"] and out:
         return "\n\n".join(out)

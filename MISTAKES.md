@@ -48,6 +48,13 @@ The 200 new questions were used once without AI before numbers 11 and 12 were fi
 | 30 | "Is there gluten in my plan" got a confused answer | Same | The AI was not told which planned dishes have it | Code checks the plan and says which dishes have it, or that none does, and to check packets | Checked by tests |
 | 31 | A khichdi could be replaced by a plain dal, leaving no roti or rice | Trying the new buttons | A new mistake, made while fixing number 24 | A rice dish is replaced only by another complete dish | Checked by tests |
 
+| 32 | "Why is my calorie target this much" got three recipes instead of an answer, and a correct protein answer was replaced | Claude, reading all 200 answers of the third run | The checker read "protein (272 kcal)" as 272 g, and did not know the gap between target and burn. The plain list shown instead did not fit the question | Checker corrected, the gap is given, and the plain answer now fits the question | Tests added |
+| 33 | "Leftover rice" no longer found Phodnicha bhaat | Same | A new mistake: "leftover" was added to the words to ignore | Word removed from that list | Tests added |
+| 34 | "I am fasting" was offered sprouts and upma | Same | A new mistake: only dishes that fit the day could be offered | Fasting dishes come first | Tests added |
+| 35 | "What can I use in place of tamarind" got no tip | Same | The second try was too careful | A small list of common kitchen swaps, without foods the person is allergic to | Tests added |
+| 36 | Kids who hate dal were offered four other dals. A boring breakfast got toast and a dish from the same day's lunch | Same | Too few choices fit the day's oil limit | Whole meal ideas, and oil may go up to 4 g over in a swap, which the page shows | Tests added |
+| 37 | Curd rice without milk was replaced by plain rice | Same | Any rice counted as close | Only flavoured rice dishes | Tests added |
+
 "Checked by tests" means the AI now gets the right facts. The new AI answers have not been made or read yet.
 
 **Still open:** many recipe steps are short and skip the tempering or the onion, though the ingredients are listed.

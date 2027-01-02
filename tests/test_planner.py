@@ -314,3 +314,17 @@ def test_all_200_questions_have_a_clean_answer_without_ai():
     for c in ROUND2:
         q, p, plan, t = case(c["no"]); r = chat.reply(q, p, plan, t)
         if r["how"] == "plain": assert r["text"] and not chat.wrong_numbers(r["text"], r["facts"], q) and not chat.wrong_dishes(r["text"], safe_dishes(p.diet, p.allergies, p.avoid, p.no_onion_garlic, light=p.light), r["facts"]), (c["no"], q)
+
+# 2 Jan 2027, third run of the 200 questions: reading all answers showed what the last fixes had broken. See MISTAKES.md, 32 to 37
+def test_checker_reads_kcal_in_brackets_as_kcal():
+    q, p, plan, t = case(23); f = chat.gather(q, p, plan, t)[0]; x = f["each_meal_total"]["Breakfast"]; assert not chat.wrong_numbers(f"Breakfast: {x['protein_g']} g protein ({x['kcal']} kcal)", f, q) and chat.wrong_numbers("Breakfast: protein (94.3 g)", f, q)
+def test_why_this_target_is_answered_even_without_ai():
+    q, p, plan, t = case(29); r = chat.reply(q, p, plan, t); assert "You burn about" in r["text"] and "less than you burn each day" in r["text"] and "Katte pongali" not in r["text"]; gap = t["maintain"] - t["kcal"]; assert not chat.wrong_numbers(f"Eating about {gap} kcal less than you burn.", r["facts"], q)
+def test_day_without_a_dish_passes_the_checker(): q, p, plan, t = case(176); f = chat.gather(q, p, plan, t)[0]; assert not chat.wrong_numbers("The day would become 1736 kcal. You are already 86 kcal under.", f, q)
+def test_leftover_rice_has_its_own_dish(): assert names(chat.gather(*case(88))[0])[0] == "Phodnicha bhaat"
+def test_fasting_breakfast_gets_fasting_food(): f = chat.gather(*case(132))[0]; got = [x["name"] for x in f["fasting_dishes"]]; assert {"Varai bhagar", "Sabudana khichdi"} <= set(got) and not [x for v in f["swap_options"].values() for x in v if x["name"] not in got]
+def test_what_to_use_instead(): assert "tomato" in chat.gather(*case(120))[0]["use_instead"] and "a pinch of hing" not in asks.instead_of("what can I use in place of garlic", ["Gluten"]) and asks.instead_of("instead of fish give chicken", []) is None
+def test_curd_rice_is_not_replaced_by_plain_rice(): assert not {"Steamed rice", "Brown rice", "Idli"} & set(names(chat.gather(*case(46))[0]))
+def test_kids_get_whole_meals_not_four_plain_dals(): f = chat.gather(*case(86))[0]; assert len(f["whole_meal_ideas"]) >= 3 and "Mudda pappu" not in f["swap_options"]
+def test_boring_breakfast_gets_food_from_the_region(): f = chat.gather(*case(83))[0]; d = load().set_index("dish"); x = [y["name"] for v in f["swap_options"].values() for y in v]; assert sum(d.loc[y].region == "Telugu" for y in x) >= 2, x
+def test_nut_allergy_is_named_for_badam_milk(): assert "Badam is left out" in " ".join(chat.gather(*case(95))[0]["not_allowed"])

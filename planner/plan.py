@@ -173,7 +173,7 @@ def swaps(plan, p: Profile, t, row, n=3):
 
 
 def more_swaps(plan, p: Profile, t, row, n=3, lighter=False, spread=.12, different=True, types=None, world=False):
-    """Wider choice for when few dishes keep the day exactly on target. Calories may move up to 12% and protein may fall 10% short, and oil may go 3 g over,
+    """Wider choice for when few dishes keep the day exactly on target. Calories may move up to 12% and protein may fall 10% short, and oil may go 4 g (less than a teaspoon) over,
     so each one carries the new day total. Different from the old dish and from each other. When someone names the food they want, or wants a lighter
     meal, the calories may move further ('spread'), but the day never goes below the lowest safe target."""
     old = plan.loc[row]; rest = totals(plan.drop(index=row)); main = ["One-pot", "Protein", "Staple"]
@@ -194,7 +194,7 @@ def more_swaps(plan, p: Profile, t, row, n=3, lighter=False, spread=.12, differe
         c = d.assign(qty=qty, meal=old.meal); c["day_kcal"] = (rest["kcal"] + c.kcal * qty).round()
         ok = c.day_kcal.between(max(t["kcal"] * (1 - spread), FLOOR[p.sex]), t["kcal"] * 1.12) & (rest["protein_g"] + c.protein_g * qty >= (.9 if spread <= .12 else .75) * t["protein_g"])
         if "oil_g" in t:
-            ok &= c.oil_g * qty <= t["oil_g"] + 3 - float((plan.oil_g * plan.qty).drop(index=row).sum()) + 0.05
+            ok &= c.oil_g * qty <= t["oil_g"] + 4 - float((plan.oil_g * plan.qty).drop(index=row).sum()) + 0.05
         if lighter:
             ok &= c.kcal * qty <= .8 * old.kcal * old.qty
         out.append(c[ok])

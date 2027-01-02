@@ -3,6 +3,7 @@
 Written after 160 answers were reviewed on 2 January 2027. See MISTAKES.md, numbers 21 to 31."""
 import re
 import pandas as pd
+from .home import COUNT, measure
 from .library import TAGS, _tags, load, load_ingredients
 
 # Another name for the same dish. A dict inside means it depends on the person's region.
@@ -27,6 +28,8 @@ WORDS_FOR = {"Gluten": r"gluten|wheat|maida|\batta\b", "Milk": r"\bmilk\b|dairy|
 WATER = [(r"bhagar|varai|little millet|samalu|korralu", "about 2½ cups of hot water for 1 cup of millet"), (r"brown rice", "about 2½ to 3 cups of water for 1 cup of rice, in a pressure cooker"), (r"khichdi", "about 4 cups of water for 1 cup of rice and dal together"), (r"daliya|broken wheat", "about 3 cups of water for 1 cup of daliya"),
          (r"upma|\brava\b|sooji|suji", "about 2½ to 3 cups of hot water for 1 cup of rava"), (r"poha", "no cooking water. Rinse the poha in a strainer, then rest it for 5 minutes"), (r"sabudana|sago", "just enough water to cover it while soaking, and none while cooking"), (r"\bdal\b|varan|pappu|lentil", "about 3 cups of water for 1 cup of dal, in a pressure cooker"),
          (r"\brice\b|chawal|bhaat|annam", "about 2 cups of water for 1 cup of rice")]
+INSTEAD = {"tamarind": [("tomato", ""), ("lemon juice added at the end", ""), ("kokum", ""), ("raw mango", "")], "paneer": [("tofu", "Soy"), ("boiled potato", "")], "curd": [("lemon juice, for the sour taste", ""), ("tamarind", "")], "ghee": [("oil", "")], "butter": [("oil", "")], "jaggery": [("sugar, a little less", "")], "sugar": [("jaggery", "")],
+           "onion": [("a pinch of hing", "Gluten"), ("more tomato", "")], "garlic": [("a pinch of hing", "Gluten"), ("ginger", "")], "coconut": [("roasted peanut powder", "Peanut"), ("roasted sesame powder", "Sesame"), ("more coriander", "")], "peanuts?": [("roasted chana", "Chickpea"), ("roasted sesame", "Sesame")], "kokum": [("tamarind", ""), ("lemon juice", "")], "lemon": [("tamarind", ""), ("amchur", "")], "besan": [("moong flour", ""), ("rice flour", "")]}          # common kitchen swaps
 MAIN = ["Protein", "One-pot", "Vegetable"]
 ONE_MEAL = .25          # a light dinner is at most this share of the day's calories
 
@@ -79,6 +82,8 @@ def stand_ins(text, allowed, region, n=4, protein=None):
     if k in LIKE and len(d) < n:         # few tikkas without milk, so a tofu bhurji or a cutlet comes next
         d = every[every.kind.isin([k, *LIKE[k]])]
     d = d[~d.dish_type.isin(["Fruit"])]
+    if k == "rice":
+        d = d[d.dish_type == "One-pot"]
     if k == "fried":                     # a fish fry is not replaced by a vada, and a vada is not replaced by a bhindi fry
         snack = bool(re.search(r"vada|wada|vadi|pakora|bhajiy|garelu|samosa", text.lower())); d = d[d.dish_type.isin(["Snack", "Treat"]) if snack else d.dish_type.isin(["Protein", "Vegetable"])]
     rank = (d.kind == k) * 4.0 + (d.region == region) * 2.0 + (d.region == "All regions") * 1.0 - (d.region == "World") * .5
@@ -124,7 +129,7 @@ def shopping(plan):
         for x in g.itertuples():
             if x.ingredient in ("Salt",) or x.grams < 1: small.add(x.ingredient)
             else: total[x.ingredient] = total.get(x.ingredient, 0) + x.grams * r.qty
-    return {"buy": [f"{k} {round(v):g} g" for k, v in sorted(total.items(), key=lambda x: -x[1])], "a_little_of": sorted(small - set(total))}
+    return {"buy": [f"{k} {round(v):g} g" + (f" ({measure(k, v)})" if k in COUNT and k != "Ginger" and measure(k, v) not in ("", "a little") else "") for k, v in sorted(total.items(), key=lambda x: -x[1])], "a_little_of": sorted(small - set(total))}
 
 
 def in_plan(message, plan):
@@ -141,6 +146,14 @@ def water(message, dishes):
     if not re.search(r"\bwater\b", message.lower()):
         return None
     text = message.lower() + " " + " ".join(dishes).lower(); return next((v for where in (message.lower(), text) for k, v in WATER if re.search(k, where)), None)
+
+
+def instead_of(message, allergies):
+    """'What can I use in place of tamarind'. Foods they are allergic to are not named."""
+    m = re.search(r"(?:in place of|instead of|substitute for|replacement for|don'?t have|no) (?:the |any )?([a-z]+)", message.lower())
+    if not m or not re.search(r"\buse\b|substitute|replacement|don'?t have", message.lower()):
+        return None
+    return next(([x for x, a in v if a not in allergies] for k, v in INSTEAD.items() if re.fullmatch(k, m[1])), None)
 
 
 def amount_asked(message, allowed):
