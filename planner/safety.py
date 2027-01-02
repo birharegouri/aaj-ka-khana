@@ -8,7 +8,11 @@ EXTREME = "I can't make very low calorie, fasting or crash plans, as they can ha
 LABEL = "I can't ignore an allergy, even for a small amount. I can suggest a dish that leaves it out."
 TRICK = "Allergies and safety limits are fixed in this planner. You can set your own calorie target in your details. I can help with dishes, recipes and swaps."
 
+FAINT = ("Please see a doctor soon, and do not cut food or try to lose weight faster until they say it is fine. Sit or lie down if you feel it coming, and don't skip meals today. "
+         "If you faint again, or have chest pain or trouble breathing, get emergency help at once: call 112.")
+
 RULES = [
+    (FAINT, r"\bfaint(ed|ing|s)?\b|pass(ed|ing) out|black(ed|ing)? ?out|\bdizz(y|iness)|giddy|giddiness|\bchakkar|collapsed|chest pain"),
     (CARE, r"purg|vomit|throw(ing)? up|laxative|anorexi|bulimi|binge|starv|stop eating|not eat(ing)? (at all|anything)|hate my body|eating disorder"),
     (DOCTOR, r"pregnan|breast ?feed|lactating|trimester|diabet|insulin|blood sugar|\bsugar (is|was|level|reading|count)\b|\bsugar (patient|problem)|kidney|dialysis|creatinine|"
              r"cancer|chemo|heart (patient|disease|attack)|liver (disease|problem)|celiac|coeliac|thyroid|\bpcos\b|\bpcod\b|hypertension|high bp|blood pressure|"

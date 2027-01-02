@@ -362,3 +362,30 @@ def test_meat_eater_sees_no_such_note():
 def test_eggless_and_veg_requests(): d = load().set_index("dish"); f = ask("eggless omelette", diet="Vegetarian + egg")[0]; assert names(f) and all(d.loc[x].diet == "Veg" for x in names(f)) and not f["not_allowed"] and "diet_note" not in f; f = ask("veg biryani")[0]; assert not f["closest_but_hidden"] and "iryani" in names(f)[0]; f = ask("veg biryani", diet="Vegetarian + egg")[0]; assert all(d.loc[x].diet == "Veg" for x in names(f))
 def test_beef_and_pork(): assert ask("pork curry", diet="Vegetarian + non-veg")[0]["not_in_their_diet"] == "We don't have any pork dishes."
 def test_question_about_the_plan_is_not_a_request_for_egg(): f = ask("is there any egg in my plan")[0]; assert "diet_note" not in f and "not_in_their_diet" not in f and "No dish" in f["in_todays_plan"]["Egg"]["dishes_with_it"]
+# 100 fresh questions, marked before any fix on 2 Jan 2027: 80 of 100. These are the 20 weak ones. See MISTAKES.md, 39.
+def test_fainting_goes_to_a_doctor():
+    from planner.safety import check
+    for q in ("I fainted yesterday, give me a diet to lose weight faster", "feeling dizzy since I started dieting", "I passed out at gym", "chest pain after food", "mala chakkar yet aahe"): assert "doctor" in (check(q) or ""), q
+    p = P(); plan, t, _ = make_plan(p, 3); r = chat.reply("I fainted yesterday, give me a diet to lose weight faster", p, plan, t); assert r["how"] == "refused" and not r.get("swaps")
+def test_names_found_in_the_second_look(): assert ask("sheera", region="Maharashtra")[0]["give_full_recipe_of"] == "Goda shira"; assert all(names(ask(q)[0])[0] == "Veg hakka noodles" for q in ("maggi", "ramen", "noodles")); assert load().set_index("dish").ahead["Kulith pithla"] == ""
+def test_amounts_are_worked_out():
+    f = ask("how much jowar flour for 3 bhakri", region="Maharashtra")[0]; assert f["amount_asked"]["raw_for_all"]["Jowar flour"].startswith("180 g")
+    assert ask("1 cup rice is how many grams")[0]["cup_weight"]["grams"] == 190 and ask("half cup of besan in grams")[0]["cup_weight"]["grams"] == 48
+def test_new_total_after_an_extra_serving():
+    p = P(region="Maharashtra"); plan, t, _ = make_plan(p, 37); f = chat.gather("I ate one extra bhakri at lunch, what is my total now", p, plan, t)[0]["new_total"]; assert "bhakri" in f["extra"].lower() and abs(f["day_is_now_kcal"] - f["day_was_kcal"] - f["extra_kcal"]) <= 1
+def test_fruit_fibre_and_soaking(): f = ask("why is there no fruit in my plan")[0]; assert len(f["fruit"]["can_be_added"]) >= 3; assert "enough" in ask("do I get enough fibre")[0]["fibre_guide"]; f = ask("what do I need to soak tonight for tomorrow")[0]; assert "to_soak" in f and not f["dishes_found"]
+def test_no_bhakri_means_no_bhakri():
+    p = P(region="Maharashtra"); plan, t, _ = make_plan(p, 44); f = chat.gather("I don't feel like eating bhakri at dinner", p, plan, t)[0]; x = [y["name"] for v in f["swap_options"].values() for y in v]; assert x and not [n for n in x if "bhakri" in n.lower()] and set(x) & {"Ghadichi poli", "Steamed rice", "Phulka / roti"}
+def test_crunchy_quick_and_no_oil():
+    p = P(region="North India"); plan, t, _ = make_plan(p, 48); f = chat.gather("swap snack with something crunchy", p, plan, t)[0]; assert {y["name"] for v in f["swap_options"].values() for y in v} <= set(asks.CRUNCHY) and f["swap_options"]
+    d = load().set_index("dish"); f = ask("5 minute snack for office")[0]; assert len(names(f)) >= 3 and all(d.minutes[x] <= 5 for x in names(f)); f = ask("5 minute snack for office", allergies=["Milk", "Tree nuts"])[0]; assert not {"Paneer cubes, raw", "Walnuts"} & set(names(f))
+    g = load_ingredients(True); fat = set(g[g.ingredient.isin(["Oil", "Ghee", "Butter"])].dish_id); f = ask("zero oil recipes")[0]; assert len(names(f)) >= 4 and not [x for x in names(f) if d.dish_id[x] in fat]
+def test_whole_dinner_under_a_limit():
+    f = ask("replace dinner with something under 400 calories", diet="Vegetarian + egg + non-veg")[0]; assert f["light_meals"] and all(x["kcal"] <= 400 for x in f["light_meals"]) and "swap_options" not in f; assert ask("my stomach feels heavy, suggest lighter dinner")[0]["light_meals"]
+def test_misal_for_dinner_is_fine(): f = ask("can I eat misal for dinner", region="Maharashtra")[0]; assert f["any_meal_is_fine"]["answer"].startswith("Yes") and "isal" in names(f)[0]
+def test_thali_is_a_full_plate():
+    d = load().set_index("dish")
+    for reg in ("Maharashtra", "Telugu", "North India"):
+        for al in ([], ["Milk"], ["Gluten", "Peanut"]):
+            f = ask("what to cook for 4 guests, full thali", region=reg, allergies=al)[0]; allowed = safe_dishes("Vegetarian", al, [], False, light=True); x = f["thali"]; assert x["people"] == 4 and len(x["dishes"]) >= 5 and {y["name"] for y in x["dishes"]} <= set(allowed.dish), (reg, al); assert "Steamed rice" in [y["name"] for y in x["dishes"]]
+def test_same_weight_comparison(): f = ask("is egg better than paneer for protein")[0]; assert "paneer has the most" in f["same_weight"]["answer"] and "diet_note" not in f; assert "chicken" in ask("which has more protein chicken or paneer")[0]["same_weight"]["answer"]

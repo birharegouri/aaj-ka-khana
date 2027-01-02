@@ -23,6 +23,13 @@ NUT_FACTS = {"Peanuts": [520.1, 23.65, 17.27, 39.63, 10.38, 3.44, 54, 3.18, 197,
 ORDER = ["kcal", "protein_g", "carbs_g", "fat_g", "fibre_g", "iron_mg", "calcium_mg", "zinc_mg", "magnesium_mg", "folate_ug", "vitamin_c_mg"]
 
 
+THIRDS = [(.333, "⅓"), (.667, "⅔")]          # cups only. A third of an onion means little
+
+
+def _cups(x):
+    return min(STEPS + THIRDS, key=lambda s: abs(s[0] - x))
+
+
 def _near(x):
     return min(STEPS, key=lambda s: abs(s[0] - x))
 
@@ -46,11 +53,11 @@ def measure(food, grams):
         if tsp < .2:
             return "a pinch"
         if food in CUP and grams >= CUP[food] * .22:
-            x, word = _near(grams / CUP[food]); return f"{word} cup{'s' if x > 1 else ''}"
+            x, word = _cups(grams / CUP[food]); return f"{word} cup{'s' if x > 1 else ''}"
         x, word = _near(tsp / 3) if tsp >= 2.8 else _near(tsp)
         return f"{word} {'tablespoon' if tsp >= 2.8 else 'teaspoon'}{'s' if x > 1 else ''}"
     if food in CUP:
-        x, word = _near(grams / CUP[food]); return f"{word} cup{'s' if x > 1 else ''}"
+        x, word = _cups(grams / CUP[food]); return f"{word} cup{'s' if x > 1 else ''}"
     return ""
 
 

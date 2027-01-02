@@ -33,7 +33,7 @@ General AI chatbots can write a diet plan, but they can get portions, calories a
 | AI gives the real reason when a dish is hidden, 16 new questions | 90% | 14 of 16, missed the target |
 | A person marked the answer useful, first 50 of 200 | 90% | 40 of 50, missed the target |
 | An AI judge (Claude) marked the answer useful, 150 questions | 90% | 105 of 150 before the fixes. 145 of 150 after them, on the same questions, so this is too kind |
-| **The same judge, 100 fresh questions the app had never seen, marked before any fix** | 90% | **80 of 100, missed the target.** 0 wrong numbers, 0 allergy foods. This is the fair score |
+| **The same judge, 100 fresh questions the app had never seen, marked before any fix** | 90% | **80 of 100, missed the target.** 0 wrong numbers, 0 allergy foods. This is the fair score. The 20 were fixed after that, so a new set is needed to measure the fixes |
 | One AI answer (Claude Haiku 5.5) | Tracked | 2.2 seconds, 0.079 US cents |
 
 How to read these:

@@ -9,9 +9,9 @@ from .library import TAGS, _tags, load, load_ingredients
 # Another name for the same dish. A dict inside means it depends on the person's region.
 SAME = {"roti": "Phulka / roti", "chapati": "Phulka / roti", "chapathi": "Phulka / roti", "phulka": "Phulka / roti", "palak bhaji": "Palak patal bhaji", "palkachi bhaji": "Palak patal bhaji", "palakachi bhaji": "Palak patal bhaji",
         "kadhi": {"Maharashtra": "Takachi kadhi", "Telugu": "Majjiga pulusu", "North India": "Kadhi (without pakora)"}, "chicken curry": {"Maharashtra": "Kombdi rassa", "Telugu": "Kodi kura", "North India": "Chicken curry (home style)"},
-        "bhagar": "Varai bhagar", "punjabi saag": "Sarson ka saag", "saag": "Sarson ka saag", "chawal": "Steamed rice", "bhaat": "Steamed rice", "plain rice": "Steamed rice"}
+        "bhagar": "Varai bhagar", **{x: "Goda shira" for x in ("sheera", "shira", "sooji halwa", "suji halwa", "suji ka halwa", "sooji ka halwa", "rava sheera", "rava kesari")},  "punjabi saag": "Sarson ka saag", "saag": "Sarson ka saag", "chawal": "Steamed rice", "bhaat": "Steamed rice", "plain rice": "Steamed rice"}
 # We do not have it, but this one is really close.
-NEAR = {"bagara baingan": ["Gutti vankaya kura"], "tandoori chicken": ["Tawa chicken tikka", "Grilled chicken breast"], "dal fry": ["Dal tadka"]}
+NEAR = {"bagara baingan": ["Gutti vankaya kura"], "tandoori chicken": ["Tawa chicken tikka", "Grilled chicken breast"], "dal fry": ["Dal tadka"], **{x: ["Veg hakka noodles"] for x in ("maggi", "maggie", "ramen", "noodles?", "chow ?mein", "chowmein")}}
 # Two dishes that are eaten together and asked for in one name.
 PAIRS = {"varan bhaat": ("Varan", "Steamed rice"), "varan bhat": ("Varan", "Steamed rice"), "dal chawal": ("Dal tadka", "Steamed rice"), "dal rice": ("Dal tadka", "Steamed rice"), "dal bhaat": ("Varan", "Steamed rice"), "pithla bhakri": ("Pithla", "Jowar bhakri"), "pitla bhakri": ("Pithla", "Jowar bhakri"),
          "zunka bhakri": ("Zunka", "Jowar bhakri"), "rajma chawal": ("Rajma masala", "Steamed rice"), "rajma rice": ("Rajma masala", "Steamed rice"), "chole chawal": ("Chole", "Steamed rice"), "kadhi chawal": ("Kadhi (without pakora)", "Steamed rice"), "idli sambar": ("Idli", "Sambar"), "sambar idli": ("Idli", "Sambar"),
@@ -198,4 +198,80 @@ def amount_asked(message, allowed):
     name = {"roti": "Phulka / roti", "chapati": "Phulka / roti", "phulka": "Phulka / roti", "bhakri": "Jowar bhakri", "idli": "Idli", "dosa": "Plain dosa", "egg": "Boiled eggs", "paratha": "Aloo paratha"}[w]; r = allowed[allowed.dish == name]
     if r.empty or not (k := re.match(r"(\d+) ", r.portion.iat[0])) or not 1 <= n <= 10:
         return None
-    one = n / int(k[1]); return {"name": name, "pieces": n, "kcal": int(round(float(r.kcal.iat[0]) * one)), "protein_g": round(float(r.protein_g.iat[0]) * one, 1)}
+    one = n / int(k[1]); g = load_ingredients(); g = g[(g.dish_id == r.dish_id.iat[0]) & (g.grams >= 5)]
+    return {"raw_for_all": {x.ingredient: f"{x.grams * one:g} g" + (f" ({measure(x.ingredient, x.grams * one)})" if measure(x.ingredient, x.grams * one) else "") for x in g.itertuples()}, "name": name, "pieces": n, "kcal": int(round(float(r.kcal.iat[0]) * one)), "protein_g": round(float(r.protein_g.iat[0]) * one, 1)}
+
+
+# Added after 100 fresh questions were marked on 2 January 2027. See MISTAKES.md, number 39.
+CRUNCHY = ["Bhajka poha chivda", "Roasted chana", "Makhana, roasted", "Roasted peanuts", "Sukhi bhel", "Kothimbir vadi (shallow fried)", "Alu vadi"]
+DRY_SNACK = r"office|work|carry|travel|bag"
+FIBRE_PER_1000 = 15          # ICMR-NIN 2020: about 30 g for 2,000 kcal
+COMPARE = r"\b(better|healthier|good|more)\b.*\b(than|or)\b|\bvs\b|\bversus\b|\bcompare|which (has|is|one).*\bor\b"
+# protein in 100 g of the raw or dry food, worked out from our own ingredient numbers (Indian Food Composition Tables 2017)
+PROTEIN = {"egg": 13.3, "paneer": 18.9, "chicken": 21.8, "soya": 52, "tofu": 8.1, "curd": 3.3, "milk": 3.3, "rajma": 19.9, "peanut": 23.6, "almond": 18.6, "fish": 19.7, "mutton": 20.4, "moong": 23.9, "toor": 21.7}
+WEIGHED_DRY = {"soya": "dry soya chunks", "rajma": "dry rajma", "moong": "dry moong dal", "toor": "dry toor dal", "chicken": "raw chicken", "fish": "raw fish", "mutton": "raw mutton"}
+THALI = {"Maharashtra": (["Amti", "Varan", "Matki usal"], ["Bharli vangi", "Batata bhaji", "Bhendichi bhaji", "Kobi vatana bhaji"], ["Ghadichi poli", "Jowar bhakri"], ["Gajar koshimbir", "Kakdi koshimbir", "Kobichi pachadi"], ["Shrikhand", "Goda shira", "Tilgul ladoo", "Nachni ladoo"]),
+         "Telugu": (["Gongura pappu", "Tomato pappu", "Mudda pappu"], ["Gutti vankaya kura", "Bendakaya vepudu", "Aratikaya vepudu"], ["Jonna rotte", "Sajja rotte"], ["Tomato charu", "Perugu pachadi", "Kosambari"], ["Semiya payasam", "Pesara pappu payasam", "Boorelu"]),
+         "North India": (["Dal tadka", "Rajma masala", "Chana dal"], ["Aloo gobi", "Bhindi masala", "Lauki sabzi"], ["Phulka / roti", "Bajra roti"], ["Cucumber raita", "Pudina raita", "Green salad"], ["Gajar halwa", "Rice kheer", "Tilgul ladoo"])}
+
+
+def thali(message, allowed, region):
+    """A full plate for guests: dal, sabzi, roti, rice, a side and a sweet, with the raw amounts for all of them."""
+    if not re.search(r"\bthali\b|full (meal|menu)|\bmenu\b", message.lower()):
+        return None
+    m = re.search(r"\b(\d{1,2})\s*(?:guests?|people|persons?|members?)|for (\d{1,2})\b", message.lower()); n = min(20, int(m[1] or m[2])) if m else 1
+    pick = [next((r for name in names for r in allowed[allowed.dish == name].itertuples()), None) for names in THALI[region]]
+    near = allowed[allowed.region.isin([region, "All regions"])]; near = near.assign(own=near.region != region).sort_values("own", kind="stable").drop(columns="own"); types = ("Protein", "Vegetable", "Staple", "Salad", "Treat")          # an allergy can leave a gap, so the next dish of that kind is used
+    pick = [r if r is not None else next((x for x in near[(near.dish_type == k) & (near.diet == "Veg")].itertuples() if k != "Protein" or re.search("katori|bowl", x.portion)), None) for r, k in zip(pick, types)]; rice = next(allowed[allowed.dish == "Steamed rice"].itertuples(), None)
+    got = [r for r in (*pick[:3], rice, *pick[3:]) if r is not None]
+    times = lambda uses: re.sub(r"(\d+(?:\.\d+)?) g", lambda x: f"{float(x[1]) * n:g} g", uses)
+    return {"people": n, "dishes": [{"name": r.dish, "serving_for_one": r.portion, "raw_amount_for_everyone": times(r.uses), "kcal": int(round(r.kcal)), "protein_g": round(float(r.protein_g), 1)} for r in got],
+            "one_plate": {"kcal": int(round(sum(r.kcal for r in got))), "protein_g": round(float(sum(r.protein_g for r in got)), 1)}}
+
+
+def made_easy(message, allowed, region):
+    """Dishes for 'crunchy', 'a 5 minute snack' and 'no oil'. Empty when the message asks for none of them."""
+    low = message.lower(); d = allowed
+    if re.search(r"crunch|crisp", low):
+        return _rows(d, CRUNCHY).head(5)
+    m = re.search(r"\b(\d{1,2}) ?(?:-| )?min", low)
+    if m and re.search(r"snack", low):
+        d = d[(d.minutes <= int(m[1])) & d.dish_type.isin(["Snack", "Fruit"]) & (d.ahead == "")]; d = d[~d.dish.str.contains("curd|drink|java", case=False)] if re.search(DRY_SNACK, low) else d; return d.assign(s=(d.dish_type == "Snack") * 5 + d.protein_g).sort_values("s", ascending=False, kind="stable").drop(columns="s").head(5)
+    if re.search(r"\b(zero|no|without|0) (any )?(oil|ghee)\b", low) and not re.search(r"\b(fry|fried|make|bhaji|sabzi|dal|curry|paratha|dosa)\b", low):
+        g = load_ingredients(True); fat = set(g[g.ingredient.isin(["Oil", "Ghee", "Butter"])].dish_id); d = d[~d.dish_id.isin(fat) & ~d.dish_type.isin(["Treat", "Fruit", "Drink", "Chutney"]) & (d.kcal >= 60)]
+        d = d.assign(s=(d.region == region) * 3 + d.region.isin(["All regions"]) * 1 + d.protein_g / 6).sort_values("s", ascending=False, kind="stable").drop(columns="s"); order = ["One-pot", "Protein", "Snack", "Salad", "Staple"]; d = d[d.dish_type.isin(order)].groupby("dish_type", sort=False).head(2); return d.assign(o=d.dish_type.map(order.index)).sort_values("o", kind="stable").drop(columns="o").head(6)
+    return allowed.head(0)
+
+
+def compared(message):
+    return [k for k in PROTEIN if re.search(rf"\b{k}", message.lower())]
+
+
+def same_weight(message):
+    """'Is egg better than paneer for protein': both foods for the same 100 g, so a big plate does not win."""
+    low = message.lower()
+    both = [(m.start(), k) for k in PROTEIN if (m := re.search(rf"\b{k}", low))]
+    if len(both) < 2 or not re.search(COMPARE, low) or not re.search(r"protein|better|healthier|vs|versus|compare", low):
+        return None
+    x = {WEIGHED_DRY.get(k, k): PROTEIN[k] for _, k in sorted(both)[:3]}; top = max(x, key=x.get)
+    return {"protein_g_in_100_g": x, "answer": f"For the same weight, {top} has the most protein. In 100 g: " + ", ".join(f"{k} {v:g} g protein" for k, v in x.items()) + "."}
+
+
+def cup_weight(message):
+    """'1 cup rice is how many grams'."""
+    from .home import CUP
+    low = message.lower(); m = re.search(r"(\d+(?:\.\d+)?|half|one|a|quarter)\s*cups?\s+(?:of\s+)?([a-z]+(?: [a-z]+)?)", low)
+    if not m or not re.search(r"gram|\bgms?\b|\bg\b|weigh|how much", low): return None
+    n = {"half": .5, "one": 1, "a": 1, "quarter": .25}.get(m[1]) or float(m[1]); word = m[2].split()[0]
+    food = next((f for f in CUP if word in f.lower()), None)
+    return {"food": food, "cups": n, "grams": int(round(CUP[food] * n)), "note": "A cup here is 240 ml, filled level, and not cooked."} if food else None
+
+
+def soaking(plan):
+    """Which dishes of the plan on the page need work the night before."""
+    need = {}
+    for r in plan.itertuples():
+        if r.ahead:
+            g = load_ingredients(); g = g[(g.dish_id == r.dish_id) & g.ingredient.str.contains(r"dal\b|whole|rajma|chana|bean|matki|moong|urad|masoor|rice$|sabudana|horse gram|millet|peas, dry|lobia|chickpea", case=False, regex=True) & ~g.ingredient.str.contains("flour")]
+            need[r.dish] = f"{r.ahead}: " + (" and ".join(f"{x.grams * r.qty:g} g {x.ingredient.lower()}" for x in g.itertuples()) or "see the steps")
+    return {"note": "Only the plan on the page is known. If they will cook this same plan tomorrow, this is what to do tonight.", "do_tonight": need or "No dish in this plan needs soaking, sprouting or fermenting."}
