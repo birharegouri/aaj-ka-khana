@@ -22,7 +22,7 @@ def items(d): return [{"id": x["id"], "meal": m["meal"], "qty": x["qty"]} for m 
 
 
 def test_page_and_files_open(web):
-    for f in ("/", "/app.js", "/style.css", "/veg.svg", "/hind-latin-700-normal.woff2", "/hind-devanagari-700-normal.woff2", "/hind-guntur-telugu-700-normal.woff2"): assert web.get(f).status_code == 200, f
+    for f in ("/", "/app.js", "/style.css", "/veg.svg", "/theme.js", "/start.js", "/anek-latin.woff2", "/anek-devanagari.woff2", "/anek-telugu.woff2"): assert web.get(f).status_code == 200, f
     assert "frame-ancestors 'none'" in web.get("/").headers["content-security-policy"]
 
 
@@ -95,8 +95,14 @@ def test_servings_read_naturally():
     s = planning.serving; assert [s(1, "1 katori"), s(2, "1 katori"), s(2, "1 bowl"), s(2, "2 medium"), s(2, "1 to 2 slices"), s(2, "4 egg whites")] == ["1 katori", "2 katori", "2 bowls", "4 medium", "2 x 1 to 2 slices", "8 egg whites"]
 
 
-def test_the_ready_made_example_is_what_the_page_asks_for(web, monkeypatch):
-    assert f"seed = {server.EXAMPLE.seed}," in (server.ROOT / "web" / "app.js").read_text()
+def test_the_first_visit_needs_no_server_call(monkeypatch):
+    """The first day is a ready file. It must be the same day the planner makes now, with the same lists and test results."""
+    import make_start
+    assert (server.ROOT / "web" / "start.js").read_text(encoding="utf-8") == make_start.text(), "run python make_start.py"
+    page = (server.ROOT / "web" / "app.js").read_text(encoding="utf-8"); assert "/api/options" not in page and "/api/tests" not in page
+
+
+def test_the_ready_made_example_is_not_worked_out_again(web, monkeypatch):
     server.example(); monkeypatch.setattr(planning, "make_plan", lambda *a: pytest.fail("the example was worked out again"))
     assert plan(web, seed=server.EXAMPLE.seed).json()["meals"]
 

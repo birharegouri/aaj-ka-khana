@@ -90,9 +90,10 @@ The app works without an AI key, in basic mode. To turn on AI answers, set `ANTH
 ## The website
 
 - `server.py` is a small FastAPI server. It checks every request, looks up each dish again in the person's safe list, and saves no personal details.
-- `web/` is the page: plain HTML, CSS and JavaScript, with no framework.
+- `web/` is the page: plain HTML, CSS and JavaScript, with no framework. Details stay in the visitor's own browser, and nothing changes until they press Save.
+- `web/start.js` holds the ready-made first day, so a first visit needs no planner call and no AI call. Run `python make_start.py` after a change to the dishes, the planner or the test results. A test fails if it is out of date.
 - Limits: 20 questions per hour for each visitor, and 300 AI answers per day in total. After that, answers come straight from the library.
-- Meal names appear in Marathi, Telugu or Hindi. Typeface: Hind by Indian Type Foundry, under the SIL Open Font License.
+- Meal names appear in English, or also in Marathi, Hindi or Telugu. Typeface: Anek by Ek Type, under the SIL Open Font License.
 
 ## Data
 

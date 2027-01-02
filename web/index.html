@@ -5,19 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aaj Ka Khana: a day of home food for your weight</title>
 <meta name="description" content="Plan one day of Maharashtrian, Telugu or North Indian home food that fits your calories, protein and allergies.">
+<meta name="theme-color" content="#0c3b26">
 <link rel="icon" href="veg.svg" type="image/svg+xml">
-<link rel="preload" href="hind-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#day">Skip to the plan</a>
-<div class="page">
 
-<div class="details"><div id="rail">
-  <p class="brand">Aaj Ka Khana</p>
-  <p class="intro">One day of home food that fits your weight, your region and your allergies.</p>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/">Aaj Ka Khana</a>
+  <nav aria-label="Main"><a href="#ask" id="to-ask">Ask</a><a href="#contact">Get in touch</a><button id="theme" type="button"></button></nav>
+</div></header>
 
+<div class="wrap page">
+
+<aside id="details" aria-labelledby="details-title">
+  <button id="peek" type="button" aria-expanded="false" aria-controls="form"><span><b>Your details</b><small id="peek-text"></small></span><span id="peek-word">Change</span></button>
   <form id="form" novalidate autocomplete="off">
+    <div class="fields" id="fields">
+    <h2 id="details-title">Your details</h2>
+
     <fieldset class="pick two"><legend>Sex</legend>
       <label><input type="radio" name="sex" value="Female" checked><span>Female</span></label>
       <label><input type="radio" name="sex" value="Male"><span>Male</span></label>
@@ -49,13 +58,6 @@
       <label><input type="radio" name="region" value="North India"><span>North India</span></label>
     </fieldset>
 
-    <fieldset class="pick two four"><legend>Language for meal names</legend>
-      <label><input type="radio" name="lang" value="en" checked><span>English only</span></label>
-      <label><input type="radio" name="lang" value="mr"><span lang="mr">मराठी</span></label>
-      <label><input type="radio" name="lang" value="hi"><span lang="hi">हिन्दी</span></label>
-      <label><input type="radio" name="lang" value="te"><span lang="te">తెలుగు</span></label>
-    </fieldset>
-
     <fieldset class="pick list"><legend>What do you eat?</legend>
       <label><input type="radio" name="diet" value="Vegetarian" checked><span>Veg only</span></label>
       <label><input type="radio" name="diet" value="Vegetarian + egg"><span>Veg + egg</span></label>
@@ -63,7 +65,7 @@
       <label><input type="radio" name="diet" value="Vegetarian + egg + non-veg"><span>Veg + egg + non-veg</span></label>
     </fieldset>
 
-    <fieldset class="ticks"><legend>Allergies</legend><div id="allergies"></div></fieldset>
+    <fieldset class="chips"><legend>Allergies</legend><div id="allergies"></div></fieldset>
 
     <div class="field"><label for="avoid">Other foods to leave out</label>
       <input id="avoid" list="foods" placeholder="Type a food, like brinjal"><datalist id="foods"></datalist>
@@ -72,50 +74,67 @@
     </div>
     <label class="tick"><input type="checkbox" name="no_onion_garlic"> No onion and garlic</label>
 
-    <fieldset class="ticks one"><legend>Do any of these apply to you?</legend><div id="conditions"></div></fieldset>
-    <button class="main" type="submit">Show my day</button>
+    <fieldset class="ticks"><legend>Do any of these apply to you?</legend><div id="conditions"></div></fieldset>
+
+    <fieldset class="pick two four"><legend>Language for meal names</legend>
+      <label><input type="radio" name="lang" value="en" checked><span>English only</span></label>
+      <label><input type="radio" name="lang" value="mr"><span lang="mr">मराठी</span></label>
+      <label><input type="radio" name="lang" value="hi"><span lang="hi">हिन्दी</span></label>
+      <label><input type="radio" name="lang" value="te"><span lang="te">తెలుగు</span></label>
+    </fieldset>
+    <p class="small">Your details are kept only in this browser, so they are here when you come back. <button type="button" class="link" id="clear">Clear my details</button></p>
+    </div>
+
+    <div class="save"><p id="save-say" role="status"></p><button class="main" id="save" type="submit">Save and update my day</button></div>
   </form>
-</div></div>
+</aside>
 
 <main id="day" tabindex="-1">
-  <div class="top">
-    <h1 id="title">An example day</h1>
-    <nav aria-label="On this page"><a href="#ask" id="to-ask">Ask a question</a><a href="#tests">How it is tested</a></nav>
-  </div>
-  <p id="lead" class="lead">Working out the meals&hellip;</p>
+  <h1 id="title">An example day</h1>
+  <p id="lead" class="lead"></p>
   <div id="notes" role="status"></div>
   <noscript><p>This planner needs JavaScript.</p></noscript>
 
+  <div id="working" role="status"></div>
   <div id="plan" hidden>
+    <dl id="totals"></dl>
     <div id="meals"></div>
     <div class="actions"><button id="other" type="button">Show a different day</button><button id="print" type="button">Print this day</button></div>
 
-    <section aria-labelledby="micro-title" class="micro">
+    <section aria-labelledby="ask" class="card ask">
+      <h2 id="ask">Ask about your food</h2>
+      <p>Ask about a recipe or a dish, or ask for a change. Nothing in your day changes until you say yes.</p>
+      <form id="ask-form" novalidate><label class="hide" for="q">Your question</label><input id="q" maxlength="500" autocomplete="off" placeholder="What can I eat instead of dal?" aria-describedby="q-say"><button type="submit" id="ask-go">Ask</button></form>
+      <p id="q-say" role="status"></p>
+      <div id="answers" aria-live="polite"></div>
+      <p class="small">Your question and your plan are sent to an AI service, and every number in its answer is checked against our dish list. Please don't type health or personal details.</p>
+    </section>
+
+    <section aria-labelledby="micro-title" class="card micro">
       <h2 id="micro-title">What the whole day gives you</h2>
       <table><thead><tr><th scope="col">Nutrient</th><th scope="col" class="n">This day</th><th scope="col" class="n">Daily goal</th><th scope="col">Result</th></tr></thead><tbody id="nutrients"></tbody></table>
       <p class="small">Vitamins A, B12 and D are not tracked yet. Cooking lowers vitamin C and folate, so the real values are lower.</p>
       <p class="small" id="fibre-note" hidden>Fibre is well above the goal, because the day has whole grains, dals and vegetables. If you are not used to it, increase it slowly and drink enough water.</p>
     </section>
-
-    <section aria-labelledby="ask" class="ask">
-      <h2 id="ask">Ask about the food</h2>
-      <p>Ask for a recipe or what is in a dish. You can also change your day, such as “make my dinner lighter” or “remove paneer”. It asks you before it changes anything.</p>
-      <form id="ask-form"><label class="hide" for="q">Your question</label><input id="q" maxlength="500" autocomplete="off" placeholder="What can I eat instead of the dal at dinner?"><button type="submit">Ask</button></form>
-      <div id="answers" aria-live="polite"></div>
-      <p class="small" id="ask-how"></p>
-    </section>
   </div>
 
-  <section aria-labelledby="tests" class="tests">
-    <h2 id="tests">How it is tested</h2>
+  <details class="card tests" id="tests">
+    <summary><h2>How this app is tested</h2></summary>
     <p>A second program checks every plan. It reads the ingredient names and never looks at the allergen tags.</p>
     <table><thead><tr><th scope="col">Test</th><th scope="col">Target</th><th scope="col">Result</th></tr></thead><tbody id="test-rows"></tbody></table>
     <p class="small" id="test-date"></p>
-  </section>
-
-  <footer class="small"><p>For healthy adults only. This is not medical advice. Allergen tags cover the listed ingredients, not kitchen contact or packet masalas, so always check labels. Your details are used to make the plan and are not saved.</p></footer>
+  </details>
 </main>
 </div>
+
+<footer><div class="wrap">
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Get in touch</h2>
+    <p>Aaj Ka Khana is made by Gouri Birhare. Tell me what worked for you and what did not.</p>
+    <p class="ways"><a href="https://www.linkedin.com/in/gouribirhare/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:birharegouri@gmail.com?subject=Aaj%20Ka%20Khana">birharegouri@gmail.com</a></p>
+  </section>
+  <p class="small">For healthy adults only. This is not medical advice. Allergen tags cover the listed ingredients, not kitchen contact or packet masalas, so always check labels. The server uses your details to make the plan and does not store them.</p>
+</div></footer>
 <script src="app.js" type="module"></script>
 </body>
 </html>

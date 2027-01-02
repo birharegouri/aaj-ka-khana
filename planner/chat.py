@@ -38,7 +38,7 @@ What to write:
 - Ideas: start with one friendly line, such as "Here are a few light dinners. Pick what you feel like." Then give 3 to 5 different dishes, each with its serving, calories and protein. Use the time if they want something quick. If light_meals is there, give those, because they are whole meals. Never offer one dal or one sabzi as a full dinner.
 - "What should I cook": use today's plan for that meal first.
 - A swap: start with what is in the plan now, then give only the dishes in swap_options. If whole_meal_ideas, fasting_dishes or quick_ideas is there, give 2 or 3 of those before the swap_options. If one has day_would_be_kcal, say what the day becomes. If the meal does not have the kind of dish they named, say what it has and give options for its main dish. If swap_options is empty, say nothing else fits that day. Do not explain how to change the plan, because buttons appear under your answer.
-- Finished answers, to be given first and in the same words: same_weight, cup_weight (say nothing about calories), no_oil_answer, new_total, any_meal_is_fine, fibre_guide (only if they ask about fibre), to_soak, fruit.
+- Finished answers, to be given first and in the same words: plate_total, same_weight, cup_weight (say nothing about calories), no_oil_answer, new_total, any_meal_is_fine, fibre_guide (only if they ask about fibre), to_soak, fruit.
 - If light_meals is there for a swap, say each one replaces the whole meal, and give its total. If swap_options is there too, add them after that, as a change of one dish.
 - thali: give every dish in it with the serving for one and raw_amount_for_everyone, then the total of one plate.
 - amount_asked with raw_for_all: give that raw amount first.
@@ -280,7 +280,9 @@ def _gather(message, p, plan, t, ate=None):
         facts["use_instead"] = x
     if w := asks.water(message, [f["name"] for f in facts["dishes_found"][:2]]):
         facts["water_needed"] = w
-    if a := asks.amount_asked(message, allowed):
+    if x := asks.plate_total(message, allowed, p.region):
+        facts["plate_total"] = x; facts["dishes_found"] = []; facts["asked_for"] = []
+    elif a := asks.amount_asked(message, allowed):
         facts["amount_asked"] = a
         facts["dishes_found"] = facts["dishes_found"][:1]
         if a["name"] not in [f["name"] for f in facts["dishes_found"][:1]]:
@@ -595,7 +597,7 @@ def plain_answer(facts):
         out.append(f"**{a}:** " + (x["dishes_with_it"] if isinstance(x["dishes_with_it"], str) else "in " + ", ".join(x["dishes_with_it"]) + ".") + (f" These have hing, which often has wheat mixed in: {', '.join(x['has_hing_which_often_has_wheat_mixed_in'])}." if "has_hing_which_often_has_wheat_mixed_in" in x else ""))
     if x := facts.get("shopping_list"):
         out.append("**To buy for today:** " + ", ".join(x["buy"]) + (f". A little of: {', '.join(x['a_little_of'])}." if x["a_little_of"] else "."))
-    for k in ("same_weight", "any_meal_is_fine"):
+    for k in ("plate_total", "same_weight", "any_meal_is_fine"):
         if x := facts.get(k): out.append(x["answer"])
     for k in ("no_oil_answer", "fibre_guide"):
         if facts.get(k): out.append(facts[k])

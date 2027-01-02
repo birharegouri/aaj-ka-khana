@@ -202,6 +202,39 @@ def amount_asked(message, allowed):
     return {"raw_for_all": {x.ingredient: f"{x.grams * one:g} g" + (f" ({measure(x.ingredient, x.grams * one)})" if measure(x.ingredient, x.grams * one) else "") for x in g.itertuples()}, "name": name, "pieces": n, "kcal": int(round(float(r.kcal.iat[0]) * one)), "protein_g": round(float(r.protein_g.iat[0]) * one, 1)}
 
 
+# Plain food people name without saying which dish. Each region has its own plain dal.
+PLAIN = {r"dal|daal|dhal|varan|pappu": {"Maharashtra": "Varan", "Telugu": "Mudda pappu", "North India": "Dal tadka"}, r"sambar": "Sambar", r"rice|chawal|bhaat|bhat|annam": "Steamed rice", r"curd|dahi|perugu": "Plain curd", r"buttermilk|chaas|taak": "Buttermilk (chaas)", r"salad": "Green salad", r"milk": "Milk (cow)"}
+HOW_MANY = {"a": 1, "an": 1, "one": 1, "ek": 1, "two": 2, "do": 2, "don": 2, "three": 3, "teen": 3, "tin": 3, "four": 4, "char": 4, "five": 5, "half": .5, "½": .5}
+MANY = r"(\d{1,2}(?:\.5)?|" + "|".join(HOW_MANY) + ")"
+
+
+def plate_total(message, allowed, region):
+    """'2 roti and 1 katori dal is how many calories': every food on the plate, then the sum. None when a food on the plate is not known, so no total is ever short."""
+    low = message.lower()
+    if not re.search(r"calor|kcal|protein|total|kitn|kiti|how much|how many", low):
+        return None
+    got, rest = [], low
+    if m := re.search(rf"\b{MANY}\s+(?:small |medium |large )?(rotis?|chapatis?|phulkas?|bhakris?|idlis?|dosas?|eggs?|parathas?)\b", low):
+        n = HOW_MANY.get(m[1]) or float(m[1]); a = amount_asked(f"{int(n)} {m[2]}", allowed) if n == int(n) else None
+        if not a:
+            return None
+        got.append({"food": f"{a['pieces']} {a['name'].split(' / ')[-1].lower()}", "kcal": a["kcal"], "protein_g": a["protein_g"]}); rest = rest.replace(m[0], " ")
+    for words, name in PLAIN.items():
+        m = re.search(rf"\b(?:{MANY}\s+)?(?:(?:small|medium|large|full)\s+)?(?:(?:katoris?|bowls?|cups?|plates?|glass(?:es)?|servings?)\s+(?:of\s+)?)?(?:plain |steamed |white )?(?:{words})\b", rest)
+        if not m:
+            continue
+        name = name[region] if isinstance(name, dict) else name; r = allowed[allowed.dish == name]; n = (HOW_MANY.get(m[1]) or float(m[1])) if m[1] else 1
+        if r.empty or not 0 < n <= 6:
+            return None
+        r = r.iloc[0]; much = r.portion if n == 1 else f"{n:g} x {r.portion}"; got.append({"food": f"{much} {name.lower()} ({r.uses} in each)" if n != 1 else f"{much} {name.lower()} ({r.uses})", "kcal": int(round(float(r.kcal) * n)), "protein_g": round(float(r.protein_g) * n, 1)}); rest = rest.replace(m[0], " ")
+    from .search import names_food
+    if len(got) < 2 or names_food(re.sub(r"[^a-z ]|\b(and|with|plus|aur|ani|calories?|kcal|protein|total|how|many|much|is|are|in|of|have|has|had|ate|eat|i|if|the|what|lunch|dinner|breakfast|my|for|katori|plate|bowl|kitni|kitna|kiti|hoti|hai|ahe)\b", " ", rest)):
+        return None
+    kcal, protein = sum(x["kcal"] for x in got), round(sum(x["protein_g"] for x in got), 1)
+    return {"foods": got, "total_kcal": kcal, "total_protein_g": protein,
+            "answer": f"About {kcal} kcal and {protein:g} g protein in all. " + "; ".join(f"{x['food']}: {x['kcal']} kcal, {x['protein_g']:g} g protein" for x in got) + ". A bigger serving or more ghee will add to this."}
+
+
 # Added after 100 fresh questions were marked on 2 January 2027. See MISTAKES.md, number 39.
 CRUNCHY = ["Bhajka poha chivda", "Roasted chana", "Makhana, roasted", "Roasted peanuts", "Sukhi bhel", "Kothimbir vadi (shallow fried)", "Alu vadi"]
 DRY_SNACK = r"office|work|carry|travel|bag"

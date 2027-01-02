@@ -525,3 +525,15 @@ def test_find_on_the_server():
     c = TestClient(server.app); who = server.EXAMPLE.person.model_dump(); day = c.post("/api/plan", json={"person": who, "seed": 4}).json(); items = [{"id": d["id"], "meal": m["meal"], "qty": d["qty"]} for m in day["meals"] for d in m["dishes"]]
     r = c.post("/api/find", json={"person": who, "items": items, "row": 0, "q": "misal"}).json(); o = r["dishes"][0]; items[0] = {"id": o["id"], "meal": "Breakfast", "qty": o["qty"]}; fresh = c.post("/api/day", json={"person": who, "items": items}).json(); assert round(fresh["totals"]["kcal"]) == o["day_kcal"]
     assert c.post("/api/find", json={"person": who, "items": items, "row": 24, "q": "misal"}).status_code == 422 and c.post("/api/find", json={"person": who, "items": items, "row": 0, "q": "x" * 61}).status_code == 422
+
+
+@pytest.mark.parametrize("region, dal", [("Maharashtra", "varan"), ("Telugu", "mudda pappu"), ("North India", "dal tadka")])
+def test_a_plate_is_added_up(region, dal):
+    p = P(region=region); plan, t, _ = make_plan(p, 1); d = safe_dishes(p.diet, p.allergies, p.avoid, p.no_onion_garlic, light=p.light)
+    x = asks.plate_total("2 roti and 1 katori dal is how many calories", d, region); assert x["total_kcal"] == sum(f["kcal"] for f in x["foods"]) and dal in x["answer"] and "2 roti: 160 kcal" in x["answer"]
+    assert str(x["total_kcal"]) in chat.reply("2 roti and 1 katori dal is how many calories", p, plan, t)["text"]
+
+
+@pytest.mark.parametrize("q", ["how many calories in 2 roti and bhindi", "2 roti how many calories", "dal and rice recipe", "2 eggs and 2 roti calories"])
+def test_no_total_when_a_food_is_missing(q):
+    p = P(); assert asks.plate_total(q, safe_dishes(p.diet, [], [], False, light=p.light), p.region) is None
