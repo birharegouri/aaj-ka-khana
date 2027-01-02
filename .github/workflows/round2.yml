@@ -1,0 +1,24 @@
+name: answers-to-mark
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r requirements.txt
+      - run: python evals/run_round2.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Save the results on their own branch
+        run: |
+          git config user.name "ai-evals"
+          git config user.email "actions@github.com"
+          git checkout -B round2-answers
+          git add -f evals/round2_answers.json
+          git commit -m "Answers for people to mark"
+          git push -f origin round2-answers
