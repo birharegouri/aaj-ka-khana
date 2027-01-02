@@ -228,3 +228,8 @@ def test_app_asks_about_yesterday_and_uses_the_reply():
         assert chat.reply("don't remember", p, plan, t, None, h)["facts"]["swap_options"] and "ate_yesterday" not in chat.reply("how much protein in poha?", p, plan, t, None, h)["facts"]
 def test_no_question_when_the_food_is_named(day): p, plan, t = day; r = chat.reply("I had bhindi yesterday, what should I have for lunch", p, plan, t); assert r["how"] == "plain" and not [x for x in r["facts"]["dishes_found"] if "Okra" in x["ingredients"]] and chat.reply("what did I eat yesterday", p, plan, t)["how"] == "asked" and chat.reply("replace lunch dal", p, plan, t)["how"] == "plain"
 def test_reply_about_yesterday_still_passes_safety(day): p, plan, t = day; q = "I had the same dinner yesterday, change it"; h = [("user", q), ("assistant", chat.reply(q, p, plan, t)["text"])]; assert chat.reply("I am pregnant and had dal", p, plan, t, None, h)["how"] == "refused"
+
+# second run of the 200 questions, 2 Jan 2027: the checker threw away correct answers that used the new day totals
+def test_checker_knows_the_new_calorie_numbers():
+    f, p, plan, t = ask("how many bhakri can I eat in lunch"); m = f["how_much_more"]; n = next(iter(m["kcal_of_day_with_one_more_serving"].values())); assert not chat.wrong_numbers(f"Your day has {m['day_has_kcal']} kcal and becomes {n} kcal. The target is {t['kcal']} kcal.", f) and chat.wrong_numbers("Your day becomes 9876 kcal.", f)
+    f, *_ = ask("can I make aloo paratha without much oil"); assert not chat.wrong_numbers(f"Without ghee it is {f['with_no_oil_or_ghee_kcal']['Aloo paratha']} kcal.", f); f, p, plan, t = ask("why is my calorie target this much"); assert not chat.wrong_numbers(f"You burn about {t['maintain']} kcal a day.", f)

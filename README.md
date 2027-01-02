@@ -36,7 +36,7 @@ General AI chatbots can write a diet plan, but they can get portions, calories a
 
 How to read these:
 
-- The AI scores are from 1 January 2027, before the changes in rows 8 to 19 of the mistake log.
+- The AI scores are from 1 January 2027, before the changes in rows 8 to 20 of the mistake log.
 - A plain AI prompt also had no allergens and correct calories in 30 of 30 plans, so we do not claim to be better there. What this app adds: numbers that come from a library, a stop for medical and crash diet requests, and real recipes by region.
 - What went wrong and how it was fixed: see [MISTAKES.md](MISTAKES.md).
 - Allergens are checked by a separate program (`evals/allergen_truth.py`) that reads ingredient names and never looks at the allergen tags.

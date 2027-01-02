@@ -154,7 +154,7 @@ def gather(message, p, plan, t, ate=None):
     if re.search(r"how (many|much)|can i (eat|have|take)", low) and plan is not None and len(facts["dishes_found"]):
         day = float((plan.kcal * plan.qty).sum())
         facts["how_much_more"] = {"planned_for_today": {x: serving(int(q), por) for x, q, por in zip(plan.dish, plan.qty, plan.portion)}, "day_has_kcal": _tidy(round(day)), "day_target_kcal": t["kcal"], "kcal_left_after_todays_plan": max(0, _tidy(round(t["kcal"] - day))),
-                                  "day_with_one_more_serving": {f["name"]: _tidy(round(day + f["kcal"])) for f in facts["dishes_found"][:4]}}
+                                  "kcal_of_day_with_one_more_serving": {f["name"]: _tidy(round(day + f["kcal"])) for f in facts["dishes_found"][:4]}}
     if re.search(r"(less|without|no|reduce|low|little|much|cut).{0,15}(oil|ghee|butter|calorie|fat)", low):
         src = load(p.light).set_index("dish_id")
         facts["with_no_oil_or_ghee_kcal"] = {f["name"]: k for f, r in zip(facts["dishes_found"][:3], [*named.itertuples(), *found.itertuples()]) if (k := without_fat(r)) is not None and r.dish == f["name"]}
@@ -261,13 +261,17 @@ def wanted(message):
     return x[1] if x and food_words(x[1]) else ""
 
 
-def _collect(o, key, out):
+def _collect(o, key, out, under=False):
+    """All values of one nutrient. 'day_has_kcal' counts as kcal, and so does everything inside 'with_no_oil_or_ghee_kcal'."""
     if isinstance(o, dict):
         for k, v in o.items():
-            out.append(float(v)) if k == key and isinstance(v, (int, float)) else _collect(v, key, out)
+            hit = under or k == key or (key == "kcal" and "kcal" in k)
+            out.append(float(v)) if hit and isinstance(v, (int, float)) else _collect(v, key, out, hit and k != key)
+    elif isinstance(o, str) and key == "kcal":
+        out.extend(float(x) for x in re.findall(r"(\d+(?:\.\d+)?) kcal", o))
     elif isinstance(o, list):
         for v in o:
-            _collect(v, key, out)
+            _collect(v, key, out, under)
 
 
 def _same(n, values):
@@ -340,7 +344,7 @@ def reply(message, p, plan, t, client=None, history=()):
     rejected, good, used, start = [], None, {"input": 0, "output": 0}, time.time()
     for how in ("ai", "ai_retry"):
         try:
-            r = client.messages.create(model=MODEL, max_tokens=2000, system=SYSTEM, messages=msgs)
+            r = client.messages.create(model=MODEL, max_tokens=4000, system=SYSTEM, messages=msgs)
             text = "".join(b.text for b in r.content if b.type == "text").strip()
             if getattr(r, "usage", None):
                 used["input"] += r.usage.input_tokens; used["output"] += r.usage.output_tokens

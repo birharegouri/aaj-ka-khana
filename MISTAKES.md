@@ -30,6 +30,7 @@ The 200 new questions were used once without AI before numbers 11 and 12 were fi
 | 17 | No pizza, sandwich or pasta | Gouri, Set 1 | Regional dishes only | 34 western and quick dishes. They answer questions but do not enter a regional plan by themselves | Live in search |
 | 18 | Kanda poha refused for a peanut allergy, though peanuts are only a garnish | Gouri, Set 1 | A dish was either allowed or hidden | The recipe is offered without the nut, with new numbers, only when the nut is a small garnish and no spice mix may hide it | Checked on all dishes by the separate allergen program |
 | 19 | "I had the same sabzi yesterday": the app said it does not know yesterday's meals, and stopped there | Gouri, Set 1 | Nothing personal is saved, and the app never asked | It now asks what you ate, uses the reply in that chat only, and leaves that food out of the options | Works in tests. To be marked again |
+| 20 | 8 correct answers were thrown away and replaced by a plain list | Reading the log of the second run of 200 questions | New numbers, such as calories without ghee, were not known to the checker. One long answer also hit the length limit | Checker updated and the limit raised | 0 false alarms when the same answers are replayed. 158 of 178 planted wrong numbers are caught |
 
 **Known limit:** we planted 145 wrong numbers in the saved answers, and the checker caught 127. It misses a wrong number when another dish in the facts has that same number.
 

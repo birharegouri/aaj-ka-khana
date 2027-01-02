@@ -28,7 +28,9 @@ def run(client, questions=None):
 if __name__ == "__main__":
     if not os.environ.get("ANTHROPIC_API_KEY"): raise SystemExit("Set ANTHROPIC_API_KEY first.")
     import anthropic
-    out = run(anthropic.Anthropic(timeout=60, max_retries=4)); bad = [x for x in out if x["error"]]
+    only = {int(x) for x in os.environ.get("ONLY", "").replace(",", " ").split()}          # a few question numbers, to check a small fix cheaply
+    some = [c for c in json.loads((HERE / "round2.json").read_text(encoding="utf-8")) if c["no"] in only] or None
+    out = run(anthropic.Anthropic(timeout=90, max_retries=4), some); bad = [x for x in out if x["error"]]
     (HERE / "round2_answers.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"{len(out)} answers, {len(bad)} failed calls, {sum(bool(x['wrong_numbers']) for x in out)} with a wrong number, replaced by code {sum(x['how'] == 'ai_rejected' for x in out)}")
     if bad: raise SystemExit("Some AI calls failed. Check the key and credit, then run again.")
