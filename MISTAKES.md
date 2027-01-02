@@ -55,7 +55,9 @@ The 200 new questions were used once without AI before numbers 11 and 12 were fi
 | 36 | Kids who hate dal were offered four other dals. A boring breakfast got toast and a dish from the same day's lunch | Same | Too few choices fit the day's oil limit | Whole meal ideas, and oil may go up to 4 g over in a swap, which the page shows | Tests added |
 | 37 | Curd rice without milk was replaced by plain rice | Same | Any rice counted as close | Only flavoured rice dishes | Tests added |
 
-"Checked by tests" means the AI now gets the right facts. The new AI answers have not been made or read yet.
+"Checked by tests" means the AI gets the right facts.
+
+**Third run (2 January 2027):** the same 200 questions were asked again, and Claude read all 200 answers: 192 good on the first try, 8 bad. The 8 are in rows 32 to 37. They were repaired and asked again, and all 8 were then good. Cost: about 23 US cents. This score is too kind, because the app was fixed using these same questions. A fair score needs new ones.
 
 **Still open:** many recipe steps are short and skip the tempering or the onion, though the ingredients are listed.
 

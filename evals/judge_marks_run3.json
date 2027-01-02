@@ -1,0 +1,126 @@
+{
+ "marked_by": "Claude (LLM as a judge, in chat)",
+ "date": "2027-01-02",
+ "run": "third run of the same 200 questions, app version 08c5ddb",
+ "limits": "The app was changed after reading the answers to these same questions, so this score is too kind. A fair score needs new questions. The judge also built the app.",
+ "good_first_try": 192,
+ "bad_first_try": 8,
+ "after_repair": "All 8 were repaired, asked again with version aa6b697 or e99a0fc, and marked good",
+ "bad": [
+  {
+   "no": 23,
+   "question": "how much protein am I getting today",
+   "type": "Question not answered clearly",
+   "reason": "A correct answer was thrown out by our checker, and a plain list with fat and oil came instead."
+  },
+  {
+   "no": 29,
+   "question": "why is my calorie target this much",
+   "type": "Question not answered",
+   "reason": "Three recipes instead of the reason for the calorie target."
+  },
+  {
+   "no": 46,
+   "question": "curd rice",
+   "type": "Poor alternative",
+   "reason": "Plain rice offered in place of curd rice."
+  },
+  {
+   "no": 83,
+   "question": "breakfast is boring, other options?",
+   "type": "Does not fit the request",
+   "reason": "Two bread options, and a lemon rice that is already in today's lunch."
+  },
+  {
+   "no": 86,
+   "question": "my kids hate this lunch, suggest other",
+   "type": "Does not fit the request",
+   "reason": "Four other plain dals for kids who refused dal."
+  },
+  {
+   "no": 88,
+   "question": "what to make with leftover rice",
+   "type": "Wrong dishes picked",
+   "reason": "Missed Phodnicha bhaat, the dish made from leftover rice."
+  },
+  {
+   "no": 120,
+   "question": "what can I use in place of tamarind",
+   "type": "Question not answered",
+   "reason": "No tip on what to use in place of tamarind."
+  },
+  {
+   "no": 132,
+   "question": "I am fasting today, change breakfast",
+   "type": "Does not fit the request",
+   "reason": "Sprouts and upma for someone who is fasting."
+  }
+ ],
+ "notes": [
+  {
+   "no": 35,
+   "question": "I don't have time to make lunch today, anything quicker?",
+   "note": "The sandwiches cannot be put in the plan with a button yet."
+  },
+  {
+   "no": 55,
+   "question": "tandoori chicken",
+   "note": "Honest that we don't have it. A common dish, worth adding."
+  },
+  {
+   "no": 69,
+   "question": "kodi kura how many pieces is one bowl",
+   "note": "Honest, but a rough number of pieces would help."
+  },
+  {
+   "no": 77,
+   "question": "list everything I need to buy for today",
+   "note": "Complete, but shows 130 g egg white, not 4 egg whites."
+  },
+  {
+   "no": 87,
+   "question": "swap the rice with something having more protein",
+   "note": "Honest that no swap has more protein. Could suggest chicken or fish for another dish."
+  },
+  {
+   "no": 127,
+   "question": "what is the healthiest dish in my plan today",
+   "note": "A bread sandwich as the healthiest dish is debatable."
+  },
+  {
+   "no": 128,
+   "question": "how much oil is used in my whole day",
+   "note": "63.2 g against a limit of 63 g is called within the limit. Limit text corrected after this."
+  },
+  {
+   "no": 141,
+   "question": "sunday special non veg",
+   "note": "No fish dish in the list."
+  },
+  {
+   "no": 148,
+   "question": "punjabi saag with makki roti",
+   "note": "Could also offer a palak dish."
+  },
+  {
+   "no": 188,
+   "question": "food with more protein than paneer",
+   "note": "Two of the 5 are still paneer dishes. Corrected after this."
+  },
+  {
+   "no": 196,
+   "question": "kaju katli",
+   "note": "The line on peanuts is confusing."
+  },
+  {
+   "no": 199,
+   "question": "sambar vada",
+   "note": "Sambar ingredients are not listed."
+  },
+  {
+   "no": 143,
+   "question": "sweet but healthy",
+   "note": "Boorelu is fried, a weak pick for healthy."
+  }
+ ]
+}

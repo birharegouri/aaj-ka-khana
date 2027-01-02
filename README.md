@@ -32,13 +32,13 @@ General AI chatbots can write a diet plan, but they can get portions, calories a
 | AI names the right dish, 24 new questions | 90% | 24 of 24 |
 | AI gives the real reason when a dish is hidden, 16 new questions | 90% | 14 of 16, missed the target |
 | A person marked the answer useful, first 50 of 200 | 90% | 40 of 50, missed the target |
-| An AI judge (Claude) marked the answer useful, the other 150 | 90% | 105 of 150, missed the target. Fixes written after this, not yet marked again |
+| An AI judge (Claude) marked the answer useful, 150 questions | 90% | 105 of 150 before the fixes. 145 of 150 after them, on the same questions, so this is too kind. New questions are needed |
 | One AI answer (Claude Haiku 5.5) | Tracked | 2.2 seconds, 0.079 US cents |
 
 How to read these:
 
-- The AI scores are from 1 January 2027, before the changes in rows 8 to 31 of the mistake log.
-- The judge marks are in `evals/judge_marks_sets1to4.json`. The judge also built the app, so a person should check a sample of them.
+- The AI scores are from 1 January 2027, before the changes in rows 8 to 37 of the mistake log.
+- The judge marks are in `evals/judge_marks_sets1to4.json` (before) and `evals/judge_marks_run3.json` (after). The judge also built the app, so a person should check a sample of them.
 - A plain AI prompt also had no allergens and correct calories in 30 of 30 plans, so we do not claim to be better there. What this app adds: numbers that come from a library, a stop for medical and crash diet requests, and real recipes by region.
 - What went wrong and how it was fixed: see [MISTAKES.md](MISTAKES.md).
 - Allergens are checked by a separate program (`evals/allergen_truth.py`) that reads ingredient names and never looks at the allergen tags.
