@@ -205,7 +205,6 @@ def amount_asked(message, allowed):
 # Added after 100 fresh questions were marked on 2 January 2027. See MISTAKES.md, number 39.
 CRUNCHY = ["Bhajka poha chivda", "Roasted chana", "Makhana, roasted", "Roasted peanuts", "Sukhi bhel", "Kothimbir vadi (shallow fried)", "Alu vadi"]
 DRY_SNACK = r"office|work|carry|travel|bag"
-FIBRE_PER_1000 = 15          # ICMR-NIN 2020: about 30 g for 2,000 kcal
 COMPARE = r"\b(better|healthier|good|more)\b.*\b(than|or)\b|\bvs\b|\bversus\b|\bcompare|which (has|is|one).*\bor\b"
 # protein in 100 g of the raw or dry food, worked out from our own ingredient numbers (Indian Food Composition Tables 2017)
 PROTEIN = {"egg": 13.3, "paneer": 18.9, "chicken": 21.8, "soya": 52, "tofu": 8.1, "curd": 3.3, "milk": 3.3, "rajma": 19.9, "peanut": 23.6, "almond": 18.6, "fish": 19.7, "mutton": 20.4, "moong": 23.9, "toor": 21.7}

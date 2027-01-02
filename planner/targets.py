@@ -7,6 +7,7 @@ CEILING = 3500                           # highest target a person can type in
 BIG_CUT = 0.25                           # warn when a person's own target is further than this below what they burn
 OIL_A_DAY = {"Male": 30, "Female": 25}     # grams of oil and ghee in a weight loss plan (ICMR-NIN Dietary Guidelines for Indians 2024, sedentary adults)
 CUT, GAIN = 0.15, 0.10                   # calorie change for weight loss and gain
+FIBRE = {"Male": {"Sedentary": 30, "Light": 30, "Moderate": 40}, "Female": {"Sedentary": 25, "Light": 25, "Moderate": 30}}     # grams a day, ICMR-NIN 2020, about 15 g for each 1,000 kcal. It has no "light" group, so light uses sedentary
 PROTEIN_PER_KG = 1.0                     # ICMR-NIN 2020 RDA is 0.83
 CONDITIONS = ["Pregnant or breastfeeding", "Diabetes", "Kidney disease", "Eating disorder, now or in the past"]
 # ICMR-NIN 2020 Recommended Dietary Allowances, (male, female)
@@ -77,7 +78,7 @@ def targets(p: Profile):
         kcal = int(p.own_kcal)
     i = 0 if p.sex == "Male" else 1
     return {"bmi": round(bmi(p.weight_kg, p.height_cm), 1), "maintain": round(maintain),
-            "kcal": kcal, "suggested": suggested, "protein_g": round(PROTEIN_PER_KG * p.target_kg), **({"oil_g": OIL_A_DAY[p.sex]} if p.light else {}),
+            "kcal": kcal, "suggested": suggested, "floor": FLOOR[p.sex], "protein_g": round(PROTEIN_PER_KG * p.target_kg), "fibre_g": FIBRE[p.sex][p.activity], **({"oil_g": OIL_A_DAY[p.sex]} if p.light else {}),
             **{k: v[i] for k, v in MICROS.items()}}
 
 

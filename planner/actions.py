@@ -203,17 +203,18 @@ def _new_plan(p, seed):
     return plan
 
 
-def check_day(plan, p, t):
-    """The last gate. Whatever the steps before did, a day that fails here is never offered."""
+def check_day(plan, p, t, old=None):
+    """The last gate. Whatever the steps before did, a day that fails here is never offered. 'old' is the day before the change: what the person chose by hand there is not held against a new change."""
+    bare = lambda m: old is not None and not old[old.meal == m].dish_type.isin(["Staple", "One-pot"]).any()
     ok = set(_allowed(p).dish_id); lost = [n for n, i in zip(plan.dish, plan.dish_id) if i not in ok]
     if lost: raise No(f"{lost[0]} does not fit your details.")
     day = _kcal(plan)
     if day < FLOOR[p.sex]: raise No(f"Your day would fall to {round(day):,} kcal. The lowest safe day here is {FLOOR[p.sex]:,} kcal.")
-    if day < .74 * t["kcal"]: raise No(f"Your day would fall to {round(day):,} kcal, which is too far below your target of {t['kcal']:,} kcal.")
-    if day > 1.15 * t["kcal"]: raise No(f"Your day would become {round(day):,} kcal, which is well above your target of {t['kcal']:,} kcal.")
+    if day < .74 * t["kcal"] and (old is None or day < _kcal(old)): raise No(f"Your day would fall to {round(day):,} kcal, which is too far below your target of {t['kcal']:,} kcal.")
+    if day > 1.15 * t["kcal"] and (old is None or day > _kcal(old)): raise No(f"Your day would become {round(day):,} kcal, which is well above your target of {t['kcal']:,} kcal.")
     if set(plan.meal) != set(MEALS): raise No("A meal would be empty.")
     for m in ("Lunch", "Dinner"):
-        if not plan[plan.meal == m].dish_type.isin(["Staple", "One-pot"]).any(): raise No(f"Your {m.lower()} would have no roti or rice.")
+        if not plan[plan.meal == m].dish_type.isin(["Staple", "One-pot"]).any() and not bare(m): raise No(f"Your {m.lower()} would have no roti or rice.")
     if plan.dish_id[plan.dish_type != "Staple"].duplicated().any(): raise No("The same dish would come twice in the day.")
 
 
@@ -238,11 +239,11 @@ def propose(calls, p, plan, t, seed=1):
             elif name == "leave_out_food":
                 now, q, names = leave_out(now, q, t, str(a.get("food", ""))[:60], seed); said += ["Left out from now on: " + ", ".join(names)] if names else []
             else:
-                new = change_meal(now, q, t, a.get("meal"), str(a.get("dish_now") or "")[:80], a.get("want") or "", str(a.get("food") or "")[:80], str(a.get("not_food") or "")[:40], rebuilt); check_day(new, q, t); now = new
+                new = change_meal(now, q, t, a.get("meal"), str(a.get("dish_now") or "")[:80], a.get("want") or "", str(a.get("food") or "")[:80], str(a.get("not_food") or "")[:40], rebuilt); check_day(new, q, t, old); now = new
         except No as e:
             problems.append(str(e))
     if len(problems) == len(calls): raise No(" ".join(dict.fromkeys(problems)))
-    check_day(now, q, t)
+    check_day(now, q, t, old)
     changes = []
     for m in MEALS:
         a, b = old[old.meal == m], now[now.meal == m]; key = lambda d: {(r.dish_id, int(r.qty)) for r in d.itertuples()}

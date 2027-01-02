@@ -47,7 +47,7 @@ def _solve(d, t, region, want, seed, shares, short=None):
     M = lambda m, *ty: ((meal == m) & np.isin(typ, ty)).astype(float)
     k = f.kcal.values.astype(float); C = []
     add = lambda v, lo, hi: C.append((v, lo, hi))
-    add(Q(k), t["kcal"] * (1 - TOLERANCE), t["kcal"] * (1 + TOLERANCE))
+    add(Q(k), max(t["kcal"] * (1 - TOLERANCE), t["floor"]), t["kcal"] * (1 + TOLERANCE))          # never below the lowest safe day, not even by 5%
     add(Q(f.protein_g.values.astype(float)), t["protein_g"], np.inf)
     add(Q(9 * f.fat_g.values - FAT_CAP * k), -np.inf, 0)
     if "oil_g" in t:
@@ -161,7 +161,7 @@ def swaps(plan, p: Profile, t, row, n=3):
     for qty in range(1, int(old.qty) + 1):
         c = d.assign(qty=qty, meal=old.meal)
         kc = rest["kcal"] + c.kcal * qty
-        ok = kc.between(t["kcal"] * (1 - TOLERANCE), t["kcal"] * (1 + TOLERANCE)) & (rest["protein_g"] + c.protein_g * qty >= t["protein_g"])
+        ok = kc.between(max(t["kcal"] * (1 - TOLERANCE), t["floor"]), t["kcal"] * (1 + TOLERANCE)) & (rest["protein_g"] + c.protein_g * qty >= t["protein_g"])
         if "oil_g" in t:
             ok &= c.oil_g * qty <= max(t["oil_g"] - float((plan.oil_g * plan.qty).drop(index=row).sum()), 0) + 0.05
         out.append(c[ok])

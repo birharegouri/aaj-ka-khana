@@ -16,10 +16,10 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
-from planner import chat, library, plan as planning
+from planner import chat, library, pick, plan as planning
 from planner.home import ingredient_rows, time_text
 from planner.targets import ACTIVITY, CONDITIONS, MICROS, Profile, stops, target_notes, targets
-from planner.words import LANG, MEAL_NAMES
+from planner.words import BY_LANGUAGE
 
 ROOT = Path(__file__).parent
 QUESTIONS_PER_HOUR, PLANS_PER_MINUTE, AI_ANSWERS_PER_DAY = 20, 40, 300
@@ -75,6 +75,10 @@ class DayIn(Strict):
 
 class SwapIn(DayIn):
     row: int = Field(ge=0, le=24)
+
+
+class FindIn(SwapIn):
+    q: str = Field(min_length=1, max_length=60)
 
 
 class Turn(Strict):
@@ -150,7 +154,7 @@ def dish(r):
 
 def day(p, plan, notes=(), seed=0):
     t, tot = targets(p), planning.totals(plan); tot["oil_g"] = round(float((plan.oil_g * plan.qty).sum()), 1)
-    return {"meals": [{"meal": m, "local": MEAL_NAMES[p.region][m], "lang": LANG[p.region],
+    return {"meals": [{"meal": m,
                        "dishes": [{"row": int(i), **dish(r)} for i, r in plan[plan.meal == m].iterrows()]} for m in planning.MEALS],
             "totals": tot, "target": t, "micros": list(MICROS), "notes": list(notes), "seed": seed}
 
@@ -158,7 +162,7 @@ def day(p, plan, notes=(), seed=0):
 @app.get("/api/options")
 def options():
     return {"regions": library.REGIONS, "diets": list(library.DIETS), "activity": list(ACTIVITY), "allergies": library.ALLERGIES,
-            "conditions": CONDITIONS, "foods": library.ingredient_names(), "ai": ai() is not None, "dishes": len(library.load())}
+            "conditions": CONDITIONS, "foods": library.ingredient_names(), "meal_names": BY_LANGUAGE, "ai": ai() is not None, "dishes": len(library.load())}
 
 
 EXAMPLE = PlanIn(person=Person(sex="Female", age=30, height_cm=160, weight_kg=65, target_kg=58, activity="Light", region="Maharashtra", diet="Vegetarian"), seed=4)
@@ -200,6 +204,18 @@ def swap(body: SwapIn):
         wider = planning.more_swaps(plan, p, t, body.row, 8); have = {x["id"] for x in out}
         out += [{**dish(r), "day_kcal": int(r.day_kcal)} for r in wider.itertuples() if r.dish_id not in have][:3 - len(out)]
     return out
+
+
+@app.post("/api/find")
+def find(body: FindIn, request: Request):
+    """Any dish the person types, for one line of the plan."""
+    limit(request, "find", 150, 60)
+    p = healthy(body.person); plan = rebuild(p, body.items)
+    if body.row >= len(plan):
+        raise HTTPException(422, "That dish is not in the plan.")
+    found, note = pick.find(body.q, p, plan, targets(p), body.row)
+    return {"note": note, "dishes": [{"id": x["row"].dish_id, "dish": x["row"].dish, "what": x["row"].description, "diet": x["row"].diet, "qty": x["qty"], "serving": planning.serving(x["qty"], x["row"].portion), "kcal": round(float(x["row"].kcal * x["qty"])),
+                                      "day_kcal": x["day_kcal"], "say": x["say"], "blocked": x["blocked"]} for x in found]}
 
 
 @app.post("/api/ask")

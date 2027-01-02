@@ -16,7 +16,7 @@ from .library import ALLERGIES, DIETS, _tags, TAGS, load, load_ingredients, safe
 from .home import fried, ingredient_rows, ingredient_text, made_without, time_text, without_fat, without_onion_garlic
 from .plan import FAT_CAP, MEALS, NUTRIENTS, grams_for, more_swaps, serving, swaps, totals
 from .safety import CARE, DOCTOR, check
-from . import actions, asks, yesterday
+from . import actions, asks, scope, yesterday
 from .languages import understand
 from .search import LESS, MEAL, MORE, QUICK, THAN, english_name, names_food, search, unknown_words
 
@@ -55,6 +55,7 @@ What to write:
 - Give iron, calcium and other minerals only if asked.
 
 Rules:
+""" + scope.RULE + """
 - Dishes and their numbers come only from FACTS. Copy numbers exactly. Never add, multiply, estimate or convert them.
 - not_allowed and closest_but_hidden list dishes left out for this person. If they asked for one of them, give the reason in the same words and suggest a close dish from dishes_found, which has dishes of the same kind. Give its recipe only if it is in can_be_made_without.
 - Suggest only dishes listed in FACTS, with their exact names. A dish that is already in today's plan is not a new option. If a meal is asked for, suggest only dishes with that meal in good_for_meals.
@@ -290,7 +291,7 @@ def _gather(message, p, plan, t, ate=None):
     if plan is not None:
         facts["todays_plan"] = {m: [_dish(r, r.qty, show, None, bool(cooking)) for r in g.itertuples()] for m, g in plan.groupby("meal", sort=False)}
         facts["plan_total"] = totals(plan)
-        facts["daily_target"] = {("cooking_oil_and_ghee_limit_g" if k == "oil_g" else k): v for k, v in t.items() if k not in ("bmi", "suggested", "maintain")}
+        facts["daily_target"] = {("cooking_oil_and_ghee_limit_g" if k == "oil_g" else k): v for k, v in t.items() if k not in ("bmi", "suggested", "maintain", "floor")}
         facts["plan_total"]["cooking_oil_and_ghee_g"] = _tidy((plan.oil_g * plan.qty).sum())
         fat, most = facts["plan_total"]["fat_g"], -int(-FAT_CAP * t["kcal"] // 9); facts["fat_guide"] = {"fat_g": most, "meaning": f"The day should have at most {most} g fat, which is about one third of its calories. Today has {_tidy(fat)} g, so it is {'within the limit' if fat <= most + 1 else 'above the limit'}."}
         facts["plan_verdict"] = verdict(p, plan, t)
@@ -308,7 +309,7 @@ def _gather(message, p, plan, t, ate=None):
             facts["shopping_list"] = asks.shopping(plan)
         if re.search(r"\b(my|today'?s?|plan|this|lunch|dinner|breakfast|snack)\b", low) and not re.search(SWAP, low) and re.search(r"any|is there|contain|have|has|free|without|safe", low) and (x := asks.in_plan(message, plan)):
             facts["in_todays_plan"] = x
-        fibre = facts["plan_total"]["fibre_g"]; aim = round(asks.FIBRE_PER_1000 * t["kcal"] / 1000); facts["fibre_guide"] = f"{'Yes, it is enough' if fibre >= aim else 'No, it is a little low' if fibre >= .8 * aim else 'No, it is low'}. Today has {fibre:g} g fibre. Indian guidelines suggest about {aim} g for this many calories."
+        fibre, aim = facts["plan_total"]["fibre_g"], t["fibre_g"]; facts["fibre_guide"] = f"{'Yes, it is enough' if fibre >= aim else 'No, it is a little low' if fibre >= .8 * aim else 'No, it is low'}. Today has {fibre:g} g fibre. The Indian guideline (ICMR-NIN 2020) is {aim} g a day for you." + (" That is well above the goal, because the day has whole grains, dals and vegetables. If you are not used to it, increase it slowly and drink enough water." if fibre >= 1.5 * aim else "")
         if not re.search(r"fib(re|er)", low): facts.pop("fibre_guide")
         if re.search(r"soak|ferment|sprout", low) and re.search(r"tonight|tomorrow|plan|today", low):
             facts["to_soak"] = asks.soaking(plan); facts.update(dishes_found=[], not_allowed=[], closest_but_hidden=[])
@@ -643,6 +644,8 @@ def _reply(message, p, plan, t, client=None, history=()):
     if stop:
         return {"text": stop, "how": "refused", "facts": {}, "rejected": []}
     typed, message = message, understand(message)
+    if scope.off_topic(typed) or scope.off_topic(message):
+        return {"text": scope.SORRY, "how": "off_topic", "facts": {}, "rejected": []}
     back = yesterday.resume(message, history)
     if back is None and (ask := yesterday.question(message)):
         return {"text": ask, "how": "asked", "facts": {}, "rejected": []}
@@ -675,6 +678,8 @@ def _reply(message, p, plan, t, client=None, history=()):
             return {"text": (said := plain_answer(facts)), "swaps": buttons(said, facts, plan, allowed), "how": "plain", "facts": facts, "rejected": rejected, "error": type(e).__name__}
         if "DOCTOR_NEEDED" in text or "CARE_NEEDED" in text:          # the second safety net, for words our rules do not know
             return {"text": CARE if "CARE_NEEDED" in text else DOCTOR, "how": "refused", "facts": {}, "rejected": [], "tokens": used, "seconds": round(time.time() - start, 1)}
+        if scope.CODE_WORD in text:
+            return {"text": scope.SORRY, "how": "off_topic", "facts": {}, "rejected": [], "tokens": used, "seconds": round(time.time() - start, 1)}
         n, d = wrong_numbers(text, facts, message), wrong_dishes(text, allowed, facts)
         inside = [] if how == "ai_retry" else re.findall(INSIDE, text.lower())     # bad wording gets one more try. It is never a reason to drop a correct answer
         if text and not n and not d and not inside:

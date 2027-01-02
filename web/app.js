@@ -5,7 +5,7 @@ const say = (n, unit) => `${Math.round(n).toLocaleString("en-IN")} ${unit}`;
 const NUTRIENTS = [["Calories", "kcal", "kcal"], ["Protein", "protein_g", "g"], ["Carbohydrates", "carbs_g", "g"], ["Fat", "fat_g", "g"], ["Fibre", "fibre_g", "g"], ["Iron", "iron_mg", "mg"],
   ["Calcium", "calcium_mg", "mg"], ["Zinc", "zinc_mg", "mg"], ["Magnesium", "magnesium_mg", "mg"], ["Folate", "folate_ug", "µg"], ["Vitamin C", "vitamin_c_mg", "mg"]];
 const LIMITS = { age: [10, 100, "age"], height_cm: [100, 230, "height"], weight_kg: [25, 260, "weight"], target_kg: [25, 260, "target weight"] };
-let avoid = [], foods = [], day = null, person = null, seed = 4, turn = 0, timer = 0, mine = false, history = [];
+let mealNames = {}, avoid = [], foods = [], day = null, person = null, seed = 4, turn = 0, timer = 0, mine = false, history = [];
 
 async function call(path, body) {
   let r;
@@ -67,11 +67,13 @@ function show(d, open) {
     if (k === "kcal" && Math.abs(got - goal) > goal * .05 + .5) text = "Off by more than 5%";
     return el("tr", {}, el("td", { textContent: name }), el("td", { className: "n", textContent: say(got, unit) }), el("td", { className: "n", textContent: goal ? say(goal, unit) : "Not set" }), el("td", { className: short ? "short" : "", textContent: text }));
   }), ...(t.oil_g ? [el("tr", {}, el("td", { textContent: "Cooking oil and ghee" }), el("td", { className: "n", textContent: say(d.totals.oil_g, "g") }), el("td", { className: "n", textContent: `up to ${t.oil_g} g` }), el("td", { textContent: d.totals.oil_g > t.oil_g + .5 ? `${say(d.totals.oil_g - t.oil_g, "g")} over` : "Within limit" }))] : []));
+  $("fibre-note").hidden = !(t.fibre_g && d.totals.fibre_g >= 1.5 * t.fibre_g);
   if (open !== undefined) document.querySelector(`[data-row="${open}"]`)?.focus();
 }
 
 function meal(m) {
-  const local = el("div", { lang: m.lang, textContent: m.local }), h = el("h2", {}, local, el("span", { textContent: m.meal }));
+  const lang = form.elements.lang.value, name = mealNames[lang]?.[m.meal];          // English alone, or the chosen language with English under it
+  const h = name ? el("h2", {}, el("div", { lang, textContent: name }), el("span", { textContent: m.meal })) : el("h2", { textContent: m.meal });
   return el("div", { className: "meal" }, el("div", { className: "meal-head" }, h), el("div", { className: "dishes" }, ...m.dishes.map(dish)));
 }
 
@@ -95,14 +97,31 @@ function recipe(d) {
   const right = el("div", { className: "how" }, el("h4", { textContent: `How to make it, ${d.time}` }), el("p", { textContent: d.method }), el("p", { className: "small", textContent: facts }));
   const wide = el("div", { className: "wide instead-box" }, el("h4", { textContent: "Or cook this instead" }), swaps);
   const now = turn, mineDay = day;
+  const put1 = async (o, b) => {                 // puts the picked dish in this place
+    if (day !== mineDay) return;
+    const next = items(); next[d.row] = { id: o.id, meal: next[d.row].meal, qty: o.qty }; b.disabled = true;
+    try { const fresh = await call("/api/day", { person, items: next }); if (now === turn && day === mineDay) show(fresh, d.row); } catch (e) { b.disabled = false; notes([].concat(e)); }
+  };
+  const box = el("input", { type: "search", maxLength: 60, placeholder: "Any dish or food, like poha or palak", autocomplete: "off" }), list = el("div", { className: "found" }), tell = el("p", { className: "small" }); tell.setAttribute("role", "status");
+  let wait = 0, asked = 0;
+  const look = async () => {
+    const q = box.value.trim(), mine = ++asked; if (q.length < 2) { list.replaceChildren(); tell.textContent = ""; return; }
+    try {
+      const r = await call("/api/find", { person, items: items(), row: d.row, q }); if (mine !== asked || day !== mineDay) return;
+      tell.textContent = r.note;
+      list.replaceChildren(...r.dishes.map(o => {
+        const mark = o.diet === "Veg" ? ["veg.svg", "Vegetarian"] : ["nonveg.svg", o.diet === "Egg" ? "Has egg" : "Non-vegetarian"];
+        const b = el("button", { type: "button", disabled: o.blocked }, el("img", { src: mark[0], alt: mark[1], width: 14, height: 14 }), el("span", {}, el("b", { textContent: o.dish }), el("small", { textContent: `${o.what}. ${o.serving}, ${o.kcal} kcal` }), ...(o.say ? [el("small", { className: "say", textContent: o.say })] : [])), el("span", { className: "n", textContent: `Day ${o.day_kcal.toLocaleString("en-IN")} kcal` }));
+        b.onclick = () => put1(o, b); return b;
+      }));
+    } catch (e) { if (mine === asked) tell.textContent = [].concat(e)[0]; }
+  };
+  box.oninput = () => { clearTimeout(wait); wait = setTimeout(look, 300); }; box.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(wait); look(); } };
+  wide.append(el("label", { className: "find" }, "Or search for any dish", box), tell, list);
   call("/api/swaps", { person, items: items(), row: d.row }).then(list => {
     swaps.replaceChildren(...(list.length ? list.map(o => {
       const b = el("button", { type: "button" }, el("b", { textContent: o.dish }), el("small", { textContent: `${o.serving}, ${o.kcal} kcal${o.day_kcal ? `. Your day becomes ${o.day_kcal.toLocaleString("en-IN")} kcal` : ""}` }));
-      b.onclick = async () => {
-        if (day !== mineDay) return;
-        const next = items(); next[d.row] = { id: o.id, meal: next[d.row].meal, qty: o.qty }; b.disabled = true;
-        try { const fresh = await call("/api/day", { person, items: next }); if (now === turn && day === mineDay) show(fresh, d.row); } catch (e) { b.disabled = false; notes([].concat(e)); }
-      };
+      b.onclick = () => put1(o, b);
       return b;
     }) : [el("span", { textContent: "No other dish fits this day." })]));
   }).catch(e => swaps.replaceChildren(el("span", { textContent: [].concat(e)[0] })));
@@ -195,7 +214,10 @@ form.addEventListener("input", e => {
     if (own && !form.elements.own_kcal.value) form.elements.own_kcal.value = suggested || 1600;
   }
 });
-form.addEventListener("input", e => changed(e.target.type === "number" ? 800 : 150));
+form.addEventListener("input", e => {
+  if (e.target.name === "lang") { try { localStorage.setItem("lang", e.target.value); } catch {} if (day) show(day); return; }          // only the words change, not the food
+  changed(e.target.type === "number" ? 800 : 150);
+});
 form.onsubmit = async e => {
   e.preventDefault(); if (!addAvoid(true)) return $("avoid").focus();
   mine = true; await makePlan(); form.querySelector("[aria-invalid=true]")?.focus(); if (!form.querySelector("[aria-invalid=true]")) { $("day").scrollIntoView(); $("day").focus({ preventScroll: true }); }
@@ -208,8 +230,9 @@ const stick = () => { $("rail").style.top = `${Math.min(0, innerHeight - $("rail
 new ResizeObserver(stick).observe($("rail")); addEventListener("resize", stick);
 
 (async () => {
+  try { const l = localStorage.getItem("lang"), b = l && form.querySelector(`[name=lang][value="${CSS.escape(l)}"]`); if (b) b.checked = true; } catch {}
   try {
-    const o = await call("/api/options"); foods = o.foods;
+    const o = await call("/api/options"); foods = o.foods; mealNames = o.meal_names;
     const ticks = (name, list) => $(name).replaceChildren(...list.map(a => el("label", {}, el("input", { type: "checkbox", name, value: a }), a)));
     ticks("allergies", o.allergies); ticks("conditions", o.conditions);
     $("foods").replaceChildren(...foods.map(f => el("option", { value: f })));

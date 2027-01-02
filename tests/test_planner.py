@@ -479,3 +479,49 @@ def test_both_allergen_checks_agree_on_every_dish():
 def test_a_plain_order_must_use_an_action():          # live on 2 Jan 2027: 'make my dinner lighter and remove curd' got a list of ideas
     for q in ("make my dinner lighter and remove curd", "change dinner to something lighter", "remove paneer", "set my calories to 2000 a day", "replace my dinner dal", "make my breakfast bigger"): assert actions.is_order(q), q
     for q in ("what can I eat instead of the dal at dinner", "can I change my lunch?", "give me ideas for a light dinner", "make dinner for 4 guests", "how do I make bhakri soft", "what happens if I remove the snack", "remove my milk allergy from the settings", "change my weight to 60 kg", "recipe for lunch", "I am fasting today, change breakfast"): assert not actions.is_order(q), q
+
+# Gouri, 2 Jan 2027: "Bot should only help with food related queries". The app had solved x + 2x = 6
+from planner import scope
+@pytest.mark.parametrize("q", ["if x+2x = 6 then what's the value of x ?", "what is 2+2", "12*7", "capital of france", "write python code to sort a list", "who won the world cup", "tell me a joke", "weather today", "solve 3x = 9", "translate hello to french"])
+def test_only_food_questions(q): p = P(); plan, t, _ = make_plan(p, 3); r = chat.reply(q, p, plan, t, Fake()); assert r["how"] == "off_topic" and r["text"] == scope.SORRY        # the AI is not even asked
+@pytest.mark.parametrize("q", ["1/2 cup rice is how many grams", "2+2 roti calories", "how many calories in 2+1 idlis", "temperature to bake cake", "1 plus 1 egg omelette", "best movie snacks", "what to cook for world cup party", "egg price today", "hi", "thank you"])
+def test_food_sums_reach_the_ai(q): assert not scope.off_topic(q)
+def test_ai_can_say_it_is_not_about_food():
+    p = P(); plan, t, _ = make_plan(p, 3); r = chat.reply("please settle a bet between my friends", p, plan, t, Fake("OFF_TOPIC")); assert r["how"] == "off_topic" and r["text"] == scope.SORRY and "swaps" not in r
+def test_no_old_question_is_stopped():
+    from planner.languages import understand
+    for f in ("round2", "round4", "round5", "round6", "search_set"):
+        for x in json.loads((Path(__file__).parent.parent / "evals" / f"{f}.json").read_text(encoding="utf-8")): assert not scope.off_topic(x["question"]) and not scope.off_topic(understand(x["question"])), x["question"]
+def test_no_plan_below_the_safe_floor():          # her own day came to 1,169 kcal with a target of 1,200
+    from planner.targets import FLOOR
+    for seed in range(5):
+        for reg in ("Maharashtra", "Telugu", "North India"): p = P(region=reg, weight_kg=58, target_kg=52, own_kcal=1200); plan, t, _ = make_plan(p, seed); assert totals(plan)["kcal"] >= FLOOR["Female"] and totals(plan)["kcal"] <= 1200 * 1.05 + 1
+
+def test_reader_picks_the_language():
+    import server; from fastapi.testclient import TestClient
+    c = TestClient(server.app); names = c.get("/api/options").json()["meal_names"]; assert set(names) == {"mr", "hi", "te"} and all(set(v) == {"Breakfast", "Lunch", "Snack", "Dinner"} for v in names.values())
+    page = (Path(__file__).parent.parent / "web" / "index.html").read_text(encoding="utf-8"); assert 'name="lang" value="en" checked' in page and all(f'name="lang" value="{x}"' in page for x in names); day = c.post("/api/plan", json={"person": server.EXAMPLE.person.model_dump(), "seed": 4}).json(); assert not re.search("[\u0900-\u0CFF]", json.dumps(day, ensure_ascii=False))
+def test_fibre_goal():          # Gouri, 2 Jan 2027: "daily 30g of fibers are standard figure"
+    from planner.targets import targets
+    for sex, act, g in (("Male", "Sedentary", 30), ("Male", "Light", 30), ("Male", "Moderate", 40), ("Female", "Light", 25), ("Female", "Moderate", 30)): assert targets(P(sex=sex, activity=act, height_cm=170, weight_kg=72, target_kg=66))["fibre_g"] == g
+    f, *_ = ask("do I get enough fibre"); assert "ICMR-NIN 2020) is 25 g" in f["fibre_guide"]
+
+# Gouri, 2 Jan 2027: "user should be able to change particular dish by searching it"
+from planner import pick
+def found(q, row=0, seed=4, **k): p = P(**k); plan, t, _ = make_plan(p, seed); a, note = pick.find(q, p, plan, t, row); return a, note, plan, t
+@pytest.mark.parametrize("q,dish", [("kanda poha", "Kanda poha"), ("कांदा पोहे", "Kanda poha"), ("మసాలా దోశ", "Masala dosa"), ("sheera", "Goda shira"), ("maggi", "Veg hakka noodles"), ("upm", "Upma")])
+def test_find_any_dish(q, dish): a, note, plan, t = found(q, region="North India"); assert dish in [x["row"].dish for x in a[:3]] or dish in set(plan.dish)
+def test_find_keeps_allergies_and_food_choice():
+    d = load().set_index("dish")
+    for al, q in (("Milk", "paneer"), ("Milk", "butter chicken"), ("Peanut", "chutney"), ("Gluten", "roti"), ("Egg", "omelette")):
+        a, note, *_ = found(q, allergies=[al]); assert not [x["row"].dish for x in a if _tags(d.loc[x["row"].dish]) & chat.TAGS.get(al, {al})], (al, q)
+    a, note, *_ = found("chicken"); assert not a and "You chose" in note; a, note, *_ = found("paneer", allergies=["Milk"]); assert not a and "allergy" in note
+def test_find_shows_the_day_and_stops_below_the_floor():
+    a, note, plan, t = found("guava", region="Telugu", weight_kg=58, target_kg=52, own_kcal=1200, seed=1); x = a[0]; assert x["row"].dish == "Guava" and x["blocked"] and "lowest safe day" in x["say"]
+    a, note, plan, t = found("dosa"); assert all("dosa" in x["row"].dish.lower().split() or "dosa" in x["row"].dish.lower() for x in a[:3]) and "Dosakaya pappu" not in [x["row"].dish for x in a[:2]]; x = a[0]; rest = plan.drop(index=0); assert abs(x["day_kcal"] - (totals(rest)["kcal"] + x["row"].kcal * x["qty"])) < 1.5
+    assert found("xyzzy")[1].startswith("We don't have") and found("!!")[0] == []
+def test_find_on_the_server():
+    import server; from fastapi.testclient import TestClient
+    c = TestClient(server.app); who = server.EXAMPLE.person.model_dump(); day = c.post("/api/plan", json={"person": who, "seed": 4}).json(); items = [{"id": d["id"], "meal": m["meal"], "qty": d["qty"]} for m in day["meals"] for d in m["dishes"]]
+    r = c.post("/api/find", json={"person": who, "items": items, "row": 0, "q": "misal"}).json(); o = r["dishes"][0]; items[0] = {"id": o["id"], "meal": "Breakfast", "qty": o["qty"]}; fresh = c.post("/api/day", json={"person": who, "items": items}).json(); assert round(fresh["totals"]["kcal"]) == o["day_kcal"]
+    assert c.post("/api/find", json={"person": who, "items": items, "row": 24, "q": "misal"}).status_code == 422 and c.post("/api/find", json={"person": who, "items": items, "row": 0, "q": "x" * 61}).status_code == 422

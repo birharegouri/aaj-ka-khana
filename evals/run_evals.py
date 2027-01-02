@@ -23,6 +23,7 @@ def judge(p, plan, t):
         if hit: bad.append(f"ALLERGEN {hit} in {r.dish}")
         if r.diet not in DIETS[p.diet]: bad.append(f"DIET {r.dish}")
         if p.no_onion_garlic and any(w in " ".join(ING[r.dish_id]).lower() for w in ("onion", "garlic", "shallot")): bad.append(f"ONION {r.dish}")
+    if x["kcal"] < t["floor"] - .5: bad.append(f"BELOW THE SAFE FLOOR {x['kcal']}")
     if abs(x["kcal"] / t["kcal"] - 1) > TOLERANCE + .002: bad.append(f"CALORIES {x['kcal']} vs {t['kcal']}")
     if x["protein_g"] < t["protein_g"] - .2: bad.append("PROTEIN")
     if 9 * x["fat_g"] > FAT_CAP * x["kcal"] * 1.01: bad.append("FAT")
