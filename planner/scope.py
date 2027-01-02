@@ -15,13 +15,16 @@ OTHER = re.compile(r"\b(python|javascript|java code|html|css|sql query|algorithm
 FOOD_TALK = re.compile(r"\b(eat|eating|foods?|meals?|plan|cook|cooking|recipes?|dish|dishes|bake|boil|fry|diet|calories?|kcal|protein|carbs?|fat|fibre|fiber|breakfasts?|lunch|lunches|dinners?|snacks?|servings?|portions?|cups?|spoons?|tbsp|tsp|katori|plate|bowl|grams?|kg|ml|litres?|roti|rotis|eggs?|guests?|people)\b", re.I)
 
 
+NOT_ALONE = set("french black white red green brown dry whole fresh hot cold sweet home style plain big small large round thick thin stuffed special mixed custard bombay hyderabadi afghani star".split())          # part of a dish name, but not a food by itself
+
+
 def _food_word(text):
     """A word that is exactly a dish, an ingredient or one of its home names. No guessing here, so 'then' is not 'thecha'."""
     from .languages import _dish_words, home_words
     from .library import load_ingredients
     from .search import STOP
     food = _dish_words() | set(home_words()) | {w for n in load_ingredients().ingredient.unique() for w in re.findall(r"[a-z]+", n.lower())}
-    return any(len(w) > 2 and w not in STOP and (w in food or w.rstrip("s") in food) for w in re.findall(r"[a-z]+", text))
+    return any(len(w) > 2 and w not in STOP and w not in NOT_ALONE and (w in food or w.rstrip("s") in food) for w in re.findall(r"[a-z]+", text))
 
 
 def off_topic(message):
