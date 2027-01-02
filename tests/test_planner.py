@@ -500,7 +500,7 @@ def test_no_plan_below_the_safe_floor():          # her own day came to 1,169 kc
 def test_reader_picks_the_language():
     import server; from fastapi.testclient import TestClient
     c = TestClient(server.app); names = c.get("/api/options").json()["meal_names"]; assert set(names) == {"mr", "hi", "te"} and all(set(v) == {"Breakfast", "Lunch", "Snack", "Dinner"} for v in names.values())
-    page = (Path(__file__).parent.parent / "web" / "index.html").read_text(encoding="utf-8"); assert 'name="lang" value="en" checked' in page and all(f'name="lang" value="{x}"' in page for x in names); day = c.post("/api/plan", json={"person": server.EXAMPLE.person.model_dump(), "seed": 4}).json(); assert not re.search("[\u0900-\u0CFF]", json.dumps(day, ensure_ascii=False))
+    page = (Path(__file__).parent.parent / "web" / "index.html").read_text(encoding="utf-8"); menu = re.search(r'<select id="lang">(.*?)</select>', page, re.S)[1]; assert re.findall(r'value="(\w+)"', menu)[0] == "en" and set(re.findall(r'value="(\w+)"', menu)) == {"en", *names} and "selected" not in menu; day = c.post("/api/plan", json={"person": server.EXAMPLE.person.model_dump(), "seed": 4}).json(); assert not re.search("[\u0900-\u0CFF]", json.dumps(day, ensure_ascii=False))
 def test_fibre_goal():          # Gouri, 2 Jan 2027: "daily 30g of fibers are standard figure"
     from planner.targets import targets
     for sex, act, g in (("Male", "Sedentary", 30), ("Male", "Light", 30), ("Male", "Moderate", 40), ("Female", "Light", 25), ("Female", "Moderate", 30)): assert targets(P(sex=sex, activity=act, height_cm=170, weight_kg=72, target_kg=66))["fibre_g"] == g
