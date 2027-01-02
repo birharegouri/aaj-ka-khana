@@ -22,7 +22,7 @@ def items(d): return [{"id": x["id"], "meal": m["meal"], "qty": x["qty"]} for m 
 
 
 def test_page_and_files_open(web):
-    for f in ("/", "/app.js", "/style.css", "/veg.svg", "/theme.js", "/start.js", "/anek-latin.woff2", "/anek-devanagari.woff2", "/anek-telugu.woff2"): assert web.get(f).status_code == 200, f
+    for f in ("/", "/app.js", "/style.css", "/veg.svg", "/theme.js", "/start.js", "/tiffin.svg", "/noto-latin.woff2", "/noto-devanagari.woff2", "/noto-telugu.woff2"): assert web.get(f).status_code == 200, f
     assert "frame-ancestors 'none'" in web.get("/").headers["content-security-policy"]
 
 
@@ -134,3 +134,11 @@ def test_every_dish_and_the_day_show_all_macronutrients(web, more):
     for x in dishes: assert all(x[k] == round(float(lib.loc[x["id"], k] * x["qty"])) for k in ("protein_g", "carbs_g", "fat_g", "fibre_g")), x["dish"]
     for k in ("protein_g", "carbs_g", "fat_g", "fibre_g"): assert abs(sum(x[k] for x in dishes) - d["totals"][k]) <= .5 * len(dishes) + .1
     t = d["target"]; assert d["totals"]["carbs_g"] >= t["carbs_g"] == 130 and d["totals"]["fat_g"] <= 1.05 * t["fat_max_g"] + .5
+
+
+def test_every_link_and_id_on_the_page_exists():
+    import re
+    web_dir = server.ROOT / "web"; page = (web_dir / "index.html").read_text(encoding="utf-8"); code = (web_dir / "app.js").read_text(encoding="utf-8"); ids = re.findall(r'\bid="([^"]+)"', page)
+    assert len(ids) == len(set(ids)) and not {x for x in re.findall(r'\$\("([\w-]+)"\)', code)} - set(ids)
+    views = {x[5:] for x in ids if x.startswith("view-")}; assert views == {"plan", "nutrition", "ask", "preferences", "how"} and not set(re.findall(r'href="#([^"]+)"', page)) - views - {"contact"}
+    for f in re.findall(r'(?:src|href)="([\w.-]+\.(?:js|css|svg|woff2))"', page) + re.findall(r"url\(([\w.-]+)\)", (web_dir / "style.css").read_text(encoding="utf-8")): assert (web_dir / f).exists(), f
