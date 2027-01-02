@@ -13,9 +13,12 @@ NEW = r"^(?!.*\b(had|ate)\b).*\?|^\W*(how|what|which|why|who|can|could|is|are|do
 COMMON = set("leaves leaf flour whole skinless flakes fresh sprouted root green white brown dry dried small large raw beans sweet black".split()) | {"dal", "rice", "curd", "milk", "onion", "tomato"}
 
 
+NOT_EATEN = r"^\W*(who|where|when)\b|\b(match|won|score|news|weather|rain(ed)?|movie|film)\b"          # 'who won the match yesterday' is not about a meal
+
+
 def clause(message):
     """The part of the message that is about yesterday: 'I had the same sabzi yesterday'."""
-    return next((x for x in re.split(r"[,.;!?\n]|\bso\b|\bbut\b", message.lower()) if re.search(WHEN, x)), "")
+    return next((x for x in re.split(r"[,.;!?\n]|\bso\b|\bbut\b", message.lower()) if re.search(WHEN, x) and not re.search(NOT_EATEN, x)), "")
 
 
 def rest(message):

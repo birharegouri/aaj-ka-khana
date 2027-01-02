@@ -42,6 +42,8 @@ General AI chatbots can write a diet plan, but they can get portions, calories a
 | One AI answer (Claude Haiku 5.5) | Tracked | 2.2 seconds, 0.079 US cents |
 | The AI picks the right action, or none when it is only a question, 40 new messages | 90% | 39 of 40 |
 | Changes offered without being asked | 0 | 0 |
+| Messages that are not about food are refused, 22 new messages in four languages | all | 22 of 22 |
+| Food questions still answered in the same test | all | 18 of 18. 1 of them wrongly said that a dish was missing, and this is now fixed |
 
 ### The chatbot can change the plan (phase 5)
 

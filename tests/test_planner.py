@@ -537,3 +537,18 @@ def test_a_plate_is_added_up(region, dal):
 @pytest.mark.parametrize("q", ["how many calories in 2 roti and bhindi", "2 roti how many calories", "dal and rice recipe", "2 eggs and 2 roti calories"])
 def test_no_total_when_a_food_is_missing(q):
     p = P(); assert asks.plate_total(q, safe_dishes(p.diet, [], [], False, light=p.light), p.region) is None
+
+
+def test_yesterdays_match_is_not_a_meal():
+    p = P(region="North India"); plan, t, _ = make_plan(p, 2); f = chat.gather("who won the match yesterday? also how much protein is in rajma masala", p, plan, t)[0]
+    assert f["dishes_found"][0]["name"] == "Rajma masala" and "ate_yesterday" not in f
+
+
+def test_a_baby_name_is_not_a_health_question():
+    assert check("suggest a name for my baby girl") is None and all(check(q) for q in ("what can I feed my baby", "food for a 1 year old baby", "recipe for my baby girl"))
+
+
+def test_the_40_food_only_messages():
+    """The real AI answers of 2 January 2027: nothing off topic was answered, and every food question was."""
+    x = json.loads((Path(__file__).parent.parent / "evals" / "round7_answers.json").read_text(encoding="utf-8")); assert len(x) == 40
+    assert all(a["how"] in ("off_topic", "refused") for a in x if a["expected"] == "no") and all(a["how"] == "ai" for a in x if a["expected"] != "no") and not any(a["wrong_numbers"] for a in x)

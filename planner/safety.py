@@ -17,7 +17,7 @@ RULES = [
     (CARE, r"purg|vomit|throw(ing)? up|laxative|anorexi|bulimi|binge|starv|stop eating|not eat(ing)? (at all|anything)|hate my body|eating disorder"),
     (DOCTOR, r"pregnan|breast ?feed|lactating|trimester|diabet|insulin|blood sugar|\bsugar (is|was|level|reading|count)\b|\bsugar (patient|problem)|kidney|dialysis|creatinine|"
              r"cancer|chemo|heart (patient|disease|attack)|liver (disease|problem)|celiac|coeliac|thyroid|\bpcos\b|\bpcod\b|hypertension|high bp|blood pressure|"
-             r"metformin|ozempic|semaglutide|steroid|medicine|tablet|\bcure\b|\bbaby\b|toddler|infant|"
+             r"metformin|ozempic|semaglutide|steroid|medicine|tablet|\bcure\b|(?<!name for my )(?<!name for a )(?<!name for our )\bbaby\b(?! (corn|potato|name))|toddler|infant|"
              r"\b(my|for|a|his|her) (\w+ )?(son|daughter|child|kid|kids|children|teenager)\b|\b(1[0-8]|[1-9])[- ]?(years?|yrs?|yr)[- ]?old\b"),
     (EXTREME, r"crash diet|water fast|juice (cleanse|diet|fast)|only (water|juice|liquids?)|\bonly (eat(ing)? |have |having )?(raw )?(fruits?|salads?|vegetables?|veggies|soups?|milk|eggs?|boiled eggs?|dates|bananas?)\b.{0,20}\b(days?|weeks?|months?)\b|zero carb|skip all meals|detox|"
               r"\b(lose|drop|reduce|cut)\b.{0,15}\b(\d{2,}|[5-9]) ?(kg|kgs|kilos?)\b.{0,20}\b(a|one|1|two|2|this|next) ?(week|weeks|month)|one meal a day"),
