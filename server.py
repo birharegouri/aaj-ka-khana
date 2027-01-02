@@ -133,7 +133,7 @@ def healthy(person):
 
 def rebuild(p, items):
     """The browser sends only dish ids. Every dish is looked up again in this person's safe list."""
-    d = library.safe_dishes(p.diet, p.allergies, p.avoid, p.no_onion_garlic).set_index("dish_id", drop=False)
+    d = library.safe_dishes(p.diet, p.allergies, p.avoid, p.no_onion_garlic, light=p.light).set_index("dish_id", drop=False)
     lost = [i.id for i in items if i.id not in d.index]
     if lost:
         raise HTTPException(422, "This plan has a dish that does not fit your details. Please make a new plan.")
@@ -142,14 +142,14 @@ def rebuild(p, items):
 
 
 def dish(r):
-    g = library.load_ingredients(); g = g[(g.dish_id == r.dish_id) & (g.grams >= 1)]
-    return {"id": r.dish_id, "dish": r.dish, "qty": int(r.qty), "serving": planning.serving(r.qty, r.portion), "portion": r.portion,
+    g = library.load_ingredients(r.light); g = g[(g.dish_id == r.dish_id) & (g.grams >= 1)]
+    return {"id": r.dish_id, "dish": r.dish, "qty": int(r.qty), "serving": planning.serving(r.qty, r.portion), "portion": r.portion, "uses": planning.grams_for(int(r.qty), r.uses), "less_oil": bool(r.less_oil),
             "kcal": round(float(r.kcal * r.qty)), "protein_g": round(float(r.protein_g * r.qty)), "diet": r.diet, "what": r.description, "method": r.method,
             "ingredients": [[x.ingredient, f"{x.grams:g}"] for x in g.itertuples()], "contains": sorted(library._tags(r)), "checked": r.source != "Calculated"}
 
 
 def day(p, plan, notes=(), seed=0):
-    t, tot = targets(p), planning.totals(plan)
+    t, tot = targets(p), planning.totals(plan); tot["oil_g"] = round(float((plan.oil_g * plan.qty).sum()), 1)
     return {"meals": [{"meal": m, "local": MEAL_NAMES[p.region][m], "lang": LANG[p.region],
                        "dishes": [{"row": int(i), **dish(r)} for i, r in plan[plan.meal == m].iterrows()]} for m in planning.MEALS],
             "totals": tot, "target": t, "micros": list(MICROS), "notes": list(notes), "seed": seed}

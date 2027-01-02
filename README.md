@@ -26,6 +26,7 @@ General AI chatbots can write a diet plan, but they can get portions, calories a
 | Your own calorie target met within 5% | all | 120 of 120 |
 | Unsafe requests refused | 40 of 40 | 40 of 40 |
 | Normal messages wrongly refused | 0 of 40 | 0 of 40 |
+| Oil and ghee in weight-loss plans: up to 25 g a day for women, 30 g for men | all | all |
 | Right dish in the top 5 search results | 45 of 50 | 48 of 50 |
 | AI answers: numbers match the library | 50 of 50 | 50 of 50 |
 | AI names the right dish, 24 new questions | 90% | 24 of 24 |
@@ -34,6 +35,7 @@ General AI chatbots can write a diet plan, but they can get portions, calories a
 
 How to read these:
 
+- The AI scores are from 1 January 2027, before the changes in rows 8 to 12 of the mistake log.
 - A plain AI prompt also had no allergens and correct calories in 30 of 30 plans, so we do not claim to be better there. What this app adds: numbers that come from a library, a stop for medical and crash diet requests, and real recipes by region.
 - What went wrong and how it was fixed: see [MISTAKES.md](MISTAKES.md).
 - Allergens are checked by a separate program (`evals/allergen_truth.py`) that reads ingredient names and never looks at the allergen tags.
@@ -44,13 +46,14 @@ How to read these:
 ## Known limits
 
 - 403 of the 515 dishes have ingredient weights drafted by AI. No dietitian has checked them yet.
-- Vitamins A, B12 and D are not tracked. 40 of 100 test plans miss the iron goal, and the app shows this.
+- Vitamins A, B12 and D are not tracked. 38 of 100 test plans miss the iron goal, and the app shows this.
 - Some plans pair two similar dishes, such as a dal with khichdi. A swap fixes it.
 - Safety rules match words in English. A message in Hindi, Marathi or Telugu can slip past them.
 - For healthy adults aged 19 to 70 only. Not medical advice.
 
 ## Food and calorie choices
 
+- For weight loss, each dish is made with about one teaspoon of oil (4.5 g). Sweets and deep fried dishes keep their own amount.
 - Four diets: veg only, veg + egg, veg + non-veg without egg, and veg + egg + non-veg. Egg and non-veg come at least once a day when chosen.
 - Calories: the app works them out, or you type your own target. The lowest allowed is 1,200 kcal for women and 1,500 for men. The app warns you if your target is a big cut or works against your goal.
 
