@@ -20,7 +20,7 @@ WORDS = {"dahi": "curd", "flattened": "poha", "turai": "tori ridge", "turia": "t
          "mungfali": "peanut", "sprouts": "sprouted", "chickpea": "chana", "chickpeas": "chana", "gram flour": "besan", "lentil": "dal", "lentils": "dal", "pappu": "dal", "varan": "dal", "sabji": "sabzi vegetable",
          "sabzi": "vegetable", "bhaji": "vegetable", "kura": "vegetable curry", "koora": "vegetable curry", "sago": "sabudana", "kidney beans": "rajma", "sorrel": "gongura", "roti": "roti flatbread", "chapati": "phulka", "chapathi": "phulka", "nutri": "soya", "nutrela": "soya",
          "buttermilk": "curd chaas majjiga", "fasting": "fasting upvas", "upvas": "fasting", "vrat": "fasting", "sweet": "sweet jaggery sugar", "amti": "curry", "rassa": "curry", "usal": "curry", "jhunka": "zunka", "leafy": "spinach fenugreek amaranth bathua gongura mustard sorrel", "greens": "spinach fenugreek amaranth bathua gongura mustard sorrel", "kaju": "cashew", "badam": "almond", "pista": "pistachio", "akhrot": "walnut", "saag": "spinach mustard bathua", "palkachi": "spinach", "methichi": "fenugreek", "keema": "mince", "kheema": "mince"}
-STOP = set("am him her his he she they them eats eating cooking a an the is are i me my can you give tell what which how to of for with in on and or some any something please made make making style cook want need like do does have has dish dishes recipe recipes food eat good best suggest show idea ideas use using there it that from today tonight calorie calories kcal under over below above less more than high low rich gram grams within max min least most protein iron calcium fibre fiber light heavy lighter quick quicker quickly fast first guest guests family friends husband wife kids people yesterday tomorrow time times minute minutes day days take takes put keep much many should could would will when why who where one two three plate katori bowl serving piece pieces another else other same different option options main choice healthy tasty simple easy office party home thing things something without anything everything nothing today now later please thanks okay suggest suggestion options change changed replace swap instead had ate eat eating having non veg nonveg vegetarian sunday saturday weekend special monsoon rainy rain season winter summer grandmother grandma mother mom mummy nani dadi aaji ajji amma home-made homemade traditional style ok okay per person favourite weight gain loss lose maintain list buy shopping grocery groceries boring bored hate hates this these those suit suits left skip remove good bad enough getting total together full whole only used use just too cut".split())
+STOP = set("am him her his he she they them eats eating cooking a an the is are i me my can you give tell what which how to of for with in on and or some any something please made make making style cook want need like do does have has dish dishes recipe recipes food eat good best suggest show idea ideas use using there it that from today tonight calorie calories kcal under over below above less more than high low rich gram grams within max min least most protein iron calcium fibre fiber light heavy lighter quick quicker quickly fast first guest guests family friends husband wife kids people yesterday tomorrow time times minute minutes day days take takes put keep much many should could would will when why who where one two three plate katori bowl serving piece pieces another else other same different option options main choice healthy tasty simple easy office party home thing things something without anything everything nothing today now later please thanks okay suggest suggestion options change changed replace swap instead had ate eat eating having non veg nonveg vegetarian sunday saturday weekend special monsoon rainy rain season winter summer grandmother grandma mother mom mummy nani dadi aaji ajji amma home-made homemade traditional style ok okay per person favourite weight gain loss lose maintain list buy shopping grocery groceries boring bored hate hates this these those suit suits left skip remove good bad enough getting total together full whole only used use just too cut ka ki ke da di de wala wali wale vala vali chi cha che".split())
 PLAIN = re.compile(r"[a-z]+ [a-z]+( [a-z]+)?")
 MEAL = {"Breakfast": r"breakfast|nashta|tiffin|morning", "Lunch": r"\blunch", "Dinner": r"\bdinner|\bnight", "Snack": r"snack|evening|tea time"}
 REGION = {"Maharashtra": r"maharashtra|marathi|maharashtrian|kolhapur|malvani|khandesh", "Telugu": r"telugu|andhra|telangana|hyderabadi?", "North India": r"north indian?|punjabi|rajasthani|kashmiri"}
@@ -32,6 +32,16 @@ NONVEG = r"\bnon.?veg"
 OCCASION = r"sunday|weekend|monsoon|rainy|grand ?(ma|mother)|\bnani\b|\bdadi\b|aaji|ajji|amma\b|traditional"
 THAN = r"(?:more|less|higher|lower|better)\s+(?:\w+\s+)?than\s+([a-z]+)"          # 'more protein than paneer' is not a search for paneer
 TYPE = {"Chutney": r"chutney|pachadi|\bpodi\b", "Drink": r"\bdrink", "Salad": r"salad|koshimbir", "Treat": r"\bsweets?\b|dessert|\bmithai", "One-pot": r"rice dish|one.?pot"}
+
+
+GENERAL = {"gourd", "flat", "leave", "bean", "raw"}          # 'lauki' is bottle gourd, and 'gourd' alone would also bring the bitter one
+
+
+@lru_cache
+def _means():
+    """Every home word with the library's words for it: the short list above and the names in three languages."""
+    from .languages import home_words
+    both = {k: f"{v} {WORDS.get(k, '')}".strip() for k, v in home_words().items()}; return {**WORDS, **both}
 
 
 def _stem(w):
@@ -47,7 +57,7 @@ def _index():
     """For each dish: the words in its name and description, its ingredients, and its method."""
     d = load(); ing = load_ingredients().groupby("dish_id").ingredient.apply(" ".join)
     def grow(text):   # add the English word for every home word, so 'vangi' also counts as 'brinjal'
-        w = _words(text); return set(w) | {_stem(y) for x in w for y in WORDS.get(x, "").split()}
+        w = _words(text); return set(w) | {_stem(y) for x in w for y in _means().get(x, "").split()}
     fields = [(grow(r.dish + " " + r.description), grow(ing.get(r.dish_id, "")), grow(r.method)) for r in d.itertuples()]
     df = {}
     for name, ingr, meth in fields:
@@ -64,7 +74,8 @@ def _query(text, idf):
     for w in _words(text):
         if w in STOP or len(w) < 2:
             continue
-        alt = {w} | {_stem(x) for x in WORDS.get(w, "").split()}
+        alt = {w} | {_stem(x) for x in _means().get(w, "").split()}
+        if len(alt) > 1 and w not in GENERAL: alt = alt - GENERAL or alt
         if not alt & idf.keys():
             alt |= set(get_close_matches(w, idf.keys(), n=1, cutoff=0.81))
         out.append(alt)
@@ -76,13 +87,14 @@ def search(question, allowed=None, n=5, light=False, region=None):
     d, fields, idf, c, Cn = _index()
     if light:                                          # same dishes in the same order, with less oil
         d = load(True)
-    q = question.lower(); than = {x for x in re.findall(THAN, q)}; q = re.sub(THAN, lambda m: m[0].split(" than")[0], q)
+    from .languages import understand
+    q = understand(question).lower(); than = {x for x in re.findall(THAN, q)}; q = re.sub(THAN, lambda m: m[0].split(" than")[0], q)
     q = re.sub(r"instead of (the |my )?[a-z]+", " ", q)          # 'instead of fish give chicken' is a search for chicken
     if re.search(r"\bleafy|\bgreens\b", q):
         q = re.sub(r"\bvegetables?\b|\bsabzis?\b", " ", q)          # 'leafy' already says what kind of vegetable
     nonveg = re.search(NONVEG, q); q = re.sub(NONVEG + r"\w*", " ", q)          # before 'non' or 'veg' is read as a food
     without = re.findall(r"(?:without|no|not|avoid|except)\s+([a-z]+)(?:\s+(?:or|and)\s+([a-z]+))?", q)
-    banned = {x for pair in without for x in pair if x} - {"more", "than", "too"} | {x for x in than if x in WORDS or x in _index()[2]}
+    banned = {x for pair in without for x in pair if x} - {"more", "than", "too"} | {x for x in than if x in _means() or x in _index()[2]}
     clean = re.sub(r"(?:without|no|not|avoid|except)\s+[a-z]+(?:\s+(?:or|and)\s+[a-z]+)?", " ", q)
     topic = clean
     for pat in [*REGION.values(), *MEAL.values()]:     # these are already used as filters below
@@ -133,7 +145,7 @@ def search(question, allowed=None, n=5, light=False, region=None):
             score += 0.35 * (d.dish_type == t).values
     if banned:
         ing = load_ingredients()
-        stopwords = {w2 for b in banned for w2 in (b, *WORDS.get(b, "").split())}
+        stopwords = {w2 for b in banned for w2 in (b, *_means().get(b, "").split())}
         bad = ing[ing.ingredient.str.lower().map(lambda s: any(x in s for x in stopwords))].dish_id
         keep &= ~d.dish_id.isin(bad).values
     for group, sign in ((MORE, 1), (LESS, -1)):

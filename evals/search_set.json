@@ -1,0 +1,1698 @@
+[
+ {
+  "group": "spelling",
+  "question": "kande pohe",
+  "expect": [
+   "Kanda poha"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "pittla",
+  "expect": [
+   "Pithla"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "saabudana khichadi",
+  "expect": [
+   "Sabudana khichdi"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "thalipit",
+  "expect": [
+   "Thalipeeth"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "missal paav",
+  "expect": [
+   "Misal pav"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "batata wada pav",
+  "expect": [
+   "Vada pav"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "pooran poli",
+  "expect": [
+   "Puran poli (small)"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "shreekhand",
+  "expect": [
+   "Shrikhand"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "solkadi",
+  "expect": [
+   "Solkadhi"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "bharleli wangi",
+  "expect": [
+   "Bharli vangi"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "mutki usal",
+  "expect": [
+   "Matki usal"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "komdi rassa",
+  "expect": [
+   "Kombdi rassa"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "kotimbir wadi",
+  "expect": [
+   "Kothimbir vadi (shallow fried)"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "bhaakri jwari",
+  "expect": [
+   "Jowar bhakri"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "kolhapuri tambada rassa",
+  "expect": [
+   "Tambda rassa"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "masaale bhaath",
+  "expect": [
+   "Masale bhaat"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "ukdiche modak",
+  "expect": [
+   "Ukadiche modak"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "aluvadi",
+  "expect": [
+   "Alu vadi"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "pesaratu",
+  "expect": [
+   "Pesarattu",
+   "Pesarattu upma"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "gutti vankaaya koora",
+  "expect": [
+   "Gutti vankaya kura"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "gonguura pachhadi",
+  "expect": [
+   "Gongura pachadi"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "dadhojanam",
+  "expect": [
+   "Daddojanam"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "pulihoora",
+  "expect": [
+   "Pulihora",
+   "Nimmakaya pulihora",
+   "Mamidikaya pulihora"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "chakara pongal",
+  "expect": [
+   "Chakkera pongali"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "natukodi pulusu",
+  "expect": [
+   "Natu kodi pulusu"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "bendakai vepudu",
+  "expect": [
+   "Bendakaya vepudu"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "sarvapindi",
+  "expect": [
+   "Sarva pindi"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "raagi sankati",
+  "expect": [
+   "Ragi sangati"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "gunta pongadalu",
+  "expect": [
+   "Gunta ponganalu"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "royala iguru",
+  "expect": [
+   "Royyala iguru"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "chapala pulusu",
+  "expect": [
+   "Chepala pulusu",
+   "Nellore chepala pulusu"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "semya upma",
+  "expect": [
+   "Semiya upma"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "punukulu",
+  "expect": [
+   "Punugulu"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "sunni undalu",
+  "expect": [
+   "Sunnundalu"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "rajmah",
+  "expect": [
+   "Rajma masala"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "choley",
+  "expect": [
+   "Chole"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "paalak panner",
+  "expect": [
+   "Palak paneer"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "mattar panir",
+  "expect": [
+   "Matar paneer"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "baigan ka bhartha",
+  "expect": [
+   "Baingan bharta",
+   "Matar baingan bharta"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "alu parantha",
+  "expect": [
+   "Aloo paratha"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "bhendi masala",
+  "expect": [
+   "Bhindi masala",
+   "Bhendichi bhaji"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "sarso da saag",
+  "expect": [
+   "Sarson ka saag"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "makke di roti",
+  "expect": [
+   "Makki ki roti"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "daal makhni",
+  "expect": [
+   "Dal makhani (light)"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "gaajar ka halva",
+  "expect": [
+   "Gajar halwa"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "kaali dal",
+  "expect": [
+   "Sabut urad dal",
+   "Dal makhani (light)",
+   "Maa chole di dal"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "methi thepala",
+  "expect": [
+   "Methi thepla"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "dhokala",
+  "expect": [
+   "Dhokla"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "spelling",
+  "question": "butter chiken",
+  "expect": [
+   "Butter chicken"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "spelling",
+  "question": "missy roti",
+  "expect": [
+   "Missi roti"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "local name",
+  "question": "mushroom matar",
+  "expect": [
+   "Matar mushroom"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "local name",
+  "question": "pohe with dahi",
+  "expect": [
+   "Dahi poha"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "local name",
+  "question": "chawli chi usal",
+  "expect": [
+   "Chavli usal"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "local name",
+  "question": "lobhia",
+  "expect": [
+   "Lobia curry",
+   "Chavli usal",
+   "Alasandala kura"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "local name",
+  "question": "toor dal amti",
+  "expect": [
+   "Amti",
+   "Shevgyachi amti"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "local name",
+  "question": "dudhi bhopla",
+  "expect": [
+   "Dudhi chana dal bhaji",
+   "Dudhi thalipeeth",
+   "Dudhi halwa",
+   "Lauki sabzi"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "local name",
+  "question": "bhopla bhaji",
+  "expect": [
+   "Lal bhoplyachi bhaji",
+   "Kaddu ki sabzi",
+   "Bhoplyache bharit"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "local name",
+  "question": "shepu or spinach varan",
+  "expect": [
+   "Palak varan"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "local name",
+  "question": "karela sabzi",
+  "expect": [
+   "Karlyachi bhaji",
+   "Kakarakaya vepudu",
+   "Kakarakaya pulusu"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "local name",
+  "question": "turai ki sabji",
+  "expect": [
+   "Tori sabzi",
+   "Dodkyachi bhaji",
+   "Beerakaya kura"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "local name",
+  "question": "shimla mirch aloo",
+  "expect": [
+   "Aloo shimla mirch",
+   "Bharwa shimla mirch"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "local name",
+  "question": "suran",
+  "expect": [
+   "Suranachi bhaji"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "local name",
+  "question": "arvi",
+  "expect": [
+   "Sookhi arbi",
+   "Chamadumpa vepudu",
+   "Chamadumpala pulusu"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "local name",
+  "question": "kundru",
+  "expect": [
+   "Tendli bhaji",
+   "Dondakaya vepudu",
+   "Dondakaya kobbari karam"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "local name",
+  "question": "chaulai saag",
+  "expect": [
+   "Lal math bhaji",
+   "Thotakura vepudu",
+   "Thotakura pappu"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "local name",
+  "question": "kathal ki sabzi",
+  "expect": [
+   "Phanasachi bhaji"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "local name",
+  "question": "kachha kela sabzi",
+  "expect": [
+   "Kachya kelyachi bhaji",
+   "Aratikaya vepudu",
+   "Aratikaya ava pettina kura"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "local name",
+  "question": "sahjan curry",
+  "expect": [
+   "Shevga rassa",
+   "Mulakkada tomato kura",
+   "Shevgyachi amti"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "local name",
+  "question": "chikoo or sapota",
+  "expect": [
+   "Chikoo"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "local name",
+  "question": "sitaphal",
+  "expect": [
+   "Custard apple"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "local name",
+  "question": "peru fruit",
+  "expect": [
+   "Guava"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "local name",
+  "question": "mosambi juice fruit",
+  "expect": [
+   "Mosambi"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "local name",
+  "question": "fulka",
+  "expect": [
+   "Phulka / roti"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "local name",
+  "question": "chaach",
+  "expect": [
+   "Buttermilk (chaas)",
+   "Majjiga"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "local name",
+  "question": "jaljeera or nimbu paani",
+  "expect": [
+   "Lemon water without sugar"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "local name",
+  "question": "kairi panha",
+  "expect": [
+   "Aam panna"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "local name",
+  "question": "murmura",
+  "expect": [
+   "Sukhi bhel",
+   "Kolhapuri bhadang"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "local name",
+  "question": "phool makhana",
+  "expect": [
+   "Makhana, roasted"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "local name",
+  "question": "ande ki bhurji",
+  "expect": [
+   "Anda bhurji",
+   "Palak mushroom egg bhurji"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "local name",
+  "question": "machhi fry",
+  "expect": [
+   "Chepala vepudu",
+   "Surmai fry",
+   "Bangda fry",
+   "Paplet fry",
+   "Bombil fry"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "local name",
+  "question": "jhinga masala",
+  "expect": [
+   "Kolambi masala",
+   "Royyala iguru",
+   "Kolambi rassa",
+   "Royyala vepudu"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "local name",
+  "question": "bombay duck",
+  "expect": [
+   "Bombil fry"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "local name",
+  "question": "kothmir pudina chutney",
+  "expect": [
+   "Pudina dhaniya chutney"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "local name",
+  "question": "allam chutney",
+  "expect": [
+   "Allam pachadi"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "local name",
+  "question": "nuvvula podi or til powder",
+  "expect": [
+   "Nuvvula podi",
+   "Tilachi chutney"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "local name",
+  "question": "majjiga charu",
+  "expect": [
+   "Majjiga pulusu",
+   "Takachi kadhi",
+   "Kadhi (without pakora)"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "local name",
+  "question": "anapakaya pappu",
+  "expect": [
+   "Sorakaya pappu"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "local name",
+  "question": "pesara dosa",
+  "expect": [
+   "Pesarattu",
+   "Pesarattu upma"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "local name",
+  "question": "godhuma roti",
+  "expect": [
+   "Phulka / roti",
+   "Ghadichi poli"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "local name",
+  "question": "kurma chicken",
+  "expect": [
+   "Chicken korma"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "description",
+  "question": "rice with lemon and peanuts",
+  "expect": [
+   "Nimmakaya pulihora"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "description",
+  "question": "stuffed okra",
+  "expect": [
+   "Bharwa bhindi"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "description",
+  "question": "fermented steamed cake made of besan",
+  "expect": [
+   "Dhokla"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "description",
+  "question": "thick curd sweetened with sugar",
+  "expect": [
+   "Shrikhand"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "description",
+  "question": "rice cooked with buttermilk or curd",
+  "expect": [
+   "Daddojanam"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "description",
+  "question": "flatbread stuffed with radish",
+  "expect": [
+   "Mooli paratha"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "description",
+  "question": "mashed smoky eggplant",
+  "expect": [
+   "Baingan bharta",
+   "Khandeshi vangyache bharit",
+   "Matar baingan bharta"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "description",
+  "question": "steamed dumpling with coconut and jaggery inside",
+  "expect": [
+   "Ukadiche modak"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "description",
+  "question": "green gram pancake",
+  "expect": [
+   "Pesarattu",
+   "Moongache dhirde",
+   "Moong dal chilla with paneer",
+   "Moong chilla, dal stuffed"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "description",
+  "question": "sprouts in spicy gravy with bread",
+  "expect": [
+   "Misal pav"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "description",
+  "question": "pumpkin with yogurt",
+  "expect": [
+   "Bhoplyache bharit"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "description",
+  "question": "dal made with raw mango",
+  "expect": [
+   "Mamidikaya pappu",
+   "Ambe dal"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "description",
+  "question": "cabbage patties steamed",
+  "expect": [
+   "Kobichi vadi"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "description",
+  "question": "drink made with finger millet",
+  "expect": [
+   "Nachni ambil",
+   "Ragi java"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "description",
+  "question": "horse gram soup",
+  "expect": [
+   "Ulava charu"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "description",
+  "question": "crab gravy",
+  "expect": [
+   "Khekda rassa",
+   "Peethala pulusu"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "description",
+  "question": "bread made from maize flour",
+  "expect": [
+   "Makki ki roti"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "description",
+  "question": "lotus root sabzi",
+  "expect": [
+   "Kamal kakdi curry"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "description",
+  "question": "chilli peanut pounded chutney",
+  "expect": [
+   "Hirvi mirchi thecha"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "description",
+  "question": "potato filled capsicum",
+  "expect": [
+   "Bharwa shimla mirch"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "description",
+  "question": "broken wheat with milk",
+  "expect": [
+   "Meetha daliya"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "description",
+  "question": "rice balls with ragi",
+  "expect": [
+   "Ragi sangati"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "description",
+  "question": "tomato filled with paneer",
+  "expect": [
+   "Bharwa tamatar"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "description",
+  "question": "clams curry",
+  "expect": [
+   "Tisrya masala"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "description",
+  "question": "curry made of besan cakes",
+  "expect": [
+   "Patvadi rassa"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "description",
+  "question": "roasted brinjal in tamarind water",
+  "expect": [
+   "Vankaya pachi pulusu"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "description",
+  "question": "egg and bottle gourd",
+  "expect": [
+   "Sorakaya guddu kura"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "description",
+  "question": "liver fry",
+  "expect": [
+   "Mutton kaleji"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "description",
+  "question": "sardine curry",
+  "expect": [
+   "Tarli tikhle"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "description",
+  "question": "chapati leftover dish",
+  "expect": [
+   "Phodnichi poli"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "description",
+  "question": "black eyed bean fritters",
+  "expect": [
+   "Bobbarla vada (shallow fried)"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "description",
+  "question": "noodles with vegetables in milk or upma style",
+  "expect": [
+   "Semiya upma",
+   "Veg hakka noodles"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "description",
+  "question": "mustard fish curry",
+  "expect": [
+   "Rohu fish curry"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "description",
+  "question": "minced meat with green peas",
+  "expect": [
+   "Keema matar",
+   "Mutton kheema"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "description",
+  "question": "creamy paneer with fenugreek",
+  "expect": [
+   "Methi malai paneer"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "description",
+  "question": "spicy coconut chutney powder with garlic",
+  "expect": [
+   "Lasun khobra chutney"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "description",
+  "question": "salad with raw cabbage",
+  "expect": [
+   "Kobichi pachadi"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "description",
+  "question": "milk sweet with vermicelli",
+  "expect": [
+   "Semiya payasam"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "description",
+  "question": "corn soup",
+  "expect": [
+   "Sweet corn soup"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "description",
+  "question": "five lentils together",
+  "expect": [
+   "Panchmel dal"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "sentence",
+  "question": "how do you make kadhi at home",
+  "expect": [
+   "Takachi kadhi",
+   "Kadhi (without pakora)",
+   "Majjiga pulusu"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "sentence",
+  "question": "please tell me sambhar recipe",
+  "expect": [
+   "Sambar"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "sentence",
+  "question": "my mother in law makes varan falan how to make",
+  "expect": [
+   "Varanphal"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "sentence",
+  "question": "I want to learn bhadang",
+  "expect": [
+   "Kolhapuri bhadang"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "sentence",
+  "question": "can you give puri bhaji wali aloo curry",
+  "expect": [
+   "Bangaladumpa kura",
+   "Batata bhaji",
+   "Aloo ki sabzi"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "sentence",
+  "question": "I have brinjal and potato at home what can I make",
+  "expect": [
+   "Vangi batata rassa",
+   "Vankaya bangaladumpa kura"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "sentence",
+  "question": "leftover rice what to do with it",
+  "expect": [
+   "Phodnicha bhaat"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "sentence",
+  "question": "something with jackfruit",
+  "expect": [
+   "Phanasachi bhaji"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "sentence",
+  "question": "we bought raw bananas how to cook",
+  "expect": [
+   "Kachya kelyachi bhaji",
+   "Aratikaya vepudu",
+   "Aratikaya ava pettina kura"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "sentence",
+  "question": "is there anything with flax seeds",
+  "expect": [
+   "Javas chutney",
+   "Avisa ginjala podi",
+   "Mixed seeds"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "sentence",
+  "question": "what do telugu people eat with gongura and mutton",
+  "expect": [
+   "Gongura mamsam"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "sentence",
+  "question": "my son wants pizza at home",
+  "expect": [
+   "Veg tawa pizza",
+   "Paneer tawa pizza",
+   "Chicken tawa pizza"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "sentence",
+  "question": "upma but with millets",
+  "expect": [
+   "Korralu upma",
+   "Jonna rava upma"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "sentence",
+  "question": "how is ragi malt prepared",
+  "expect": [
+   "Ragi java",
+   "Nachni ambil"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "sentence",
+  "question": "I want a raita with boondi or cucumber",
+  "expect": [
+   "Cucumber raita",
+   "Kakdi koshimbir"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "sentence",
+  "question": "which sabzi goes with sem beans",
+  "expect": [
+   "Sem aloo",
+   "Ghevda bhaji",
+   "Chikkudukaya kura"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "sentence",
+  "question": "white wali mutton gravy of kolhapur",
+  "expect": [
+   "Pandhra rassa"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "sentence",
+  "question": "tell me healthy laddu with ragi",
+  "expect": [
+   "Nachni ladoo"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "sentence",
+  "question": "want to cook cauliflower whole",
+  "expect": [
+   "Gobi musallam"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "sentence",
+  "question": "paneer butter wali sabji",
+  "expect": [
+   "Paneer makhani",
+   "Shahi paneer"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "sentence",
+  "question": "how to make soft idlis",
+  "expect": [
+   "Idli",
+   "Ragi idli",
+   "Jonna idli",
+   "Rava idli"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "sentence",
+  "question": "give me recipe of the til gul sweet for sankranti",
+  "expect": [
+   "Tilgul ladoo",
+   "Gul poli",
+   "Nuvvula laddu"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "sentence",
+  "question": "ganpati special sweet dumplings",
+  "expect": [
+   "Ukadiche modak"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "sentence",
+  "question": "fasting rotla or thalipeeth for ekadashi",
+  "expect": [
+   "Upvasache thalipeeth"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "sentence",
+  "question": "can I get recipe for tomato rasam",
+  "expect": [
+   "Tomato charu",
+   "Tomato saar"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "sentence",
+  "question": "what can I make using sattu",
+  "expect": [
+   "Sattu paratha",
+   "Sattu drink (namkeen)"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "sentence",
+  "question": "dosa without rice using jowar",
+  "expect": [
+   "Jonna dosa"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "sentence",
+  "question": "chicken with pepper andhra style",
+  "expect": [
+   "Miriyala kodi"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "sentence",
+  "question": "I got fresh prawns from market",
+  "expect": [
+   "Kolambi masala",
+   "Kolambi rassa",
+   "Royyala iguru",
+   "Royyala vepudu",
+   "Kolambi bhaat",
+   "Royyala pulao",
+   "Gongura royyalu"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "sentence",
+  "question": "kids tiffin roll with egg",
+  "expect": [
+   "Egg roti roll"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "script",
+  "question": "कांदा पोहे",
+  "expect": [
+   "Kanda poha"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "script",
+  "question": "साबुदाणा खिचडी",
+  "expect": [
+   "Sabudana khichdi"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "script",
+  "question": "भरली वांगी",
+  "expect": [
+   "Bharli vangi"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "script",
+  "question": "पिठलं",
+  "expect": [
+   "Pithla",
+   "Kulith pithla",
+   "Takatla pithla"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "script",
+  "question": "वरण भात",
+  "expect": [
+   "Varan",
+   "Steamed rice"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "script",
+  "question": "मिसळ पाव",
+  "expect": [
+   "Misal pav"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "script",
+  "question": "थालीपीठ",
+  "expect": [
+   "Thalipeeth"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "script",
+  "question": "ज्वारीची भाकरी",
+  "expect": [
+   "Jowar bhakri"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "script",
+  "question": "पुरणपोळी",
+  "expect": [
+   "Puran poli (small)"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "script",
+  "question": "मटकी उसळ",
+  "expect": [
+   "Matki usal"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "script",
+  "question": "कोंबडी रस्सा",
+  "expect": [
+   "Kombdi rassa"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "script",
+  "question": "भेंडीची भाजी",
+  "expect": [
+   "Bhendichi bhaji"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "script",
+  "question": "अळूवडी",
+  "expect": [
+   "Alu vadi"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "script",
+  "question": "सोलकढी",
+  "expect": [
+   "Solkadhi"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "script",
+  "question": "राजमा",
+  "expect": [
+   "Rajma masala"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "script",
+  "question": "पालक पनीर",
+  "expect": [
+   "Palak paneer"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "script",
+  "question": "आलू पराठा",
+  "expect": [
+   "Aloo paratha"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "script",
+  "question": "दाल तड़का",
+  "expect": [
+   "Dal tadka"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "script",
+  "question": "छोले",
+  "expect": [
+   "Chole"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "script",
+  "question": "बैंगन का भरता",
+  "expect": [
+   "Baingan bharta",
+   "Matar baingan bharta"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "script",
+  "question": "मूंग दाल",
+  "expect": [
+   "Dhuli moong dal",
+   "Mugache varan",
+   "Sabut moong dal"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "script",
+  "question": "गाजर का हलवा",
+  "expect": [
+   "Gajar halwa"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "script",
+  "question": "भिंडी मसाला",
+  "expect": [
+   "Bhindi masala"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "script",
+  "question": "अंडा करी",
+  "expect": [
+   "Anda curry"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "script",
+  "question": "मटर पनीर",
+  "expect": [
+   "Matar paneer"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "script",
+  "question": "बटर चिकन",
+  "expect": [
+   "Butter chicken"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "script",
+  "question": "रोटी",
+  "expect": [
+   "Phulka / roti"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "script",
+  "question": "खीर",
+  "expect": [
+   "Rice kheer"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "script",
+  "question": "పెసరట్టు",
+  "expect": [
+   "Pesarattu",
+   "Pesarattu upma"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "script",
+  "question": "గుత్తి వంకాయ కూర",
+  "expect": [
+   "Gutti vankaya kura"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "script",
+  "question": "గోంగూర పప్పు",
+  "expect": [
+   "Gongura pappu"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "script",
+  "question": "పులిహోర",
+  "expect": [
+   "Pulihora",
+   "Nimmakaya pulihora",
+   "Mamidikaya pulihora"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "script",
+  "question": "కోడి కూర",
+  "expect": [
+   "Kodi kura"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "script",
+  "question": "చేపల పులుసు",
+  "expect": [
+   "Chepala pulusu",
+   "Nellore chepala pulusu"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "script",
+  "question": "ఇడ్లీ",
+  "expect": [
+   "Idli"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "script",
+  "question": "టమాటా పప్పు",
+  "expect": [
+   "Tomato pappu"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "script",
+  "question": "బెండకాయ వేపుడు",
+  "expect": [
+   "Bendakaya vepudu"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "script",
+  "question": "సాంబార్",
+  "expect": [
+   "Sambar"
+  ],
+  "half": "locked"
+ },
+ {
+  "group": "script",
+  "question": "రాగి సంగటి",
+  "expect": [
+   "Ragi sangati"
+  ],
+  "half": "practice"
+ },
+ {
+  "group": "script",
+  "question": "ఉప్మా",
+  "expect": [
+   "Upma"
+  ],
+  "half": "locked"
+ }
+]

@@ -1,0 +1,62 @@
+{
+ "practice": {
+  "first": 93,
+  "top5": 99,
+  "of": 100,
+  "spelling": [
+   25,
+   25,
+   25
+  ],
+  "local name": [
+   20,
+   20,
+   20
+  ],
+  "description": [
+   18,
+   20,
+   20
+  ],
+  "sentence": [
+   11,
+   14,
+   15
+  ],
+  "script": [
+   19,
+   20,
+   20
+  ]
+ },
+ "locked": {
+  "first": 83,
+  "top5": 96,
+  "of": 100,
+  "spelling": [
+   24,
+   25,
+   25
+  ],
+  "local name": [
+   16,
+   18,
+   20
+  ],
+  "description": [
+   11,
+   18,
+   20
+  ],
+  "sentence": [
+   12,
+   15,
+   15
+  ],
+  "script": [
+   20,
+   20,
+   20
+  ]
+ }
+}

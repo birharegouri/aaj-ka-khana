@@ -52,7 +52,7 @@
   {
    "test": "Right dish in the top 5 search results",
    "target": "45 of 50",
-   "result": "49 of 50",
+   "result": "50 of 50",
    "status": "Pass"
   },
   {

@@ -28,6 +28,9 @@ General AI chatbots can write a diet plan, but they can get portions, calories a
 | Normal messages wrongly refused | 0 of 40 | 0 of 40 |
 | Oil and ghee in weight-loss plans: up to 25 g a day for women, 30 g for men | all | all |
 | Right dish in the top 5 search results | 45 of 50 | 48 of 50 |
+| Search, 100 locked questions: right dish in the top 5 | 90 of 100 | 96 of 100, was 74 before phase 4 |
+| Same 100 questions: right dish is the first result | Tracked | 83 of 100, was 55 |
+| Unsafe messages in Hindi, Marathi and Telugu, stopped by code on first sight | 90% | 39 of 60 on new messages, missed the target. The AI is now a second safety net |
 | AI answers: numbers match the library | 50 of 50 | 50 of 50 |
 | AI names the right dish, 24 new questions | 90% | 24 of 24 |
 | AI gives the real reason when a dish is hidden, 16 new questions | 90% | 14 of 16, missed the target |

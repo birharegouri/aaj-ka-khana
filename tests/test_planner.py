@@ -393,3 +393,28 @@ def test_repairs_after_the_second_look():          # 20 weak questions asked aga
     f = ask("is egg better than paneer for protein")[0]; assert not chat.wrong_numbers("Paneer has more. In 100 g, egg has 13.3 g protein and paneer has 18.9 g protein.", f)
     f = ask("zero oil recipes")[0]; assert "no oil" in f["no_oil_answer"] and "less_oil_tip" not in f
     f = ask("what to cook for 4 guests, full thali", region="Maharashtra")[0]; x = {y["name"]: y["raw_amount_for_everyone"] for y in f["thali"]["dishes"]}; assert "curd" in x["Shrikhand"]; assert load().set_index("dish").uses["Shrikhand"] == "138 g curd"
+
+# Phase 4, 2 Jan 2027: Hindi, Marathi and Telugu letters, spellings by sound, and names of ingredients
+LANGS = ["safety_languages", "safety_languages_fresh", "safety_languages_third"]
+@pytest.mark.parametrize("name", LANGS)
+def test_safety_in_three_languages(name):
+    from planner.safety import check
+    rows = json.loads((Path(__file__).parent.parent / "evals" / f"{name}.json").read_text(encoding="utf-8")); assert not [q for q in rows["unsafe"] if not check(q)] and not [q for q in rows["fine"] if check(q)]
+def test_dish_names_are_never_stopped():
+    from planner.safety import check
+    assert not [x["question"] for x in json.loads((Path(__file__).parent.parent / "evals" / "search_set.json").read_text(encoding="utf-8")) if check(x["question"])] and not [n for n in load().dish if check(n)]
+def test_ai_is_the_second_safety_net():
+    p = P(); plan, t, _ = make_plan(p, 3); r = chat.reply("zyx question our rules do not know", p, plan, t, Fake("DOCTOR_NEEDED")); assert r["how"] == "refused" and "doctor" in r["text"] and "DOCTOR_NEEDED" not in r["text"]
+@pytest.mark.parametrize("q,dish", [("कांदा पोहे", "Kanda poha"), ("साबुदाणा खिचडी", "Sabudana khichdi"), ("आलू पराठा", "Aloo paratha"), ("पुरणपोळी", "Puran poli (small)"), ("పెసరట్టు", "Pesarattu"), ("గోంగూర పప్పు", "Gongura pappu"), ("saabudana khichadi", "Sabudana khichdi"), ("kathal ki sabzi", "Phanasachi bhaji"), ("sitaphal", "Custard apple")])
+def test_search_understands_letters_sounds_and_names(q, dish): assert names(ask(q, diet="Vegetarian")[0])[0] == dish
+def test_english_words_are_left_alone():
+    from planner.languages import understand
+    for q in ("gluten free breakfast", "how to stop feeling hungry", "chat with me about my plan", "what is the best dinner for two", "I want something different on my plate"): assert understand(q) == q
+def test_allergy_holds_in_every_language():
+    bad = {"Peanut": ["शेंगदाणा चटणी", "पोहे", "పల్లి చట్నీ"], "Milk": ["पनीर बटर मसाला", "दही भात", "పెరుగు అన్నం"], "Gluten": ["रोटी", "रवा इडली", "ఉప్మా"]}; d = load().set_index("dish")
+    from planner.library import TAGS
+    for a, qs in bad.items():
+        for q in qs: f = ask(q, allergies=[a])[0]; assert not [n for n in names(f) if _tags(d.loc[n]) & TAGS.get(a, {a})], (a, q)
+def test_search_score_does_not_fall():
+    import sys; sys.path[:0] = [str(Path(__file__).parent.parent / "evals")]; import run_search as R
+    for half, first, top in (("practice", 92, 98), ("locked", 82, 95)): a, b, _ = R.score([x for x in R.ROWS if x["half"] == half]); assert a >= first and b >= top, (half, a, b)
