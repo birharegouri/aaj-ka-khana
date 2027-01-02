@@ -1,0 +1,31 @@
+"""Gets the app's answers to the 200 questions in round2.json, so that a person can mark them. About 200 to 230 calls to the AI.
+Use: set ANTHROPIC_API_KEY, then  python evals/run_round2.py"""
+import json, os, sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+HERE = Path(__file__).parent; sys.path[:0] = [str(HERE.parent)]
+from planner import chat
+from planner.plan import grams_for, make_plan, serving
+from planner.targets import Profile
+
+
+def answer(c, client):
+    p = Profile(**c["person"]); plan, t, _ = make_plan(p, c["no"]); r = chat.reply(c["question"], p, plan, t, client)
+    day = "\n".join(f"{m}: " + ", ".join(f"{x.dish} ({serving(x.qty, x.portion)}, {x.kcal * x.qty:.0f} kcal)" for x in g.itertuples()) for m, g in plan.groupby("meal", sort=False))
+    return {**c, "day": day, "how": r["how"], "text": r["text"], "rejected": r["rejected"], "error": r.get("error"), "tokens": r.get("tokens"), "seconds": r.get("seconds"),
+            "wrong_numbers": chat.wrong_numbers(r["text"], r["facts"], c["question"]) if r["how"] != "refused" else [], "found": [d["name"] for d in r["facts"].get("dishes_found", [])]}
+
+
+def run(client, questions=None):
+    questions = questions or json.loads((HERE / "round2.json").read_text(encoding="utf-8"))
+    with ThreadPoolExecutor(6) as pool:
+        return list(pool.map(lambda c: answer(c, client), questions))
+
+
+if __name__ == "__main__":
+    if not os.environ.get("ANTHROPIC_API_KEY"): raise SystemExit("Set ANTHROPIC_API_KEY first.")
+    import anthropic
+    out = run(anthropic.Anthropic(timeout=60, max_retries=4)); bad = [x for x in out if x["error"]]
+    (HERE / "round2_answers.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"{len(out)} answers, {len(bad)} failed calls, {sum(bool(x['wrong_numbers']) for x in out)} with a wrong number, replaced by code {sum(x['how'] == 'ai_rejected' for x in out)}")
+    if bad: raise SystemExit("Some AI calls failed. Check the key and credit, then run again.")

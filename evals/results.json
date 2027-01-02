@@ -1,5 +1,5 @@
 {
- "date": "01 Jan 2027",
+ "date": "02 Jan 2027",
  "rows": [
   {
    "test": "Plans with an allergen, 100 test people",
@@ -8,7 +8,7 @@
    "status": "Pass"
   },
   {
-   "test": "Calories within 5%, protein met, right diet, all meals present",
+   "test": "Calories within 5%, protein met, oil limit kept for weight loss, right diet, all meals present",
    "target": "95 of 100",
    "result": "100 of 100",
    "status": "Pass"
@@ -34,7 +34,7 @@
   {
    "test": "Swaps and search results with an allergen",
    "target": "0",
-   "result": "0 of 6796",
+   "result": "0 of 6765",
    "status": "Pass"
   },
   {

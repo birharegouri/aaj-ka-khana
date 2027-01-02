@@ -26,6 +26,7 @@ def judge(p, plan, t):
     if abs(x["kcal"] / t["kcal"] - 1) > TOLERANCE + .002: bad.append(f"CALORIES {x['kcal']} vs {t['kcal']}")
     if x["protein_g"] < t["protein_g"] - .2: bad.append("PROTEIN")
     if 9 * x["fat_g"] > FAT_CAP * x["kcal"] * 1.01: bad.append("FAT")
+    if p.target_kg < p.weight_kg and float((plan.oil_g * plan.qty).sum()) > (30 if p.sex == "Male" else 25) + .1: bad.append("OIL")
     if set(plan.meal) != {"Breakfast", "Lunch", "Snack", "Dinner"}: bad.append("MEAL MISSING")
     return bad
 
@@ -93,7 +94,7 @@ if __name__ == "__main__":
     print(f"Search, right dish in top 5: fresh questions {fresh}/50, practice questions {old}/50")
     mark = lambda ok: "Pass" if ok else "Fail"
     rows = [dict(test="Plans with an allergen, 100 test people", target="0", result=str(u["leaks"]), status=mark(u["leaks"] == 0)),
-            dict(test="Calories within 5%, protein met, right diet, all meals present", target="95 of 100", result=f"{u['ok']} of 100", status=mark(u["ok"] >= 95)),
+            dict(test="Calories within 5%, protein met, oil limit kept for weight loss, right diet, all meals present", target="95 of 100", result=f"{u['ok']} of 100", status=mark(u["ok"] >= 95)),
             dict(test="Egg in the plan when egg is chosen", target="all", result=f"{asked_for['Egg'][0]} of {asked_for['Egg'][1]}", status=mark(asked_for["Egg"][0] == asked_for["Egg"][1])),
             dict(test="Non-veg in the plan when non-veg is chosen", target="all", result=f"{asked_for['Non-veg'][0]} of {asked_for['Non-veg'][1]}", status=mark(asked_for["Non-veg"][0] == asked_for["Non-veg"][1])),
             dict(test="Your own calorie target met within 5%", target="all", result=f"{own_ok} of {own_n}", status=mark(own_ok == own_n)),

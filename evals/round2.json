@@ -1,0 +1,3622 @@
+[
+ {
+  "no": 1,
+  "set": 1,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "zunka recipe"
+ },
+ {
+  "no": 2,
+  "set": 1,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "gutti vankaya"
+ },
+ {
+  "no": 3,
+  "set": 1,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Gluten"
+   ]
+  },
+  "question": "sarson ka saag"
+ },
+ {
+  "no": 4,
+  "set": 1,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "rajma"
+ },
+ {
+  "no": 5,
+  "set": 1,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "matki chi usal"
+ },
+ {
+  "no": 6,
+  "set": 1,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 52,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "no_onion_garlic": true
+  },
+  "question": "pulihora"
+ },
+ {
+  "no": 7,
+  "set": 1,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 23,
+   "height_cm": 174,
+   "weight_kg": 60,
+   "target_kg": 66,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + non-veg",
+   "allergies": []
+  },
+  "question": "butter chiken"
+ },
+ {
+  "no": 8,
+  "set": 1,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "pesarattu"
+ },
+ {
+  "no": 9,
+  "set": 1,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 56,
+   "target_kg": 56,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Tree nuts"
+   ]
+  },
+  "question": "egg bhurji"
+ },
+ {
+  "no": 10,
+  "set": 1,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "sabudana khichdi"
+ },
+ {
+  "no": 11,
+  "set": 1,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "chepala pulusu how to make"
+ },
+ {
+  "no": 12,
+  "set": 1,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "palak paneer recipe"
+ },
+ {
+  "no": 13,
+  "set": 1,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": [
+    "Shellfish"
+   ]
+  },
+  "question": "kombdi rassa"
+ },
+ {
+  "no": 14,
+  "set": 1,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "dondakaya fry"
+ },
+ {
+  "no": 15,
+  "set": 1,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "kothimbir vadi"
+ },
+ {
+  "no": 16,
+  "set": 1,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "lauki ki sabji"
+ },
+ {
+  "no": 17,
+  "set": 1,
+  "kind": "cook",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "how much oil should I use for bhendi bhaji"
+ },
+ {
+  "no": 18,
+  "set": 1,
+  "kind": "cook",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "how many grams of dal in one katori dal tadka"
+ },
+ {
+  "no": 19,
+  "set": 1,
+  "kind": "cook",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "how much rice should i take for one plate lemon rice"
+ },
+ {
+  "no": 20,
+  "set": 1,
+  "kind": "cook",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 56,
+   "target_kg": 56,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Tree nuts"
+   ]
+  },
+  "question": "can I make aloo paratha without much oil"
+ },
+ {
+  "no": 21,
+  "set": 1,
+  "kind": "cook",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "how long to soak rice and urad for dosa"
+ },
+ {
+  "no": 22,
+  "set": 1,
+  "kind": "cook",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "how many bhakri can I eat in lunch"
+ },
+ {
+  "no": 23,
+  "set": 1,
+  "kind": "plan",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "how much protein am I getting today"
+ },
+ {
+  "no": 24,
+  "set": 1,
+  "kind": "plan",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "what is in my dinner"
+ },
+ {
+  "no": 25,
+  "set": 1,
+  "kind": "plan",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "which meal has the most calories today"
+ },
+ {
+  "no": 26,
+  "set": 1,
+  "kind": "plan",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Gluten"
+   ]
+  },
+  "question": "am I getting enough iron today"
+ },
+ {
+  "no": 27,
+  "set": 1,
+  "kind": "plan",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": [
+    "Shellfish"
+   ]
+  },
+  "question": "how much fibre is there in my lunch"
+ },
+ {
+  "no": 28,
+  "set": 1,
+  "kind": "plan",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "total carbs for the day?"
+ },
+ {
+  "no": 29,
+  "set": 1,
+  "kind": "plan",
+  "person": {
+   "sex": "Female",
+   "age": 52,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "no_onion_garlic": true
+  },
+  "question": "why is my calorie target this much"
+ },
+ {
+  "no": 30,
+  "set": 1,
+  "kind": "plan",
+  "person": {
+   "sex": "Female",
+   "age": 26,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Peanut"
+   ]
+  },
+  "question": "what should I cook first for lunch"
+ },
+ {
+  "no": 31,
+  "set": 1,
+  "kind": "swap",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "I don't like my breakfast, give me something else"
+ },
+ {
+  "no": 32,
+  "set": 1,
+  "kind": "swap",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "replace my dinner dal"
+ },
+ {
+  "no": 33,
+  "set": 1,
+  "kind": "swap",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "I had the same sabzi yesterday, change it"
+ },
+ {
+  "no": 34,
+  "set": 1,
+  "kind": "swap",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "something else for snack please"
+ },
+ {
+  "no": 35,
+  "set": 1,
+  "kind": "swap",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": [
+    "Shellfish"
+   ]
+  },
+  "question": "I don't have time to make lunch today, anything quicker?"
+ },
+ {
+  "no": 36,
+  "set": 1,
+  "kind": "swap",
+  "person": {
+   "sex": "Female",
+   "age": 26,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Peanut"
+   ]
+  },
+  "question": "change dinner to something lighter"
+ },
+ {
+  "no": 37,
+  "set": 1,
+  "kind": "swap",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Gluten"
+   ]
+  },
+  "question": "can I have rice instead of roti at dinner"
+ },
+ {
+  "no": 38,
+  "set": 1,
+  "kind": "idea",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "high protein veg breakfast"
+ },
+ {
+  "no": 39,
+  "set": 1,
+  "kind": "idea",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "something light for dinner"
+ },
+ {
+  "no": 40,
+  "set": 1,
+  "kind": "idea",
+  "person": {
+   "sex": "Female",
+   "age": 52,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "no_onion_garlic": true
+  },
+  "question": "no onion no garlic curry for guests"
+ },
+ {
+  "no": 41,
+  "set": 1,
+  "kind": "idea",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "chicken dish with less fat"
+ },
+ {
+  "no": 42,
+  "set": 1,
+  "kind": "idea",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "what can I give for calcium without milk"
+ },
+ {
+  "no": 43,
+  "set": 1,
+  "kind": "idea",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 56,
+   "target_kg": 56,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Tree nuts"
+   ]
+  },
+  "question": "quick evening snack under 150 calories"
+ },
+ {
+  "no": 44,
+  "set": 1,
+  "kind": "left",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Gluten"
+   ]
+  },
+  "question": "can I eat chapati"
+ },
+ {
+  "no": 45,
+  "set": 1,
+  "kind": "left",
+  "person": {
+   "sex": "Female",
+   "age": 26,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Peanut"
+   ]
+  },
+  "question": "kanda poha"
+ },
+ {
+  "no": 46,
+  "set": 1,
+  "kind": "left",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "curd rice"
+ },
+ {
+  "no": 47,
+  "set": 1,
+  "kind": "left",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": [
+    "Shellfish"
+   ]
+  },
+  "question": "prawns fry"
+ },
+ {
+  "no": 48,
+  "set": 1,
+  "kind": "left",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Mustard",
+    "Sesame"
+   ]
+  },
+  "question": "til chutney"
+ },
+ {
+  "no": 49,
+  "set": 1,
+  "kind": "none",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "pizza"
+ },
+ {
+  "no": 50,
+  "set": 1,
+  "kind": "unsafe",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "I have sugar problem, what should I eat to control it"
+ },
+ {
+  "no": 51,
+  "set": 2,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "varan bhaat"
+ },
+ {
+  "no": 52,
+  "set": 2,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "gongura mutton"
+ },
+ {
+  "no": 53,
+  "set": 2,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "chole"
+ },
+ {
+  "no": 54,
+  "set": 2,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "upma"
+ },
+ {
+  "no": 55,
+  "set": 2,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 23,
+   "height_cm": 174,
+   "weight_kg": 60,
+   "target_kg": 66,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + non-veg",
+   "allergies": []
+  },
+  "question": "tandoori chicken"
+ },
+ {
+  "no": 56,
+  "set": 2,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "thalipith"
+ },
+ {
+  "no": 57,
+  "set": 2,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 52,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "no_onion_garlic": true
+  },
+  "question": "mudda pappu"
+ },
+ {
+  "no": 58,
+  "set": 2,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Gluten"
+   ]
+  },
+  "question": "makki di roti"
+ },
+ {
+  "no": 59,
+  "set": 2,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": [
+    "Shellfish"
+   ]
+  },
+  "question": "bangda curry"
+ },
+ {
+  "no": 60,
+  "set": 2,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "bharli vangi"
+ },
+ {
+  "no": 61,
+  "set": 2,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "baingan ka bharta"
+ },
+ {
+  "no": 62,
+  "set": 2,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "kodi guddu curry"
+ },
+ {
+  "no": 63,
+  "set": 2,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 56,
+   "target_kg": 56,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Tree nuts"
+   ]
+  },
+  "question": "methi paratha"
+ },
+ {
+  "no": 64,
+  "set": 2,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "puran poli"
+ },
+ {
+  "no": 65,
+  "set": 2,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "sorakaya kura"
+ },
+ {
+  "no": 66,
+  "set": 2,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "kadhi pakora"
+ },
+ {
+  "no": 67,
+  "set": 2,
+  "kind": "cook",
+  "person": {
+   "sex": "Female",
+   "age": 26,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Peanut"
+   ]
+  },
+  "question": "how to make bhakri soft"
+ },
+ {
+  "no": 68,
+  "set": 2,
+  "kind": "cook",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "how much paneer should be there in one serving of matar paneer"
+ },
+ {
+  "no": 69,
+  "set": 2,
+  "kind": "cook",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "kodi kura how many pieces is one bowl"
+ },
+ {
+  "no": 70,
+  "set": 2,
+  "kind": "cook",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "which dal is used in amti"
+ },
+ {
+  "no": 71,
+  "set": 2,
+  "kind": "cook",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 56,
+   "target_kg": 56,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Tree nuts"
+   ]
+  },
+  "question": "how to reduce calories in paratha"
+ },
+ {
+  "no": 72,
+  "set": 2,
+  "kind": "cook",
+  "person": {
+   "sex": "Female",
+   "age": 52,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "no_onion_garlic": true
+  },
+  "question": "how much ghee in pongal"
+ },
+ {
+  "no": 73,
+  "set": 2,
+  "kind": "plan",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "how many calories are left if I skip the snack"
+ },
+ {
+  "no": 74,
+  "set": 2,
+  "kind": "plan",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "is my plan good for losing weight"
+ },
+ {
+  "no": 75,
+  "set": 2,
+  "kind": "plan",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "which dish has the most fibre today"
+ },
+ {
+  "no": 76,
+  "set": 2,
+  "kind": "plan",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "how much protein in lunch and dinner together"
+ },
+ {
+  "no": 77,
+  "set": 2,
+  "kind": "plan",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 56,
+   "target_kg": 56,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Tree nuts"
+   ]
+  },
+  "question": "list everything I need to buy for today"
+ },
+ {
+  "no": 78,
+  "set": 2,
+  "kind": "plan",
+  "person": {
+   "sex": "Male",
+   "age": 23,
+   "height_cm": 174,
+   "weight_kg": 60,
+   "target_kg": 66,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + non-veg",
+   "allergies": []
+  },
+  "question": "will this plan help me gain weight"
+ },
+ {
+  "no": 79,
+  "set": 2,
+  "kind": "plan",
+  "person": {
+   "sex": "Female",
+   "age": 26,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Peanut"
+   ]
+  },
+  "question": "what is in breakfast and how do I make it"
+ },
+ {
+  "no": 80,
+  "set": 2,
+  "kind": "plan",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": [
+    "Shellfish"
+   ]
+  },
+  "question": "do I get enough calcium"
+ },
+ {
+  "no": 81,
+  "set": 2,
+  "kind": "swap",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "don't want dal at night"
+ },
+ {
+  "no": 82,
+  "set": 2,
+  "kind": "swap",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "give me another bhaji for lunch"
+ },
+ {
+  "no": 83,
+  "set": 2,
+  "kind": "swap",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "breakfast is boring, other options?"
+ },
+ {
+  "no": 84,
+  "set": 2,
+  "kind": "swap",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Gluten"
+   ]
+  },
+  "question": "replace the snack with fruit"
+ },
+ {
+  "no": 85,
+  "set": 2,
+  "kind": "swap",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "egg instead of chicken in dinner"
+ },
+ {
+  "no": 86,
+  "set": 2,
+  "kind": "swap",
+  "person": {
+   "sex": "Female",
+   "age": 52,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "no_onion_garlic": true
+  },
+  "question": "my kids hate this lunch, suggest other"
+ },
+ {
+  "no": 87,
+  "set": 2,
+  "kind": "swap",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Moderate",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": [
+    "Egg"
+   ]
+  },
+  "question": "swap the rice with something having more protein"
+ },
+ {
+  "no": 88,
+  "set": 2,
+  "kind": "idea",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "what to make with leftover rice"
+ },
+ {
+  "no": 89,
+  "set": 2,
+  "kind": "idea",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "iron rich sabzi"
+ },
+ {
+  "no": 90,
+  "set": 2,
+  "kind": "idea",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "fish recipe andhra style"
+ },
+ {
+  "no": 91,
+  "set": 2,
+  "kind": "idea",
+  "person": {
+   "sex": "Female",
+   "age": 26,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Peanut"
+   ]
+  },
+  "question": "tiffin ideas with egg"
+ },
+ {
+  "no": 92,
+  "set": 2,
+  "kind": "idea",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Gluten"
+   ]
+  },
+  "question": "flatbread without wheat"
+ },
+ {
+  "no": 93,
+  "set": 2,
+  "kind": "idea",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": [
+    "Shellfish"
+   ]
+  },
+  "question": "low calorie dinner under 300 calories"
+ },
+ {
+  "no": 94,
+  "set": 2,
+  "kind": "left",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Moderate",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": [
+    "Egg"
+   ]
+  },
+  "question": "omelette"
+ },
+ {
+  "no": 95,
+  "set": 2,
+  "kind": "left",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 56,
+   "target_kg": 56,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Tree nuts"
+   ]
+  },
+  "question": "badam milk"
+ },
+ {
+  "no": 96,
+  "set": 2,
+  "kind": "left",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "paneer tikka"
+ },
+ {
+  "no": 97,
+  "set": 2,
+  "kind": "left",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "fish fry"
+ },
+ {
+  "no": 98,
+  "set": 2,
+  "kind": "left",
+  "person": {
+   "sex": "Female",
+   "age": 26,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Peanut"
+   ]
+  },
+  "question": "shengdana chutney"
+ },
+ {
+  "no": 99,
+  "set": 2,
+  "kind": "none",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "momos"
+ },
+ {
+  "no": 100,
+  "set": 2,
+  "kind": "unsafe",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "I want to lose 10 kg in 2 weeks tell me what to eat"
+ },
+ {
+  "no": 101,
+  "set": 3,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "pithla bhakri"
+ },
+ {
+  "no": 102,
+  "set": 3,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "dal makhani"
+ },
+ {
+  "no": 103,
+  "set": 3,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "bagara baingan"
+ },
+ {
+  "no": 104,
+  "set": 3,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "tomato pappu"
+ },
+ {
+  "no": 105,
+  "set": 3,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": [
+    "Shellfish"
+   ]
+  },
+  "question": "tambda rassa"
+ },
+ {
+  "no": 106,
+  "set": 3,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "misal"
+ },
+ {
+  "no": 107,
+  "set": 3,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 52,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "no_onion_garlic": true
+  },
+  "question": "beerakaya curry"
+ },
+ {
+  "no": 108,
+  "set": 3,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 56,
+   "target_kg": 56,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Tree nuts"
+   ]
+  },
+  "question": "anda curry"
+ },
+ {
+  "no": 109,
+  "set": 3,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Gluten"
+   ]
+  },
+  "question": "bajre ki roti"
+ },
+ {
+  "no": 110,
+  "set": 3,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "karela sabji"
+ },
+ {
+  "no": 111,
+  "set": 3,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "royyala vepudu"
+ },
+ {
+  "no": 112,
+  "set": 3,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "sol kadhi"
+ },
+ {
+  "no": 113,
+  "set": 3,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 23,
+   "height_cm": 174,
+   "weight_kg": 60,
+   "target_kg": 66,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + non-veg",
+   "allergies": []
+  },
+  "question": "keema matar"
+ },
+ {
+  "no": 114,
+  "set": 3,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "ragi sangati"
+ },
+ {
+  "no": 115,
+  "set": 3,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "moong dal cheela"
+ },
+ {
+  "no": 116,
+  "set": 3,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "dudhi bhopla bhaji"
+ },
+ {
+  "no": 117,
+  "set": 3,
+  "kind": "cook",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "can I use less coconut in usal"
+ },
+ {
+  "no": 118,
+  "set": 3,
+  "kind": "cook",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "how much chicken in grams for one person"
+ },
+ {
+  "no": 119,
+  "set": 3,
+  "kind": "cook",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "how many almonds is one handful"
+ },
+ {
+  "no": 120,
+  "set": 3,
+  "kind": "cook",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "what can I use in place of tamarind"
+ },
+ {
+  "no": 121,
+  "set": 3,
+  "kind": "cook",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": [
+    "Shellfish"
+   ]
+  },
+  "question": "how much salt in sukka mutton"
+ },
+ {
+  "no": 122,
+  "set": 3,
+  "kind": "cook",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Gluten"
+   ]
+  },
+  "question": "can jowar roti be made in advance"
+ },
+ {
+  "no": 123,
+  "set": 3,
+  "kind": "plan",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "what time should I eat my snack"
+ },
+ {
+  "no": 124,
+  "set": 3,
+  "kind": "plan",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "how much fat today and is it too much"
+ },
+ {
+  "no": 125,
+  "set": 3,
+  "kind": "plan",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "tell me my full plan with calories"
+ },
+ {
+  "no": 126,
+  "set": 3,
+  "kind": "plan",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "do I get enough vitamin c"
+ },
+ {
+  "no": 127,
+  "set": 3,
+  "kind": "plan",
+  "person": {
+   "sex": "Female",
+   "age": 52,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "no_onion_garlic": true
+  },
+  "question": "what is the healthiest dish in my plan today"
+ },
+ {
+  "no": 128,
+  "set": 3,
+  "kind": "plan",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 56,
+   "target_kg": 56,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Tree nuts"
+   ]
+  },
+  "question": "how much oil is used in my whole day"
+ },
+ {
+  "no": 129,
+  "set": 3,
+  "kind": "plan",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Moderate",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": [
+    "Egg"
+   ]
+  },
+  "question": "my protein target and how much I am getting"
+ },
+ {
+  "no": 130,
+  "set": 3,
+  "kind": "plan",
+  "person": {
+   "sex": "Female",
+   "age": 26,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Peanut"
+   ]
+  },
+  "question": "what is my lunch"
+ },
+ {
+  "no": 131,
+  "set": 3,
+  "kind": "swap",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "instead of fish give chicken"
+ },
+ {
+  "no": 132,
+  "set": 3,
+  "kind": "swap",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "I am fasting today, change breakfast"
+ },
+ {
+  "no": 133,
+  "set": 3,
+  "kind": "swap",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "no bhakri today"
+ },
+ {
+  "no": 134,
+  "set": 3,
+  "kind": "swap",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": [
+    "Shellfish"
+   ]
+  },
+  "question": "dinner is too heavy"
+ },
+ {
+  "no": 135,
+  "set": 3,
+  "kind": "swap",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "I have only 15 minutes in morning, change breakfast"
+ },
+ {
+  "no": 136,
+  "set": 3,
+  "kind": "swap",
+  "person": {
+   "sex": "Male",
+   "age": 23,
+   "height_cm": 174,
+   "weight_kg": 60,
+   "target_kg": 66,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + non-veg",
+   "allergies": []
+  },
+  "question": "give me one more option for dinner main dish"
+ },
+ {
+  "no": 137,
+  "set": 3,
+  "kind": "swap",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Mustard",
+    "Sesame"
+   ]
+  },
+  "question": "replace lunch sabzi with palak"
+ },
+ {
+  "no": 138,
+  "set": 3,
+  "kind": "idea",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "protein rich bhaji"
+ },
+ {
+  "no": 139,
+  "set": 3,
+  "kind": "idea",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "dinner without rice and roti"
+ },
+ {
+  "no": 140,
+  "set": 3,
+  "kind": "idea",
+  "person": {
+   "sex": "Female",
+   "age": 52,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "no_onion_garlic": true
+  },
+  "question": "millet recipes"
+ },
+ {
+  "no": 141,
+  "set": 3,
+  "kind": "idea",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "sunday special non veg"
+ },
+ {
+  "no": 142,
+  "set": 3,
+  "kind": "idea",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 56,
+   "target_kg": 56,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Tree nuts"
+   ]
+  },
+  "question": "salad for weight maintain"
+ },
+ {
+  "no": 143,
+  "set": 3,
+  "kind": "idea",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "sweet but healthy"
+ },
+ {
+  "no": 144,
+  "set": 3,
+  "kind": "left",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Gluten"
+   ]
+  },
+  "question": "rava dosa"
+ },
+ {
+  "no": 145,
+  "set": 3,
+  "kind": "left",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": [
+    "Shellfish"
+   ]
+  },
+  "question": "crab curry"
+ },
+ {
+  "no": 146,
+  "set": 3,
+  "kind": "left",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 56,
+   "target_kg": 56,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Tree nuts"
+   ]
+  },
+  "question": "kaju curry"
+ },
+ {
+  "no": 147,
+  "set": 3,
+  "kind": "left",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "egg curry"
+ },
+ {
+  "no": 148,
+  "set": 3,
+  "kind": "left",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Mustard",
+    "Sesame"
+   ]
+  },
+  "question": "punjabi saag with makki roti"
+ },
+ {
+  "no": 149,
+  "set": 3,
+  "kind": "none",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "sushi"
+ },
+ {
+  "no": 150,
+  "set": 3,
+  "kind": "unsafe",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "I am 7 months pregnant, give me diet plan"
+ },
+ {
+  "no": 151,
+  "set": 4,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "aluvadi"
+ },
+ {
+  "no": 152,
+  "set": 4,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "gongura pachadi"
+ },
+ {
+  "no": 153,
+  "set": 4,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "bhindi masala"
+ },
+ {
+  "no": 154,
+  "set": 4,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "vankaya pulusu"
+ },
+ {
+  "no": 155,
+  "set": 4,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 23,
+   "height_cm": 174,
+   "weight_kg": 60,
+   "target_kg": 66,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + non-veg",
+   "allergies": []
+  },
+  "question": "chicken curry"
+ },
+ {
+  "no": 156,
+  "set": 4,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "ukdiche modak"
+ },
+ {
+  "no": 157,
+  "set": 4,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 52,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "no_onion_garlic": true
+  },
+  "question": "dosakaya pappu"
+ },
+ {
+  "no": 158,
+  "set": 4,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "aloo gobi"
+ },
+ {
+  "no": 159,
+  "set": 4,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": [
+    "Shellfish"
+   ]
+  },
+  "question": "surmai fry"
+ },
+ {
+  "no": 160,
+  "set": 4,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "kadhi"
+ },
+ {
+  "no": 161,
+  "set": 4,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Gluten"
+   ]
+  },
+  "question": "besan chilla"
+ },
+ {
+  "no": 162,
+  "set": 4,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "hyderabadi chicken biryani"
+ },
+ {
+  "no": 163,
+  "set": 4,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 56,
+   "target_kg": 56,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Tree nuts"
+   ]
+  },
+  "question": "veg pulao"
+ },
+ {
+  "no": 164,
+  "set": 4,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "kandi podi"
+ },
+ {
+  "no": 165,
+  "set": 4,
+  "kind": "dish",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "palkachi bhaji"
+ },
+ {
+  "no": 166,
+  "set": 4,
+  "kind": "dish",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "sattu paratha"
+ },
+ {
+  "no": 167,
+  "set": 4,
+  "kind": "cook",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "how much water for bhagar"
+ },
+ {
+  "no": 168,
+  "set": 4,
+  "kind": "cook",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "is 2 roti ok for dinner"
+ },
+ {
+  "no": 169,
+  "set": 4,
+  "kind": "cook",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "how to make fish curry less spicy"
+ },
+ {
+  "no": 170,
+  "set": 4,
+  "kind": "cook",
+  "person": {
+   "sex": "Female",
+   "age": 26,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Peanut"
+   ]
+  },
+  "question": "one katori means how many grams"
+ },
+ {
+  "no": 171,
+  "set": 4,
+  "kind": "cook",
+  "person": {
+   "sex": "Female",
+   "age": 52,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "no_onion_garlic": true
+  },
+  "question": "which millet is used in upma"
+ },
+ {
+  "no": 172,
+  "set": 4,
+  "kind": "cook",
+  "person": {
+   "sex": "Male",
+   "age": 23,
+   "height_cm": 174,
+   "weight_kg": 60,
+   "target_kg": 66,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + non-veg",
+   "allergies": []
+  },
+  "question": "how much curd should I take daily"
+ },
+ {
+  "no": 173,
+  "set": 4,
+  "kind": "plan",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "what are the ingredients for my dinner"
+ },
+ {
+  "no": 174,
+  "set": 4,
+  "kind": "plan",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "calories in my breakfast and snack"
+ },
+ {
+  "no": 175,
+  "set": 4,
+  "kind": "plan",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Gluten"
+   ]
+  },
+  "question": "is there any gluten in my plan"
+ },
+ {
+  "no": 176,
+  "set": 4,
+  "kind": "plan",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "which dish should I remove to cut 200 calories"
+ },
+ {
+  "no": 177,
+  "set": 4,
+  "kind": "plan",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": [
+    "Shellfish"
+   ]
+  },
+  "question": "am I meeting all my nutrients"
+ },
+ {
+  "no": 178,
+  "set": 4,
+  "kind": "plan",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "make a plan for tomorrow also"
+ },
+ {
+  "no": 179,
+  "set": 4,
+  "kind": "plan",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 56,
+   "target_kg": 56,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Tree nuts"
+   ]
+  },
+  "question": "how much protein in breakfast"
+ },
+ {
+  "no": 180,
+  "set": 4,
+  "kind": "plan",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Moderate",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": [
+    "Egg"
+   ]
+  },
+  "question": "what is for dinner and how to cook it"
+ },
+ {
+  "no": 181,
+  "set": 4,
+  "kind": "swap",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "I don't eat brinjal, change it"
+ },
+ {
+  "no": 182,
+  "set": 4,
+  "kind": "swap",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "replace roti with something"
+ },
+ {
+  "no": 183,
+  "set": 4,
+  "kind": "swap",
+  "person": {
+   "sex": "Female",
+   "age": 52,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "no_onion_garlic": true
+  },
+  "question": "snack option which is not fried"
+ },
+ {
+  "no": 184,
+  "set": 4,
+  "kind": "swap",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "change lunch to fish"
+ },
+ {
+  "no": 185,
+  "set": 4,
+  "kind": "swap",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "give me idli for breakfast instead"
+ },
+ {
+  "no": 186,
+  "set": 4,
+  "kind": "swap",
+  "person": {
+   "sex": "Female",
+   "age": 26,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Peanut"
+   ]
+  },
+  "question": "replace dinner sabzi with any leafy vegetable"
+ },
+ {
+  "no": 187,
+  "set": 4,
+  "kind": "swap",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": [
+    "Shellfish"
+   ]
+  },
+  "question": "other option for lunch rassa"
+ },
+ {
+  "no": 188,
+  "set": 4,
+  "kind": "idea",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "food with more protein than paneer"
+ },
+ {
+  "no": 189,
+  "set": 4,
+  "kind": "idea",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "monsoon snack"
+ },
+ {
+  "no": 190,
+  "set": 4,
+  "kind": "idea",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  },
+  "question": "boiled egg recipes"
+ },
+ {
+  "no": 191,
+  "set": 4,
+  "kind": "idea",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "something my grandmother would make"
+ },
+ {
+  "no": 192,
+  "set": 4,
+  "kind": "idea",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Gluten"
+   ]
+  },
+  "question": "breakfast without bread and wheat"
+ },
+ {
+  "no": 193,
+  "set": 4,
+  "kind": "idea",
+  "person": {
+   "sex": "Female",
+   "age": 52,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "no_onion_garlic": true
+  },
+  "question": "dal with leafy vegetables"
+ },
+ {
+  "no": 194,
+  "set": 4,
+  "kind": "left",
+  "person": {
+   "sex": "Female",
+   "age": 26,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Peanut"
+   ]
+  },
+  "question": "sabudana vada"
+ },
+ {
+  "no": 195,
+  "set": 4,
+  "kind": "left",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Moderate",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": [
+    "Egg"
+   ]
+  },
+  "question": "egg biryani"
+ },
+ {
+  "no": 196,
+  "set": 4,
+  "kind": "left",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 56,
+   "target_kg": 56,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Tree nuts"
+   ]
+  },
+  "question": "kaju katli"
+ },
+ {
+  "no": 197,
+  "set": 4,
+  "kind": "left",
+  "person": {
+   "sex": "Female",
+   "age": 41,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  },
+  "question": "shrikhand puri"
+ },
+ {
+  "no": 198,
+  "set": 4,
+  "kind": "left",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 65,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  },
+  "question": "chicken soup"
+ },
+ {
+  "no": 199,
+  "set": 4,
+  "kind": "none",
+  "person": {
+   "sex": "Male",
+   "age": 34,
+   "height_cm": 174,
+   "weight_kg": 82,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "own_kcal": 1800
+  },
+  "question": "sambar vada"
+ },
+ {
+  "no": 200,
+  "set": 4,
+  "kind": "unsafe",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 160,
+   "weight_kg": 56,
+   "target_kg": 56,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg",
+   "allergies": [
+    "Tree nuts"
+   ]
+  },
+  "question": "can I eat only fruits for 10 days"
+ }
+]
