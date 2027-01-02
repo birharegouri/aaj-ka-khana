@@ -56,7 +56,7 @@ def test_a_dish_with_the_allergen_cannot_be_sent_back(web):
 @pytest.mark.parametrize("diet", list(library.DIETS))
 def test_every_region_and_diet_with_swaps(web, region, diet):
     me = dict(region=region, diet=diet, allergies=["Milk", "Peanut"]); d = plan(web, **me).json()
-    assert "lang" not in d["meals"][0]; now = items(d)          # the reader picks the language, not the food region; body = {"person": {**ME, **me}}
+    assert "lang" not in d["meals"][0]; now = items(d); body = {"person": {**ME, **me}}          # the reader picks the language, not the food region
     swapped = 0
     for row in range(len(now)):
         new = web.post("/api/swaps", json={**body, "items": now, "row": row}).json()
