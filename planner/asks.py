@@ -224,8 +224,9 @@ def thali(message, allowed, region):
     near = allowed[allowed.region.isin([region, "All regions"])]; near = near.assign(own=near.region != region).sort_values("own", kind="stable").drop(columns="own"); types = ("Protein", "Vegetable", "Staple", "Salad", "Treat")          # an allergy can leave a gap, so the next dish of that kind is used
     pick = [r if r is not None else next((x for x in near[(near.dish_type == k) & (near.diet == "Veg")].itertuples() if k != "Protein" or re.search("katori|bowl", x.portion)), None) for r, k in zip(pick, types)]; rice = next(allowed[allowed.dish == "Steamed rice"].itertuples(), None)
     got = [r for r in (*pick[:3], rice, *pick[3:]) if r is not None]
-    times = lambda uses: re.sub(r"(\d+(?:\.\d+)?) g", lambda x: f"{float(x[1]) * n:g} g", uses)
-    return {"people": n, "dishes": [{"name": r.dish, "serving_for_one": r.portion, "raw_amount_for_everyone": times(r.uses), "kcal": int(round(r.kcal)), "protein_g": round(float(r.protein_g), 1)} for r in got],
+    def times(r):                              # everything that has to be bought, not only the main food
+        g = load_ingredients(bool(r.light)); g = g[(g.dish_id == r.dish_id) & (g.grams >= 5) & ~g.ingredient.isin(["Oil", "Ghee", "Salt"])]; return ", ".join(f"{round(x.grams * n):g} g {x.ingredient.split(' (')[0].lower()}" for x in g.itertuples())
+    return {"people": n, "dishes": [{"name": r.dish, "serving_for_one": r.portion, "raw_amount_for_everyone": times(r), "kcal": int(round(r.kcal)), "protein_g": round(float(r.protein_g), 1)} for r in got],
             "one_plate": {"kcal": int(round(sum(r.kcal for r in got))), "protein_g": round(float(sum(r.protein_g for r in got)), 1)}}
 
 
@@ -254,7 +255,7 @@ def same_weight(message):
     if len(both) < 2 or not re.search(COMPARE, low) or not re.search(r"protein|better|healthier|vs|versus|compare", low):
         return None
     x = {WEIGHED_DRY.get(k, k): PROTEIN[k] for _, k in sorted(both)[:3]}; top = max(x, key=x.get)
-    return {"protein_g_in_100_g": x, "answer": f"For the same weight, {top} has the most protein. In 100 g: " + ", ".join(f"{k} {v:g} g protein" for k, v in x.items()) + "."}
+    return {"in_100_g": {k: {"protein_g": v} for k, v in x.items()}, "answer": f"For the same weight, {top} has the most protein. In 100 g: " + ", ".join(f"{k} {v:g} g protein" for k, v in x.items()) + "."}
 
 
 def cup_weight(message):

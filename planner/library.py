@@ -19,7 +19,7 @@ SAME_FOOD = {"Tomato": {"Tomato puree", "Tomato sauce, homemade"}, "Egg": {"Egg 
 FATS = {"Oil": (9.0, 1.0), "Ghee": (9.0, 1.0), "Butter": (7.2, 0.81)}      # kcal and grams of fat in 1 g
 ONE_TEASPOON = 4.5                                                       # grams of oil
 FRIED = r"fry till golden|hot oil\b"                                     # a deep fried dish cannot be made with one teaspoon
-MINOR = set("Onion|Tomato|Salt|Oil|Ghee|Butter|Sugar|Jaggery|Ginger|Garlic|Green chilli|Red chilli|Red chilli powder|Lemon juice|Tamarind pulp|Coriander leaves|Curry leaves|Mint leaves|Milk|Curd|Cream|Fresh coconut|Dry coconut".split("|"))
+MINOR = set("Onion|Tomato|Salt|Oil|Ghee|Butter|Sugar|Icing sugar|Jaggery|Ginger|Garlic|Green chilli|Red chilli|Red chilli powder|Lemon juice|Tamarind pulp|Coriander leaves|Curry leaves|Mint leaves|Milk|Curd|Cream|Fresh coconut|Dry coconut".split("|"))
 
 
 def _main_food(g, portion):

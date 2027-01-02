@@ -37,7 +37,7 @@ What to write:
 - Ideas: start with one friendly line, such as "Here are a few light dinners. Pick what you feel like." Then give 3 to 5 different dishes, each with its serving, calories and protein. Use the time if they want something quick. If light_meals is there, give those, because they are whole meals. Never offer one dal or one sabzi as a full dinner.
 - "What should I cook": use today's plan for that meal first.
 - A swap: start with what is in the plan now, then give only the dishes in swap_options. If whole_meal_ideas, fasting_dishes or quick_ideas is there, give 2 or 3 of those before the swap_options. If one has day_would_be_kcal, say what the day becomes. If the meal does not have the kind of dish they named, say what it has and give options for its main dish. If swap_options is empty, say nothing else fits that day. Do not explain how to change the plan, because buttons appear under your answer.
-- Finished answers, to be given first and in the same words: same_weight, cup_weight, new_total, any_meal_is_fine, fibre_guide (only if they ask about fibre), to_soak, fruit.
+- Finished answers, to be given first and in the same words: same_weight, cup_weight (say nothing about calories), no_oil_answer, new_total, any_meal_is_fine, fibre_guide (only if they ask about fibre), to_soak, fruit.
 - If light_meals is there for a swap, say each one replaces the whole meal, and give its total. If swap_options is there too, add them after that, as a change of one dish.
 - thali: give every dish in it with the serving for one and raw_amount_for_everyone, then the total of one plate.
 - amount_asked with raw_for_all: give that raw amount first.
@@ -263,6 +263,7 @@ def _gather(message, p, plan, t, ate=None):
         facts["dishes_found"] = [f for f in facts["dishes_found"] if f["protein_g"] > base.protein_g and m[1] not in (f["name"] + f["ingredients"]).lower()]
     if len(x := asks.made_easy(message, allowed, p.region)):
         facts["dishes_found"] = [_dish(r, 1, show, note(r), False) for r in x.itertuples()]; facts.update(not_known=[], closest_but_hidden=[], nothing_close=False)
+        if re.search(r"\b(zero|no|without|0) (any )?(oil|ghee)\b", low) and not x.oil_g.any(): facts["no_oil_answer"] = "These dishes use no oil, ghee or butter at all."; facts.pop("less_oil_tip", None); facts.pop("with_no_oil_or_ghee_kcal", None)
     if x := asks.thali(message, allowed, p.region):
         facts["thali"] = x; facts.update(dishes_found=[], not_known=[], closest_but_hidden=[], nothing_close=False)
     if x := asks.same_weight(message):
@@ -591,8 +592,8 @@ def plain_answer(facts):
         out.append("**To buy for today:** " + ", ".join(x["buy"]) + (f". A little of: {', '.join(x['a_little_of'])}." if x["a_little_of"] else "."))
     for k in ("same_weight", "any_meal_is_fine"):
         if x := facts.get(k): out.append(x["answer"])
-    if x := facts.get("fibre_guide"):
-        out.append(x)
+    for k in ("no_oil_answer", "fibre_guide"):
+        if facts.get(k): out.append(facts[k])
     if x := facts.get("cup_weight"):
         out.append(f"{x['cups']:g} cup of {x['food'].lower()} is about {x['grams']} g. {x['note']}")
     if x := facts.get("new_total"):

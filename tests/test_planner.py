@@ -389,3 +389,7 @@ def test_thali_is_a_full_plate():
         for al in ([], ["Milk"], ["Gluten", "Peanut"]):
             f = ask("what to cook for 4 guests, full thali", region=reg, allergies=al)[0]; allowed = safe_dishes("Vegetarian", al, [], False, light=True); x = f["thali"]; assert x["people"] == 4 and len(x["dishes"]) >= 5 and {y["name"] for y in x["dishes"]} <= set(allowed.dish), (reg, al); assert "Steamed rice" in [y["name"] for y in x["dishes"]]
 def test_same_weight_comparison(): f = ask("is egg better than paneer for protein")[0]; assert "paneer has the most" in f["same_weight"]["answer"] and "diet_note" not in f; assert "chicken" in ask("which has more protein chicken or paneer")[0]["same_weight"]["answer"]
+def test_repairs_after_the_second_look():          # 20 weak questions asked again: 18 good, these were left
+    f = ask("is egg better than paneer for protein")[0]; assert not chat.wrong_numbers("Paneer has more. In 100 g, egg has 13.3 g protein and paneer has 18.9 g protein.", f)
+    f = ask("zero oil recipes")[0]; assert "no oil" in f["no_oil_answer"] and "less_oil_tip" not in f
+    f = ask("what to cook for 4 guests, full thali", region="Maharashtra")[0]; x = {y["name"]: y["raw_amount_for_everyone"] for y in f["thali"]["dishes"]}; assert "curd" in x["Shrikhand"]; assert load().set_index("dish").uses["Shrikhand"] == "138 g curd"
