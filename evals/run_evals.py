@@ -26,6 +26,7 @@ def judge(p, plan, t):
     if x["kcal"] < t["floor"] - .5: bad.append(f"BELOW THE SAFE FLOOR {x['kcal']}")
     if abs(x["kcal"] / t["kcal"] - 1) > TOLERANCE + .002: bad.append(f"CALORIES {x['kcal']} vs {t['kcal']}")
     if x["protein_g"] < t["protein_g"] - .2: bad.append("PROTEIN")
+    if x["carbs_g"] < t["carbs_g"] - .2: bad.append("CARBS")
     if 9 * x["fat_g"] > FAT_CAP * x["kcal"] * 1.01: bad.append("FAT")
     if p.target_kg < p.weight_kg and float((plan.oil_g * plan.qty).sum()) > (30 if p.sex == "Male" else 25) + .1: bad.append("OIL")
     if set(plan.meal) != {"Breakfast", "Lunch", "Snack", "Dinner"}: bad.append("MEAL MISSING")

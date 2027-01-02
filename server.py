@@ -148,7 +148,7 @@ def rebuild(p, items):
 
 def dish(r):
     return {"id": r.dish_id, "dish": r.dish, "qty": int(r.qty), "serving": planning.serving(r.qty, r.portion), "portion": r.portion, "uses": planning.grams_for(int(r.qty), r.uses), "less_oil": bool(r.less_oil),
-            "kcal": round(float(r.kcal * r.qty)), "protein_g": round(float(r.protein_g * r.qty)), "diet": r.diet, "what": r.description, "method": r.method,
+            "kcal": round(float(r.kcal * r.qty)), "protein_g": round(float(r.protein_g * r.qty)), "carbs_g": round(float(r.carbs_g * r.qty)), "fat_g": round(float(r.fat_g * r.qty)), "fibre_g": round(float(r.fibre_g * r.qty)), "diet": r.diet, "what": r.description, "method": r.method,
             "ingredients": ingredient_rows(r), "time": time_text(r), "contains": sorted(library._tags(r)), "checked": r.source != "Calculated"}
 
 

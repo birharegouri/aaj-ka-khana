@@ -8,11 +8,11 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import Bounds, LinearConstraint, milp
 from .library import DIETS, safe_dishes
-from .targets import FLOOR, MICROS, Profile, target_notes, targets
+from .targets import FAT_CAP, FLOOR, MICROS, Profile, target_notes, targets
 
 MEALS = ["Breakfast", "Lunch", "Snack", "Dinner"]
 NUTRIENTS = ["kcal", "protein_g", "carbs_g", "fat_g", "fibre_g", *MICROS]
-TOLERANCE, FAT_CAP = 0.05, 0.33
+TOLERANCE = 0.05
 SHORTLIST = 8
 RARE = "kaleji|liver"   # the solver loves liver for its iron, but it is not everyday food and is very high in vitamin A, which we do not track
 FIBRE_CAP = 32  # grams per 1,000 kcal. A sudden jump to very high fibre upsets the stomach
@@ -50,6 +50,7 @@ def _solve(d, t, region, want, seed, shares, short=None):
     add(Q(k), max(t["kcal"] * (1 - TOLERANCE), t["floor"]), t["kcal"] * (1 + TOLERANCE))          # never below the lowest safe day, not even by 5%
     add(Q(f.protein_g.values.astype(float)), t["protein_g"], np.inf)
     add(Q(9 * f.fat_g.values - FAT_CAP * k), -np.inf, 0)
+    add(Q(f.carbs_g.values.astype(float)), t["carbs_g"], np.inf)
     if "oil_g" in t:
         add(Q(f.oil_g.values.astype(float)), -np.inf, t["oil_g"])
     add(Q(f.fibre_g.values.astype(float)), -np.inf, FIBRE_CAP * t["kcal"] / 1000)

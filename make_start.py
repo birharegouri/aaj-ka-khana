@@ -15,7 +15,7 @@ def text():
     data = {"allergies": o["allergies"], "conditions": o["conditions"], "foods": o["foods"], "meal_names": o["meal_names"],
             "person": server.EXAMPLE.person.model_dump(), "seed": server.EXAMPLE.seed, "day": server.example(), "tests": server.tests()}
     made_from = b"".join((library.DATA / f).read_bytes() for f in ("dishes.csv", "ingredients.csv"))
-    data["version"] = hashlib.sha1(made_from).hexdigest()[:10]
+    data["version"] = hashlib.sha1(made_from + b"all macros").hexdigest()[:10]
     return "// Made by make_start.py. Do not edit by hand.\nexport default " + json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + ";\n"
 
 

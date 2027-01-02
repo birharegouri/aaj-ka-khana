@@ -126,3 +126,11 @@ def test_follow_up_about_yesterday(web):
 
 def test_the_server_gets_ready_without_calling_the_ai(monkeypatch):
     asked = []; monkeypatch.setattr(server, "ai", lambda: asked.append(1)); server.warm_up(); assert asked == [1]
+
+
+@pytest.mark.parametrize("more", [{}, {"own_kcal": 1200}, {"region": "Telugu", "own_kcal": 1350}, {"sex": "Male", "weight_kg": 85, "target_kg": 75, "height_cm": 175, "region": "North India"}])
+def test_every_dish_and_the_day_show_all_macronutrients(web, more):
+    d = plan(web, **more).json(); dishes = [x for m in d["meals"] for x in m["dishes"]]; lib = library.load(light=True).set_index("dish_id")
+    for x in dishes: assert all(x[k] == round(float(lib.loc[x["id"], k] * x["qty"])) for k in ("protein_g", "carbs_g", "fat_g", "fibre_g")), x["dish"]
+    for k in ("protein_g", "carbs_g", "fat_g", "fibre_g"): assert abs(sum(x[k] for x in dishes) - d["totals"][k]) <= .5 * len(dishes) + .1
+    t = d["target"]; assert d["totals"]["carbs_g"] >= t["carbs_g"] == 130 and d["totals"]["fat_g"] <= 1.05 * t["fat_max_g"] + .5

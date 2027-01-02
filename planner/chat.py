@@ -14,7 +14,7 @@ import pandas as pd
 from dataclasses import replace
 from .library import ALLERGIES, DIETS, _tags, TAGS, load, load_ingredients, safe_dishes
 from .home import fried, ingredient_rows, ingredient_text, made_without, time_text, without_fat, without_onion_garlic
-from .plan import FAT_CAP, MEALS, NUTRIENTS, grams_for, more_swaps, serving, swaps, totals
+from .plan import MEALS, NUTRIENTS, grams_for, more_swaps, serving, swaps, totals
 from .safety import CARE, DOCTOR, check
 from . import actions, asks, scope, yesterday
 from .languages import understand
@@ -293,9 +293,9 @@ def _gather(message, p, plan, t, ate=None):
     if plan is not None:
         facts["todays_plan"] = {m: [_dish(r, r.qty, show, None, bool(cooking)) for r in g.itertuples()] for m, g in plan.groupby("meal", sort=False)}
         facts["plan_total"] = totals(plan)
-        facts["daily_target"] = {("cooking_oil_and_ghee_limit_g" if k == "oil_g" else k): v for k, v in t.items() if k not in ("bmi", "suggested", "maintain", "floor")}
+        facts["daily_target"] = {{"oil_g": "cooking_oil_and_ghee_limit_g", "carbs_g": "at_least_carbs_g", "fat_max_g": "at_most_fat_g"}.get(k, k): v for k, v in t.items() if k not in ("bmi", "suggested", "maintain", "floor")}
         facts["plan_total"]["cooking_oil_and_ghee_g"] = _tidy((plan.oil_g * plan.qty).sum())
-        fat, most = facts["plan_total"]["fat_g"], -int(-FAT_CAP * t["kcal"] // 9); facts["fat_guide"] = {"fat_g": most, "meaning": f"The day should have at most {most} g fat, which is about one third of its calories. Today has {_tidy(fat)} g, so it is {'within the limit' if fat <= most + 1 else 'above the limit'}."}
+        fat, most = facts["plan_total"]["fat_g"], t["fat_max_g"]; facts["fat_guide"] = {"fat_g": most, "meaning": f"The day should have at most {most} g fat, which is about one third of its calories. Today has {_tidy(fat)} g, so it is {'within the limit' if fat <= most + 1 else 'above the limit'}."}
         facts["plan_verdict"] = verdict(p, plan, t)
         more = lambda k: _tidy(facts["plan_total"][k] - t[k])
         if about_plan: facts["compared_with_target"] = {("above_target" if more(k) >= 0 else "below_target") + "_" + k.split("_")[0]: {k: abs(more(k))} for k in ("kcal", "protein_g")}

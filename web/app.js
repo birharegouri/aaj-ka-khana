@@ -120,14 +120,17 @@ function show(d, focus) {
   $("lead").textContent = mine ? `Home food ${go}${p.own_kcal ? `, on your own target of ${num(p.own_kcal)} kcal (we suggest ${num(t.suggested)})` : ""}. Tap a dish for its recipe, or to cook something else.`
     : `For a woman of ${p.age} who is ${p.height_cm} cm tall and wants ${go}. Fill in your details and save to get your own. Tap a dish for its recipe, or to cook something else.`;
   const fact = (name, k, unit, goal) => el("div", {}, el("dt", { textContent: name }), el("dd", {}, el("b", { textContent: say(d.totals[k], unit) }), el("small", { textContent: goal })));
-  $("totals").replaceChildren(fact("Calories", "kcal", "kcal", `Goal ${num(t.kcal)}`), fact("Protein", "protein_g", "g", `Goal ${num(t.protein_g)} g`), fact("Fibre", "fibre_g", "g", `Goal ${num(t.fibre_g)} g`));
+  const least = k => `At least ${num(t[k])} g`;
+  $("totals").replaceChildren(fact("Calories", "kcal", "kcal", `Goal ${num(t.kcal)}`), fact("Protein", "protein_g", "g", least("protein_g")), fact("Carbs", "carbs_g", "g", least("carbs_g")), fact("Fat", "fat_g", "g", `Up to ${num(t.fat_max_g)} g`), fact("Fibre", "fibre_g", "g", least("fibre_g")));
   $("meals").replaceChildren(...d.meals.map(meal));
+  const limit = (name, got, most, slack) => el("tr", {}, el("td", { textContent: name }), el("td", { className: "n", textContent: say(got, "g") }), el("td", { className: "n", textContent: `up to ${most} g` }), el("td", { className: got > most + slack + .5 ? "short" : "", textContent: got > most + slack + .5 ? `${say(got - most, "g")} over` : "Within limit" }));
   $("nutrients").replaceChildren(...NUTRIENTS.map(([name, k, unit]) => {
     const got = d.totals[k], goal = t[k]; let text = "", short = false;
     if (k === "kcal") text = "Within 5%"; else if (goal) { short = got < goal * .97; text = got >= goal ? "Met" : short ? `${say(goal - got, unit)} short` : "Nearly met"; }
     if (k === "kcal" && Math.abs(got - goal) > goal * .05 + .5) text = "Off by more than 5%";
+    if (k === "fat_g") return limit(name, got, t.fat_max_g, .05 * t.fat_max_g);          // a day may have 5% more calories than the goal, and so 5% more fat
     return el("tr", {}, el("td", { textContent: name }), el("td", { className: "n", textContent: say(got, unit) }), el("td", { className: "n", textContent: goal ? say(goal, unit) : "Not set" }), el("td", { className: short ? "short" : "", textContent: text }));
-  }), ...(t.oil_g ? [el("tr", {}, el("td", { textContent: "Cooking oil and ghee" }), el("td", { className: "n", textContent: say(d.totals.oil_g, "g") }), el("td", { className: "n", textContent: `up to ${t.oil_g} g` }), el("td", { textContent: d.totals.oil_g > t.oil_g + .5 ? `${say(d.totals.oil_g - t.oil_g, "g")} over` : "Within limit" }))] : []));
+  }), ...(t.oil_g ? [limit("Cooking oil and ghee", d.totals.oil_g, t.oil_g, 0)] : []));
   $("fibre-note").hidden = !(t.fibre_g && d.totals.fibre_g >= 1.5 * t.fibre_g);
   if (focus !== undefined) document.querySelector(`[data-row="${focus}"]`)?.focus();
   if (mine && saved) keep();
@@ -188,7 +191,8 @@ function recipe(d) {
       return b;
     }) : [el("span", { textContent: "No other dish fits this day." })]));
   }).catch(e => swaps.replaceChildren(el("span", { textContent: [].concat(e)[0] })));
-  return el("div", { className: "recipe" }, left, right, wide);
+  const has = el("div", { className: "wide" }, el("h4", { textContent: `What you get from ${d.serving}` }), el("dl", { className: "macros" }, ...[["Calories", d.kcal, "kcal"], ["Protein", d.protein_g, "g"], ["Carbs", d.carbs_g, "g"], ["Fat", d.fat_g, "g"], ["Fibre", d.fibre_g, "g"]].map(([name, v, unit]) => el("div", {}, el("dt", { textContent: name }), el("dd", { textContent: say(v, unit) })))));
+  return el("div", { className: "recipe" }, has, left, right, wide);
 }
 
 function rich(text) {               // the answers use only **bold** and *italic*; everything else is shown as plain text

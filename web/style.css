@@ -105,7 +105,7 @@ main{min-width:0;outline:0;padding-top:.5rem;position:relative}
 #working:empty{display:none}
 #working .wait{display:block;height:max-content;padding:.75rem 1.25rem;background:var(--card);color:var(--ink);border:1px solid var(--edge);border-radius:8px;box-shadow:0 6px 24px rgb(0 0 0/.18);max-width:22rem}
 .busy #plan{opacity:.3;pointer-events:none}
-#totals{display:grid;grid-template-columns:repeat(3,1fr);margin-top:1rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
+#totals{display:grid;grid-template-columns:1.25fr repeat(4,1fr);margin-top:1rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
 #totals>div{padding:.75rem 1rem;min-width:0}#totals>div+div{border-left:1px solid var(--line)}
 #totals dt{color:var(--soft);font-size:.9375rem}#totals dd b{font-weight:650;font-size:1.375rem;line-height:1.25;font-variant-numeric:tabular-nums}#totals dd small{display:block;color:var(--soft);font-size:.9375rem;line-height:1.3}
 #meals{display:grid;gap:1rem;margin-top:1rem}
@@ -128,6 +128,7 @@ main{min-width:0;outline:0;padding-top:.5rem;position:relative}
 .recipe li>span:last-child{white-space:nowrap}
 .recipe li small{margin-left:.25rem;color:var(--soft);font-size:.9375em}
 .recipe .small{margin-top:.5rem}
+.macros{display:flex;flex-wrap:wrap;gap:.5rem 2rem}.macros dt{color:var(--soft);font-size:.9375rem;line-height:1.3}.macros dd{white-space:nowrap;font-weight:650;font-size:1.125rem;line-height:1.3;font-variant-numeric:tabular-nums}
 .instead{display:flex;flex-wrap:wrap;gap:.5rem}
 button.plain,.actions button,.offer button,.instead button{min-height:2.75rem;padding:.375rem 1rem;background:var(--card);border:1px solid var(--edge);border-radius:8px;text-align:left;line-height:1.3}
 .instead button b{display:block;font-weight:600;color:var(--green)}.instead button small{font-size:.9375rem;color:var(--soft)}
@@ -176,15 +177,16 @@ footer .wrap{display:grid;gap:1.5rem;padding-block:2rem 2.5rem}
   main{padding-top:0}
   h1{font-size:2.5rem}
   .card{padding:1.5rem}
-  #totals>div{padding:1rem 1.5rem}#totals dd b{font-size:1.625rem}
+  #totals>div{padding:1rem 1.125rem}#totals dd b{font-size:1.5rem}
   .meal{padding:1.125rem .75rem .75rem}
   .row .n{display:grid;grid-template-columns:5rem 7rem;align-items:baseline}
   .recipe{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1.5rem 2.5rem;padding:1.25rem .75rem 1.5rem}.recipe .wide{grid-column:1/-1}
   footer .wrap{grid-template-columns:1fr 1.3fr;gap:4rem}
 }
 @media (max-width:59.99rem){.row .n small{color:var(--soft)}}
+@media (max-width:42rem){#totals{grid-template-columns:1fr 1fr}#totals>div:first-child{grid-column:1/-1}#totals>div+div{border-top:1px solid var(--line)}#totals>div:nth-child(even){border-left:0}.macros{display:grid;grid-template-columns:repeat(3,1fr)}}
 @media (max-width:30rem){
-  .offer dl>div{grid-template-columns:minmax(0,1fr)}#totals>div{padding:.75rem .75rem}#totals dd b{font-size:1.25rem}
+  .offer dl>div{grid-template-columns:minmax(0,1fr)}
   .tests td:nth-child(2),.tests th:nth-child(2){display:none}.micro td.n,.micro th.n{padding-right:.625rem}.micro td,.micro th{font-size:.9375rem}.bar nav{gap:.75rem}.brand{font-size:1.25rem}
 }
 @media (max-width:22.5rem){#to-ask{display:none}}
