@@ -2,6 +2,7 @@ name: answers-to-mark
 on:
   workflow_dispatch:
     inputs:
+      file: {description: "round2.json (200 questions) or round4.json (100 fresh questions)", required: false, default: "round2.json"}
       only: {description: "Question numbers, or empty for all 200", required: false, default: ""}
 permissions:
   contents: write
@@ -18,6 +19,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ONLY: ${{ inputs.only }}
+          QUESTIONS: ${{ inputs.file }}
       - name: Save the results on their own branch
         run: |
           git config user.name "ai-evals"

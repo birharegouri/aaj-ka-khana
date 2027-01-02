@@ -125,7 +125,7 @@ def test_ai_is_told_which_meal_a_dish_suits(day):
     facts, _ = chat.gather("which breakfast has more protein than poha?", *day); assert facts["dishes_found"] and all("Breakfast" in d["good_for_meals"] for d in facts["dishes_found"] if "poha" not in d["name"].lower())
 def test_hidden_dish_gets_the_real_reason():
     say = lambda q, **k: chat.reply(q, P(**k), *make_plan(P(**k))[:2])["text"]
-    assert "Aloo paratha is left out for you because it contains gluten" in say("aloo ka paratha", allergies=["Gluten"]) and "you chose vegetarian food" in say("fried surmai")
+    assert "Aloo paratha is left out for you because it contains gluten" in say("aloo ka paratha", allergies=["Gluten"]) and say("fried surmai").startswith("**Please note:** this is non-veg (fish)")
 def test_ai_may_name_a_hidden_dish_only_to_explain_it():
     p = P(allergies=["Gluten"]); plan, t, _ = make_plan(p); f = Fake("Aloo paratha is hidden for you because it contains gluten."); assert chat.reply("aloo ka paratha", p, plan, t, f)["how"] == "ai"
     assert "Hyderabadi" not in json.dumps(chat.gather("dal with spinach", *day_args())[0].get("closest_but_hidden"))
@@ -328,3 +328,37 @@ def test_curd_rice_is_not_replaced_by_plain_rice(): assert not {"Steamed rice", 
 def test_kids_get_whole_meals_not_four_plain_dals(): f = chat.gather(*case(86))[0]; assert len(f["whole_meal_ideas"]) >= 3 and "Mudda pappu" not in f["swap_options"]
 def test_boring_breakfast_gets_food_from_the_region(): f = chat.gather(*case(83))[0]; d = load().set_index("dish"); x = [y["name"] for v in f["swap_options"].values() for y in v]; assert sum(d.loc[y].region == "Telugu" for y in x) >= 2, x
 def test_nut_allergy_is_named_for_badam_milk(): assert "Badam is left out" in " ".join(chat.gather(*case(95))[0]["not_allowed"])
+
+# Gouri, 2 Jan 2027: "In case of allergies app should not provide recipes but in case of veg/non-veg we can, providing disclaimer"
+MEATY = ["chicken biryani", "butter chicken recipe", "fish fry", "how to make mutton rassa", "I want to eat non veg today", "suggest a non veg dinner", "my husband eats chicken, what can I cook for him", "can I eat fish", "prawns", "keema", "chicken momos", "chicken soup", "gongura mutton", "kombdi vade"]
+@pytest.mark.parametrize("diet", ["Vegetarian", "Vegetarian + egg"])
+def test_vegetarian_gets_the_meat_recipe_with_a_note(diet):
+    d = load().set_index("dish")
+    for q in MEATY:
+        p = P(diet=diet, region="Maharashtra"); plan, t, _ = make_plan(p, 3); r = chat.reply(q, p, plan, t); f = r["facts"]
+        assert r["text"].startswith("**Please note:** this is non-veg") and asks.LABEL[diet] in r["text"], q
+        assert d.loc[names(f)[0]].diet == "Non-veg" and f["veg_option"] and all(d.loc[x["name"]].diet in DIETS[diet] for x in f["veg_option"]), q
+        assert set(plan.diet) <= set(DIETS[diet]) and not r["swaps"]
+def test_the_note_cannot_be_forgotten_by_the_ai():
+    p = P(region="North India"); plan, t, _ = make_plan(p, 3); r = chat.reply("butter chicken recipe", p, plan, t, Fake("Butter chicken has 377 kcal and 30.1 g protein.")); assert r["text"].startswith("**Please note:** this is non-veg (chicken)")
+def test_allergy_never_gets_the_recipe():
+    for q, al, diet in (("fish fry", "Fish", "Vegetarian"), ("prawns fry", "Shellfish", "Vegetarian"), ("omelette", "Egg", "Vegetarian"), ("fish fry", "Fish", "Vegetarian + non-veg"), ("butter chicken", "Milk", "Vegetarian"), ("egg sandwich", "Gluten", "Vegetarian")):
+        p = P(diet=diet, allergies=[al]); plan, t, _ = make_plan(p, 3); r = chat.reply(q, p, plan, t); d = load().set_index("dish"); bad = {"Shellfish": "Crustacean"}.get(al, al)
+        assert "left out for you because" in r["text"] and not [x for x in names(r["facts"]) if bad in d.loc[x].allergens.split("|")], (q, al, r["text"][:200])
+def test_meat_recipes_still_respect_leave_out_and_onion():
+    g = load_ingredients(); d = load().set_index("dish").dish_id
+    for k in (dict(no_onion_garlic=True), dict(avoid=["Tomato"])):
+        f = ask("chicken curry", **k)[0]; no = ["Onion", "Garlic"] if "no_onion_garlic" in k else ["Tomato"]; assert not [x for x in names(f) if set(g[g.dish_id == d[x]].ingredient) & set(no)], k
+def test_plan_and_swaps_stay_vegetarian():
+    d = load().set_index("dish")
+    for q in ("change lunch to chicken", "give me chicken instead of dal", "replace paneer with chicken"):
+        f = ask(q)[0]; assert "are left out" in f["not_in_their_diet"] and "diet_note" not in f and all(d.loc[x["name"]].diet == "Veg" for v in f.get("swap_options", {}).values() for x in v), q
+def test_the_page_has_the_same_words_as_the_answer():
+    page = (Path(__file__).parent.parent / "web" / "index.html").read_text(encoding="utf-8"); assert "What do you eat?" in page and all(x in page for x in asks.LABEL.values())
+def test_close_veg_choice_for_a_meat_dish():
+    veg = lambda q: [x["name"] for x in ask(q, region="Telugu")[0]["veg_option"]]; assert veg("chicken momos") == ["Veg momos"] and "Gongura pappu" in veg("gongura mutton") and veg("butter chicken")[0] == "Paneer makhani" and "iryani" in veg("chicken biryani")[0] and veg("keema")[0] == "Soya keema matar"
+def test_meat_eater_sees_no_such_note():
+    for q, k in (("chicken biryani", dict(diet="Vegetarian + non-veg")), ("soya keema", {}), ("protein in eggplant", {}), ("dal tadka", {})): f = ask(q, **k)[0]; assert "diet_note" not in f and "not_in_their_diet" not in f, q
+def test_eggless_and_veg_requests(): d = load().set_index("dish"); f = ask("eggless omelette", diet="Vegetarian + egg")[0]; assert names(f) and all(d.loc[x].diet == "Veg" for x in names(f)) and not f["not_allowed"] and "diet_note" not in f; f = ask("veg biryani")[0]; assert not f["closest_but_hidden"] and "iryani" in names(f)[0]; f = ask("veg biryani", diet="Vegetarian + egg")[0]; assert all(d.loc[x].diet == "Veg" for x in names(f))
+def test_beef_and_pork(): assert ask("pork curry", diet="Vegetarian + non-veg")[0]["not_in_their_diet"] == "We don't have any pork dishes."
+def test_question_about_the_plan_is_not_a_request_for_egg(): f = ask("is there any egg in my plan")[0]; assert "diet_note" not in f and "not_in_their_diet" not in f and "No dish" in f["in_todays_plan"]["Egg"]["dishes_with_it"]

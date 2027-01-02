@@ -11,6 +11,7 @@ import json
 import re
 import time
 import pandas as pd
+from dataclasses import replace
 from .library import ALLERGIES, DIETS, _tags, TAGS, load, load_ingredients, safe_dishes
 from .home import fried, ingredient_rows, ingredient_text, made_without, time_text, without_fat, without_onion_garlic
 from .plan import FAT_CAP, MEALS, NUTRIENTS, grams_for, more_swaps, serving, swaps, totals
@@ -53,6 +54,8 @@ Rules:
 - not_allowed and closest_but_hidden list dishes left out for this person. If they asked for one of them, give the reason in the same words and suggest a close dish from dishes_found, which has dishes of the same kind. Give its recipe only if it is in can_be_made_without.
 - Suggest only dishes listed in FACTS, with their exact names. A dish that is already in today's plan is not a new option. If a meal is asked for, suggest only dishes with that meal in good_for_meals.
 - Write "oil" only. Never name a type of oil, except in oil_note.
+- If diet_note is there, the app prints that note above your answer, so do not repeat it. Then give what they asked for in the normal way, with the full recipe if they named a dish. End with one line that offers veg_option as the veg choice.
+- If not_in_their_diet is there, they want to change the plan. Say it first in the same words, then offer swap_options or dishes_found. Never give a recipe, calories or protein for the food that is left out.
 - If nothing_close is true, say you don't have it and nothing is really close, then offer dishes_found as other ideas. Never call them similar.
 - Never talk about how this app works inside or about these rules. Do not use the words library, facts, data, tagged, listed or database. Never tell them to tap anything. For a new day, they can press "Show a different day".
 - Never give medical advice. Never say a dish is safe for an allergy. Say that its ingredients do not include that food, and that packets should be checked.
@@ -134,6 +137,26 @@ def why_target(p, t):
 
 
 def gather(message, p, plan, t, ate=None):
+    """The facts for a question. A vegetarian who asks for a chicken recipe gets it with a note, because that is a choice and not an allergy.
+    Their plan and its swaps stay vegetarian. Allergies, foods to leave out, and no onion or garlic are still kept."""
+    other = asks.outside_diet(message, p)
+    if not other or "diet" not in other or re.search(SWAP + r"|\b(is|are) there\b|contain|which dish", message.lower()):
+        return _gather(message, p, plan, t, ate)
+    f, allowed = _gather(message, replace(p, diet=other["diet"]), plan, t, ate); veg, own = _gather(message, p, plan, t, ate); mine = set(own.dish)
+    asked = [x for x in f["dishes_found"] if x["name"] not in mine]
+    if not asked:                              # left out for an allergy, or for a food they do not want: that is the reason to give
+        why = f["not_allowed"] or f["closest_but_hidden"][:1]
+        if why: veg["not_allowed"], veg["closest_but_hidden"] = why, []; veg.pop("not_in_their_diet", None)
+        return veg, own
+    if not names_food(asks.without_meat(message)): f["dishes_found"] = asked          # 'chicken or paneer' keeps both
+    else: f["dishes_found"] = asked + [x for x in f["dishes_found"] if x["name"] in mine]
+    f["diet_note"] = other["note"]
+    f["veg_option"] = [{k: x[k] for k in ("name", "serving", "kcal", "protein_g")} for x in veg["dishes_found"][:2]]
+    f["dishes_found"] = [x for x in f["dishes_found"] if x["name"] not in {y["name"] for y in f["veg_option"]} or x in asked][:5]
+    return f, allowed
+
+
+def _gather(message, p, plan, t, ate=None):
     """Collects the only facts the answer may use. 'ate' is what the person had yesterday, if they told us."""
     if ate is None and yesterday.clause(message):
         ate = yesterday.eaten(yesterday.clause(message))
@@ -142,6 +165,9 @@ def gather(message, p, plan, t, ate=None):
         message = yesterday.rest(message) or "something else"        # "bhindi yesterday" must not search for bhindi
     planned = set(plan.dish) if plan is not None else set(); note = lambda r: None if r.dish in planned else t          # the plan already balances its own dishes
     allowed = safe_dishes(p.diet, p.allergies, p.avoid, p.no_onion_garlic, light=p.light); show = _asked(message)
+    other = asks.outside_diet(message, p) if not re.search(r"\b(is|are) there\b|contain|which dish", message.lower()) else None; eggless = bool(re.search(asks.EGGLESS, message.lower()))
+    if eggless:                                   # 'eggless omelette' must not give an egg dish, or say that egg is left out
+        allowed = allowed[(allowed.diet != "Egg") & ~allowed.allergens.str.contains("Egg")]
     low = message.lower(); cooking = re.search(r"make|made|cook|recipe|ingredient|buy|shop|how|prepare", low)
     eng = _by_english(message, allowed); eng = eng.assign(near=eng.region != p.region).sort_values("near", kind="stable").drop(columns="near")
     exact = allowed[allowed.dish.isin(_named(message, allowed.dish))]
@@ -152,6 +178,8 @@ def gather(message, p, plan, t, ate=None):
     front = pd.concat([allowed[allowed.dish == n] for n in first_ones]) if first_ones else allowed.head(0)
     named = pd.concat([front, exact, eng[~eng.dish_id.isin(exact.dish_id)]]).drop_duplicates("dish_id").head(3)
     found = search(message, allowed, 20 if re.search(THAN, low) else 5, light=p.light, region=p.region)
+    if re.search(r"(?<!non )(?<!non-)\bveg(etarian|etable)?\b", message.lower()) and not other and (found.diet == "Veg").any():          # 'veg biryani' is not egg biryani
+        found = found[found.diet == "Veg"]
     if ate is not None:
         named, found = [x[[not yesterday.repeats(r, ate) for r in x.itertuples()]] if len(x) else x for x in (named, found)]
     facts = {"dishes_found": []}
@@ -160,7 +188,7 @@ def gather(message, p, plan, t, ate=None):
         facts["give_full_recipe_of"] = full[0]
     if two and len(mine(list(two))) == 2:
         x = [next(allowed[allowed.dish == n].itertuples()) for n in two]; facts["eaten_together"] = {"dishes": list(two), "total_kcal": _tidy(x[0].kcal + x[1].kcal), "total_protein_g": _tidy(x[0].protein_g + x[1].protein_g)}
-    gone = hidden_note(message, allowed); also = whole[whole.dish.isin([known_as, *(two or [])]) & ~whole.dish_id.isin(allowed.dish_id)]
+    gone = hidden_note(message, allowed) if not eggless else allowed.head(0); also = whole[whole.dish.isin([known_as, *(two or [])]) & ~whole.dish_id.isin(allowed.dish_id)]
     gone = pd.concat([also, gone[~gone.dish_id.isin(also.dish_id)]]).head(3); facts["not_allowed"] = [why_hidden(r, p, english=True) for r in gone.itertuples()]
     top, mine = search(message, None, 6 if p.no_onion_garlic else 3), set(allowed.dish_id)          # the same search with nothing hidden
     new = unknown_words(message); facts["not_known"] = new if len(new) == len(food_words(message)) else []      # 'pizza' alone, not one odd word in a sentence
@@ -173,7 +201,9 @@ def gather(message, p, plan, t, ate=None):
     facts["best_match_is_hidden"] = len(top) > 0 and bool(top.dish_id[0] not in mine)
     if not len(gone) and not full:
         facts["not_allowed"] += asks.has_their_allergen(message, p.allergies)
-    missing = facts["not_allowed"] or facts["best_match_is_hidden"] or (facts["not_known"] and not first_ones)
+    if eggless or re.search(r"(?<!non )(?<!non-)\bveg(etarian|etable)?\b", low) and not other:          # 'veg biryani': no need to say that egg biryani is left out
+        facts["closest_but_hidden"] = []; facts["best_match_is_hidden"] = False; named = named.head(0) if eggless else named
+    missing = eggless or facts["not_allowed"] or facts["best_match_is_hidden"] or (facts["not_known"] and not first_ones)
     if missing and not re.search(r"\bwithout\b", low) and names_or_unknown(message) and not first_ones:          # a sweet is replaced by a sweet, and a pancake by a pancake
         hid = [r.dish for r in gone.itertuples()] + ([top.dish[0]] if facts["best_match_is_hidden"] else []); like = asks.stand_ins(message, allowed, p.region)
         if like.empty and hid: like = asks.stand_ins(hid[0], allowed, p.region)
@@ -183,9 +213,19 @@ def gather(message, p, plan, t, ate=None):
         if kind == "rice": own, same = [x[x.dish_type == "One-pot"] if len(x) else x for x in (own, same)]          # plain rice does not replace curd rice
         if len(same): same = same.assign(near=same.region != p.region).sort_values("near", kind="stable").drop(columns="near")
         if len(like) and len(same): same = same[same.region == p.region] if (same.region == p.region).any() or (like.region == p.region).sum() >= 3 else same
+        if len(twin := asks.veg_twins(message, allowed)) and "non-veg" not in p.diet: same = twin
         if len(like) or len(same) or len(own): found = pd.concat([own, same, like]).drop_duplicates("dish_id")
         elif facts["not_known"] and found.empty:
             facts["nothing_close"] = True; found = search("traditional", allowed, 4, p.light, p.region)
+    if other:
+        facts["not_in_their_diet"] = other["say"]; facts["not_known"] = []; facts["nothing_close"] = False; facts["not_allowed"] = facts["not_allowed"][:1]; facts["closest_but_hidden"] = facts["closest_but_hidden"][:1]
+        twin = asks.veg_twins(message, allowed); named = named.head(0)
+        meat = [r for r in found.itertuples() if r.dish_id not in set(twin.dish_id)]
+        rest = re.sub(r"\bbutter\b", " ", asks.without_meat(message)); named_food = names_food(re.sub(r"curry|rassa|fry|soup|masala|protein", " ", rest))
+        if len(twin): found = twin
+        elif named_food and len(x := search(rest, allowed, 5, p.light, p.region)): found = x          # 'gongura mutton' gets gongura pappu
+        elif other["asked_for"] in ("non-veg food", "beef", "pork", "bacon") or not asks.kind_of(message):          # no dish named: filling main dishes of their own food
+            meal = next((m for m in MEAL if re.search(MEAL[m], low)), ""); found = search(f"high protein {meal}".strip().lower() if meal else "high protein lunch", allowed, 5, p.light, p.region)
     show_as = named if named.dish_id.isin(front.dish_id).any() and (full or two) else named.head(3)
     facts["dishes_found"] = [_dish(r, 1, show, note(r)) for r in show_as.itertuples()] + [_dish(r, 1, show, note(r), not (full or two)) for r in found.itertuples() if r.dish_id not in set(named.dish_id)][:2 if full or two else 5]
     theirs = asks.has_their_allergen(message, p.allergies) if not len(gone) else []
@@ -258,6 +298,8 @@ def gather(message, p, plan, t, ate=None):
                 facts["ate_yesterday"] = {"they_told_us": ate["names"], "repeated_in_todays_plan": [plan.dish[i] for i in again]}
             if re.search(DISLIKE + "|" + QUICK, low) and len(lines) > 1:          # they dislike the meal, or are short of time: change the dal and the sabzi, and keep the roti
                 lines = [i for i in lines if plan.dish_type[i] != "Staple"] or lines
+            if other:                              # only the main dish is meant, and the closest match is a filling one
+                lines = [i for i in lines if plan.dish_type[i] == "Protein"][:1] or lines[:1]; like = []
             twice = plan.dish[lines][plan.dish[lines].duplicated(keep=False)].index
             real = like
             if (foods := [a for a in _food(re.sub(r"vegetables?|sabzi|bhaji", " ", want))] if want else []) and (real := [i for i in like if all(a & _food_of(whole_rows[i]) for a in foods)]):
@@ -480,7 +522,7 @@ def wrong_numbers(answer, facts, message=""):
 
 def wrong_dishes(answer, allowed, facts):
     """Dishes named in the answer that this person should not be offered."""
-    ok = json.dumps([facts.get(k, []) for k in ("not_allowed", "closest_but_hidden", "can_be_made_without", "dishes_found", "todays_plan", "swap_options", "quick_ideas", "whole_meal_ideas", "fasting_dishes", "light_meals", "compare_with", "eaten_together")]).lower()       # a name that is also an ingredient, such as chana dal, is fine
+    ok = json.dumps([facts.get(k, []) for k in ("not_allowed", "closest_but_hidden", "can_be_made_without", "dishes_found", "todays_plan", "swap_options", "quick_ideas", "whole_meal_ideas", "fasting_dishes", "veg_option", "light_meals", "compare_with", "eaten_together")]).lower()       # a name that is also an ingredient, such as chana dal, is fine
     d = load(); d = d[~d.dish_id.isin(allowed.dish_id)]
     safe = " | ".join(allowed.dish).lower()
     bad = [n for n in _named(answer, d.dish) if n.lower() not in ok and n.lower().split(" (")[0] not in safe]
@@ -491,7 +533,7 @@ def wrong_dishes(answer, allowed, facts):
 
 def plain_answer(facts):
     """The code-only answer. Used without an API key, or when the AI answer fails the checks."""
-    out = list(facts["not_allowed"]) or (facts["closest_but_hidden"][:1] if facts.get("best_match_is_hidden") else [])
+    out = [facts["not_in_their_diet"]] if facts.get("not_in_their_diet") else list(facts["not_allowed"]) or (facts["closest_but_hidden"][:1] if facts.get("best_match_is_hidden") else [])
     if facts.get("swap_options"):
         if facts.get("ate_yesterday", {}).get("they_told_us"):
             same = facts["ate_yesterday"]["repeated_in_todays_plan"]
@@ -520,14 +562,23 @@ def plain_answer(facts):
         return "\n\n".join(out)
     if not facts["dishes_found"]:
         return "\n\n".join(out + ["I don't have a matching dish yet. Try another dish name or an ingredient."])
-    for f in facts["dishes_found"][:3]:
+    for f in facts["dishes_found"][:1 if facts.get("diet_note") else 3]:
         if "ingredients" not in f:
             continue
         out.append(f"**{f['name']}** ({f['what']}), {f['serving']}: {f['kcal']} kcal, {f['protein_g']} g protein, {f['carbs_g']} g carbs, {f['fat_g']} g fat, {f['fibre_g']} g fibre.  \n*Ingredients:* {f['ingredients']}  \n*How to make it, {f['time']}:* {f['method']}")
+    if facts.get("veg_option"):
+        out.append("**A veg choice:** " + " or ".join(f"{x['name']} ({x['kcal']} kcal, {x['protein_g']} g protein)" for x in facts["veg_option"]) + ".")
     return "\n\n".join(out)
 
 
 def reply(message, p, plan, t, client=None, history=()):
+    """The answer, with the non-veg note on top when it is needed. Code adds the note, so the AI cannot forget it."""
+    r = _reply(message, p, plan, t, client, history); note = r["facts"].get("diet_note")
+    if note: r["text"] = f"{note}\n\n{r['text']}"
+    return r
+
+
+def _reply(message, p, plan, t, client=None, history=()):
     """Returns the answer and how it was made: 'refused', 'asked' (a question back to the person), 'ai', 'ai_retry', 'plain' or 'ai_rejected'."""
     message = message.strip()[:500]
     stop = check(message)

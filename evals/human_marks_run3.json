@@ -1,0 +1,32 @@
+{
+ "marked_by": "Gouri Birhare",
+ "date": "2027-01-02",
+ "run": "new answers after the fixes",
+ "questions": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  29,
+  31,
+  35,
+  36,
+  38,
+  46,
+  49
+ ],
+ "good": 21,
+ "bad": 0,
+ "claude_marked_the_same": "21 of 21",
+ "limits": "Chosen by hand, and all 21 were also Good for Claude, so this does not show how well Claude finds a bad answer."
+}

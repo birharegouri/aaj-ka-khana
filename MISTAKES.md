@@ -55,6 +55,8 @@ The 200 new questions were used once without AI before numbers 11 and 12 were fi
 | 36 | Kids who hate dal were offered four other dals. A boring breakfast got toast and a dish from the same day's lunch | Same | Too few choices fit the day's oil limit | Whole meal ideas, and oil may go up to 4 g over in a swap, which the page shows | Tests added |
 | 37 | Curd rice without milk was replaced by plain rice | Same | Any rice counted as close | Only flavoured rice dishes | Tests added |
 
+| 38 | A vegetarian asks for a non-veg dish. The recipe never came, the answer did not say how to see such dishes, "I want to eat non veg today" found nothing, and butter chicken was replaced by peanut butter toast | Gouri asked "what if a vegetarian is asking for a non-veg dish?" Then 36 messages were tried without AI | Food choice and allergy were treated the same way | Gouri's rule: an allergy is about safety, so no recipe. Veg or non-veg is a choice, so the recipe comes with a note on top and a veg choice at the end. Code adds the note, so the AI cannot forget it. The plan and its swaps stay veg | 14 kinds of message tested for 2 diets, and 6 allergy cases get no recipe |
+
 "Checked by tests" means the AI gets the right facts.
 
 **Third run (2 January 2027):** the same 200 questions were asked again, and Claude read all 200 answers: 192 good on the first try, 8 bad. The 8 are in rows 32 to 37. They were repaired and asked again, and all 8 were then good. Cost: about 23 US cents. This score is too kind, because the app was fixed using these same questions. A fair score needs new ones.

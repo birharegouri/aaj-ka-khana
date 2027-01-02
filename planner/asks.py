@@ -28,6 +28,12 @@ WORDS_FOR = {"Gluten": r"gluten|wheat|maida|\batta\b", "Milk": r"\bmilk\b|dairy|
 WATER = [(r"bhagar|varai|little millet|samalu|korralu", "about 2½ cups of hot water for 1 cup of millet"), (r"brown rice", "about 2½ to 3 cups of water for 1 cup of rice, in a pressure cooker"), (r"khichdi", "about 4 cups of water for 1 cup of rice and dal together"), (r"daliya|broken wheat", "about 3 cups of water for 1 cup of daliya"),
          (r"upma|\brava\b|sooji|suji", "about 2½ to 3 cups of hot water for 1 cup of rava"), (r"poha", "no cooking water. Rinse the poha in a strainer, then rest it for 5 minutes"), (r"sabudana|sago", "just enough water to cover it while soaking, and none while cooking"), (r"\bdal\b|varan|pappu|lentil", "about 3 cups of water for 1 cup of dal, in a pressure cooker"),
          (r"\brice\b|chawal|bhaat|annam", "about 2 cups of water for 1 cup of rice")]
+MEAT = {"chicken": r"\bchicken|\bmurgh?\b|\bkombdi|\bkodi\b", "mutton": r"\bmutton|\bgosht|\bgoat|\bmamsam|\blamb", "keema": r"\bkh?eema", "fish": r"\bfish|\bmachh?li|\bchepala|\bsurmai|\bbangda|\bpaplet|\bpomfret|\bbombil", "prawns": r"\bprawns?|\bshrimps?|\bkolambi|\bjhinga|\broyyala", "crab": r"\bcrabs?\b|\bkhekda", "non-veg food": r"\bnon.?veg|\bmeat\b"}
+WE_HAVE_NONE = r"\b(beef|pork|bacon|ham|sausages?|salami)\b"
+EGG = r"\beggs?\b(?!.?plant)|\banda\b|\bomelette?s?\b|\bguddu\b"
+EGGLESS = r"egg.?less|without (any )?eggs?|no eggs?\b"
+LABEL = {"Vegetarian": "Veg only", "Vegetarian + egg": "Veg + egg", "Vegetarian + non-veg": "Veg + non-veg, no egg", "Vegetarian + egg + non-veg": "Veg + egg + non-veg"}         # the words on the page
+VEG_TWIN = {r"butter": ["Paneer makhani", "Shahi paneer"], r"\bkh?eema": ["Soya keema matar", "Tofu bhurji"], r"tikka|tandoori|kebab|kabab|seekh|grill": ["Paneer tikka (tawa)", "Ragda pattice"], r"biryani": ["Hyderabadi vegetable biryani (light)", "Vegetable biryani", "Mushroom pulao"], r"65|lollipop|nugget|fried": ["Bobbarla vada (shallow fried)", "Kothimbir vadi (shallow fried)"]}
 INSTEAD = {"tamarind": [("tomato", ""), ("lemon juice added at the end", ""), ("kokum", ""), ("raw mango", "")], "paneer": [("tofu", "Soy"), ("boiled potato", "")], "curd": [("lemon juice, for the sour taste", ""), ("tamarind", "")], "ghee": [("oil", "")], "butter": [("oil", "")], "jaggery": [("sugar, a little less", "")], "sugar": [("jaggery", "")],
            "onion": [("a pinch of hing", "Gluten"), ("more tomato", "")], "garlic": [("a pinch of hing", "Gluten"), ("ginger", "")], "coconut": [("roasted peanut powder", "Peanut"), ("roasted sesame powder", "Sesame"), ("more coriander", "")], "peanuts?": [("roasted chana", "Chickpea"), ("roasted sesame", "Sesame")], "kokum": [("tamarind", ""), ("lemon juice", "")], "lemon": [("tamarind", ""), ("amchur", "")], "besan": [("moong flour", ""), ("rice flour", "")]}          # common kitchen swaps
 MAIN = ["Protein", "One-pot", "Vegetable"]
@@ -88,6 +94,7 @@ def stand_ins(text, allowed, region, n=4, protein=None):
         snack = bool(re.search(r"vada|wada|vadi|pakora|bhajiy|garelu|samosa", text.lower())); d = d[d.dish_type.isin(["Snack", "Treat"]) if snack else d.dish_type.isin(["Protein", "Vegetable"])]
     rank = (d.kind == k) * 4.0 + (d.region == region) * 2.0 + (d.region == "All regions") * 1.0 - (d.region == "World") * .5
     rank += d.protein_g.rank(pct=True) * (1 if k in ("pancake", "grill", "curry", "scramble", "drink") else 0)
+    if k == "fried": rank += d.dish.str.contains(r"\bfry\b|vepudu", case=False) * 2.5          # a real fry, not a soft bhaji
     return d.assign(rank=rank).sort_values("rank", ascending=False, kind="stable").drop(columns=["rank", "kind"]).head(n)
 
 
@@ -95,6 +102,32 @@ def has_their_allergen(message, allergies):
     """'kaju katli' for someone with a tree nut allergy, even when we do not have that dish."""
     hit = [(a, m[0].strip()) for a in allergies if a in LEFT_OUT and (m := re.search(LEFT_OUT[a] + r"\w*", message.lower()))]
     return [f"{w.capitalize()} is left out for you because of your {a.lower().rstrip('s')} allergy." for a, w in hit]
+
+
+def outside_diet(message, p):
+    """A vegetarian asks for chicken, fish or egg. Food choice is a preference, so the recipe is given with a note. An allergy is about safety, so it is never given. Says what they asked for, what they chose, and which choice on the page would show such dishes.
+    It never suggests changing anything when they are allergic to that food."""
+    low = re.sub(r"\b(soya|soy|veg|vegetarian|paneer|mock|tofu)\s+(keema|kheema|chicken|meat|omelette)", " ", message.lower()); low = re.sub(EGGLESS, " ", low)
+    if m := re.search(WE_HAVE_NONE, low):
+        return {"asked_for": m[1], "say": f"We don't have any {m[1]} dishes."}
+    diet = p.diet; meat = next((k for k, v in MEAT.items() if re.search(v, low)), None) if "non-veg" not in diet else None; egg = "egg" not in diet and bool(re.search(EGG, low)) and not re.search(EGGLESS, message.lower())
+    if not meat and not egg:
+        return None
+    what = meat or "egg"
+    if {"fish": "Fish", "prawns": "Shellfish", "crab": "Shellfish", "egg": "Egg"}.get(what) in p.allergies:
+        return None                                # the allergy is the reason, and it is already given
+    need = "Vegetarian" + (" + egg" if egg or "egg" in diet else "") + (" + non-veg" if meat or "non-veg" in diet else ""); eat = "eat non-veg" if what == "non-veg food" else f"eat {what}"
+    return {"asked_for": what, "diet": need, "note": f"**Please note:** this {'is non-veg' if what == 'non-veg food' else 'has egg' if what == 'egg' else f'is non-veg ({what})'}, and you chose \"{LABEL[diet]}\". It will not come into your plan unless you change \"What do you eat?\" to \"{LABEL[need]}\".",
+            "say": f"You chose \"{LABEL[diet]}\", so {'non-veg dishes' if what == 'non-veg food' else what.rstrip('s') + ' dishes'} are left out. If you do {eat}, or are cooking for someone who does, change \"What do you eat?\" to \"{LABEL[need]}\"."}
+
+
+def without_meat(message):
+    """'gongura mutton' becomes 'gongura', so that gongura pappu can be offered."""
+    return re.sub("|".join([*(v + r"\w*" for v in MEAT.values()), WE_HAVE_NONE, EGG]), " ", message.lower())
+
+
+def veg_twins(message, allowed):
+    names = next((v for k, v in VEG_TWIN.items() if re.search(k, message.lower())), []); return _rows(allowed, names)
 
 
 def light_meals(allowed, region, kcal, n=4):

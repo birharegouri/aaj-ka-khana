@@ -3,7 +3,7 @@ Use: set ANTHROPIC_API_KEY, then  python evals/run_round2.py"""
 import json, os, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-HERE = Path(__file__).parent; sys.path[:0] = [str(HERE.parent)]
+HERE = Path(__file__).parent; sys.path[:0] = [str(HERE.parent)]; QUESTIONS = os.environ.get("QUESTIONS") or "round2.json"          # round4.json has the 100 fresh questions
 from planner import chat
 from planner.plan import grams_for, make_plan, serving
 from planner.targets import Profile
@@ -20,7 +20,7 @@ def answer(c, client):
 
 
 def run(client, questions=None):
-    questions = questions or json.loads((HERE / "round2.json").read_text(encoding="utf-8"))
+    questions = questions or json.loads((HERE / QUESTIONS).read_text(encoding="utf-8"))
     with ThreadPoolExecutor(6) as pool:
         return list(pool.map(lambda c: answer(c, client), questions))
 
@@ -29,7 +29,7 @@ if __name__ == "__main__":
     if not os.environ.get("ANTHROPIC_API_KEY"): raise SystemExit("Set ANTHROPIC_API_KEY first.")
     import anthropic
     only = {int(x) for x in os.environ.get("ONLY", "").replace(",", " ").split()}          # a few question numbers, to check a small fix cheaply
-    some = [c for c in json.loads((HERE / "round2.json").read_text(encoding="utf-8")) if c["no"] in only] or None
+    some = [c for c in json.loads((HERE / QUESTIONS).read_text(encoding="utf-8")) if c["no"] in only] or None
     out = run(anthropic.Anthropic(timeout=90, max_retries=4), some); bad = [x for x in out if x["error"]]
     (HERE / "round2_answers.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"{len(out)} answers, {len(bad)} failed calls, {sum(bool(x['wrong_numbers']) for x in out)} with a wrong number, replaced by code {sum(x['how'] == 'ai_rejected' for x in out)}")
