@@ -78,6 +78,7 @@ The 200 new questions were used once without AI before numbers 11 and 12 were fi
 | 58 | "Pregnant or breastfeeding" could be ticked for a man | Gouri, trying the live app | The two choices did not know about each other | It is greyed out, and unticked, when Male is chosen | Tried in a browser |
 | 59 | "2 roti and 1 katori dal is how many calories" got the roti but not the dal | Trying the live app | "Dal" alone is not one dish in our library | Code adds up the plate, with the plain dal of the person's region, and says which one. If one food is unknown it gives no total | Tests added. None of 1,683 old questions is affected |
 | 60 | "Who won the match yesterday? Also how much protein is in rajma masala" got "I don't have rajma masala" | The 40 messages for the food-only rule, with the real AI | The word "yesterday" made our code think the match was a meal they had eaten, so the dish was never looked up | Matches, news, weather and films are not meals. Also, a name for a baby is no longer treated as a health question | Tests added. In the 40 messages, all 22 off-topic ones were refused, and all 18 with a food question got a food answer, with 0 wrong numbers |
+| 61 | The first question after the server wakes up took about 20 seconds | Trying the live app after an update | The AI library was loaded only when the first person asked | It loads in the background when the server starts | Test added |
 
 "Checked by tests" means the AI gets the right facts.
 

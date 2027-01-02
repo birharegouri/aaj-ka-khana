@@ -253,7 +253,13 @@ async def headers(request, call_next):
     return r
 
 
-threading.Thread(target=example, daemon=True).start()
+def warm_up():
+    """Loads the slow parts when the server starts, so the first visitor does not wait for them. No AI call is made."""
+    example(); ai(); p = EXAMPLE.person.profile(); d = example()
+    chat.gather("dal", p, rebuild(p, [Item(id=x["id"], meal=m["meal"], qty=x["qty"]) for m in d["meals"] for x in m["dishes"]]), targets(p))
+
+
+threading.Thread(target=warm_up, daemon=True).start()
 app.mount("/", StaticFiles(directory=ROOT / "web"))
 
 if __name__ == "__main__":

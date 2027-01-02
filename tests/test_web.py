@@ -122,3 +122,7 @@ def test_follow_up_about_yesterday(web):
     d = plan(web, region="North India").json(); body = {"person": {**ME, "region": "North India"}, "items": items(d)}; q = "I had the same sabzi yesterday, change it"
     a = web.post("/api/ask", json={**body, "question": q}).json(); assert a["how"] == "asked"
     r = web.post("/api/ask", json={**body, "question": "palak paneer", "history": [{"question": q, "answer": a["text"]}]}).json(); assert r["how"] != "asked" and "Instead of" in r["text"]
+
+
+def test_the_server_gets_ready_without_calling_the_ai(monkeypatch):
+    asked = []; monkeypatch.setattr(server, "ai", lambda: asked.append(1)); server.warm_up(); assert asked == [1]
