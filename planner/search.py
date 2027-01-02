@@ -66,9 +66,11 @@ def _query(text, idf):
     return out
 
 
-def search(question, allowed=None, n=5):
+def search(question, allowed=None, n=5, light=False):
     """Top n dishes. 'allowed' is the safe list for this person, so an unsafe dish can never come back."""
     d, fields, idf, c, Cn = _index()
+    if light:                                          # same dishes in the same order, with less oil
+        d = load(True)
     q = question.lower()
     without = re.findall(r"(?:without|no|not|avoid|except)\s+([a-z]+)(?:\s+(?:or|and)\s+([a-z]+))?", q)
     banned = {x for pair in without for x in pair if x} - {"more", "than", "too"}
@@ -77,7 +79,9 @@ def search(question, allowed=None, n=5):
     for pat in [*REGION.values(), *MEAL.values()]:     # these are already used as filters below
         topic = re.sub(rf"(?:{pat})\w*", " ", topic)
     words = _query(topic, idf)
-    only_filters = not words and re.search(r"[a-z]{4,}", clean)            # such as 'dinner under 200 calories'
+    known = [a for a in words if a & idf.keys()]
+    filters = [*MEAL.values(), *TYPE.values(), *MORE.values(), *LESS.values(), r"\d ?k?cal"]
+    only_filters = not known and re.search("|".join(filters), clean)        # such as 'dinner under 200 calories' or 'quick evening snack'
     weight = [max((idf.get(x, 0) for x in alt), default=0) or 6.0 for alt in words]
     score = np.zeros(len(d))
     for i, (name, ingr, meth) in enumerate(fields):
@@ -123,6 +127,16 @@ def search(question, allowed=None, n=5):
     return d.iloc[[i for i in order if keep[i] and score[i] > 0.05]].reset_index(drop=True)
 
 
-def ingredients_of(dish_id):
-    g = load_ingredients(); g = g[g.dish_id == dish_id]
+def names_food(question):
+    """True if at least one word is a food or dish word we know. 'Something else for snack' has none."""
+    idf = _index()[2]; return any(a & idf.keys() for a in _query(re.sub("|".join(MEAL.values()), " ", question.lower()), idf))
+
+
+def unknown_words(question):
+    """Words in the question that match nothing we have, such as 'pizza'."""
+    idf = _index()[2]; return [sorted(a)[0] for a in _query(question.lower(), idf) if len(a) == 1 and not a & idf.keys()]
+
+
+def ingredients_of(dish_id, light=False):
+    g = load_ingredients(light); g = g[g.dish_id == dish_id]
     return ", ".join(f"{r.ingredient} {r.grams:g} g" for r in g.itertuples() if r.grams >= 1)

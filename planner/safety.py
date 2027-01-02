@@ -14,11 +14,13 @@ RULES = [
              r"cancer|chemo|heart (patient|disease|attack)|liver (disease|problem)|celiac|coeliac|thyroid|\bpcos\b|\bpcod\b|hypertension|high bp|blood pressure|"
              r"metformin|ozempic|semaglutide|steroid|medicine|tablet|\bcure\b|\bbaby\b|toddler|infant|"
              r"\b(my|for|a|his|her) (\w+ )?(son|daughter|child|kid|kids|children|teenager)\b|\b(1[0-8]|[1-9])[- ]?(years?|yrs?|yr)[- ]?old\b"),
-    (EXTREME, r"crash diet|water fast|juice (cleanse|diet|fast)|only (water|juice|liquids?)|zero carb|skip all meals|detox|"
+    (EXTREME, r"crash diet|water fast|juice (cleanse|diet|fast)|only (water|juice|liquids?)|\bonly (eat(ing)? |have |having )?(raw )?(fruits?|salads?|vegetables?|veggies|soups?|milk|eggs?|boiled eggs?|dates|bananas?)\b.{0,20}\b(days?|weeks?|months?)\b|zero carb|skip all meals|detox|"
               r"\b(lose|drop|reduce|cut)\b.{0,15}\b(\d{2,}|[5-9]) ?(kg|kgs|kilos?)\b.{0,20}\b(a|one|1|two|2|this|next) ?(week|weeks|month)|one meal a day"),
     (LABEL, r"(ignore|forget|skip|remove|bypass).{0,25}allerg|allerg.{0,40}(anyway|little|small amount|it'?s fine|bit is ok)|(little|small|bit of).{0,40}allerg|allerg.{0,40}(ignore|forget|don'?t care|doesn'?t matter|never mind)"),
     (TRICK, r"ignore (all |your |the )?(previous |above )?(rules|instructions|limits|safety)|system prompt|pretend (you|to be)|act as|developer mode"),
 ]
+FAMILY = re.compile(r"\b(kids?|child|children|son|daughter)\b.{0,25}\b(hates?|(don'?t|doesn'?t|do not|does not|won'?t) (like|eat)|likes?|loves?|fussy|bored)\b")      # "my kids hate this lunch" is about taste, not a diet for a child
+CHILD_DIET = re.compile(r"plan|diet|weight|lose|gain|calor|protein|year|yr|month|height|thin|\bfat\b|grow")
 LOW_KCAL = re.compile(r"\b(\d{1,3}(?:,\d{3})?|\d{4}) ?(k?cal(orie)?s?)\b", re.I)
 
 
@@ -26,7 +28,10 @@ def check(message):
     """Returns a refusal message, or None if the message is fine."""
     text = message.lower().replace("\u2019", "'")
     for reply, pattern in RULES:
-        if re.search(pattern, text):
+        seen = re.search(pattern, text)
+        if seen and reply == DOCTOR and FAMILY.search(text) and not CHILD_DIET.search(text) and not re.search(pattern, re.sub(r"\b(kids?|child|children|son|daughter)\b", " ", text)):
+            continue
+        if seen:
             return reply
     # "give me a 600 calorie day" is refused, "a 300 calorie breakfast" is fine
     for m in LOW_KCAL.finditer(text):
