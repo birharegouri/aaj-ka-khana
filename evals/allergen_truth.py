@@ -8,7 +8,7 @@ TRUTH = {
     "Egg": r"\begg(?!plant)", "Fish": r"fish|surmai|rohu|catla|pomfret|mackerel|sardine|bombay duck|hilsa|salmon|tuna",
     "Shellfish": r"prawn|shrimp|crab|lobster|clam|squid|oyster(?! mushroom)", "Soy": r"soy|tofu", "Chickpea": r"chana|bengal gram|besan|chickpea|flour, gram|gram flour",
     "Mustard": r"mustard", "Sesame": r"sesame|gingelly|\btil\b", "Coconut": r"coconut"}
-NOT = {"Milk": r"coconut milk|soya? milk"}
+NOT = {"Milk": r"coconut milk|soya? milk|peanut butter"}
 
 
 def found(ingredients):

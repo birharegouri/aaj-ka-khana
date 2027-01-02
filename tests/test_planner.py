@@ -472,3 +472,6 @@ def test_repairs_after_the_action_run():          # 40 messages: the right actio
     x = offer(("leave_out_food", {"food": "mushroom"}), region="Maharashtra")[0]; assert not x["changes"] and any("today stays the same" in n for n in x["notes"])
     assert ask("how much protein is there in paneer")[0]["same_weight"]["answer"].startswith("100 g of paneer has about 18.9 g") and "same_weight" not in ask("how much protein in egg curry")[0]
 def test_no_note_on_an_offer(): p = P(); plan, t, _ = make_plan(p, 3); r = chat.reply("I have started eating eggs now", p, plan, t, ToolFake(("set_food_choice", {"choice": "Vegetarian + egg"}))); assert r["text"].startswith("Here is the change")
+def test_both_allergen_checks_agree_on_every_dish():
+    sys.path[:0] = [str(Path(__file__).parent.parent / "evals")]; import allergen_truth as truth; by = load_ingredients().groupby("dish_id").ingredient.apply(list); same = {"Crustacean": "Shellfish", "Shellfish (mollusc)": "Shellfish", "Hing": "Gluten"}
+    assert not [(r.dish, x) for r in load().itertuples() for x in truth.found(by[r.dish_id]) - {same.get(t, t) for t in _tags(r)}]

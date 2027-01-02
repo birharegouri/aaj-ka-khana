@@ -1,0 +1,28 @@
+{
+ "scored_by": "evals/score_actions.py, and read by Claude",
+ "date": "2027-01-02",
+ "run": "40 messages for phase 5, asked once, app version 1a590b3",
+ "right_action": "39 of 40 (23 of 24 actions, 12 of 12 questions answered in words, 4 of 4 refused or explained)",
+ "changes_offered_without_being_asked": 0,
+ "offers_that_made_sense": "20 of 24",
+ "weak_offers": [
+  {
+   "no": 18,
+   "reason": "Another rice dish when they did not want rice."
+  },
+  {
+   "no": 19,
+   "reason": "Same cooking time. It only saves the soaking."
+  },
+  {
+   "no": 20,
+   "reason": "The fruit snack was lost after the calorie change."
+  },
+  {
+   "no": 23,
+   "reason": "Took out the dosa. The plan already had one."
+  }
+ ],
+ "after_repair": "10 affected messages asked again with version 8724169: all 10 right.",
+ "limits": "The judge also built the app and wrote the messages."
+}
