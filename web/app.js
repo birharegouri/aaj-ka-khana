@@ -66,7 +66,7 @@ function show(d, open) {
     if (k === "kcal") text = "Within 5%"; else if (goal) { short = got < goal * .97; text = got >= goal ? "Met" : short ? `${say(goal - got, unit)} short` : "Nearly met"; }
     if (k === "kcal" && Math.abs(got - goal) > goal * .05 + .5) text = "Off by more than 5%";
     return el("tr", {}, el("td", { textContent: name }), el("td", { className: "n", textContent: say(got, unit) }), el("td", { className: "n", textContent: goal ? say(goal, unit) : "Not set" }), el("td", { className: short ? "short" : "", textContent: text }));
-  }));
+  }), ...(t.oil_g ? [el("tr", {}, el("td", { textContent: "Cooking oil and ghee" }), el("td", { className: "n", textContent: say(d.totals.oil_g, "g") }), el("td", { className: "n", textContent: `up to ${t.oil_g} g` }), el("td", { textContent: "Within limit" }))] : []));
   if (open !== undefined) document.querySelector(`[data-row="${open}"]`)?.focus();
 }
 
@@ -77,7 +77,7 @@ function meal(m) {
 
 function dish(d) {
   const mark = { Veg: ["veg.svg", "Vegetarian"], Egg: ["nonveg.svg", "Has egg"], "Non-veg": ["nonveg.svg", "Non-vegetarian"] }[d.diet];
-  const b = el("button", { type: "button", className: "row" }, el("img", { src: mark[0], alt: mark[1], width: 14, height: 14 }), el("span", { className: "who" }, el("b", { textContent: d.dish }), el("small", { textContent: d.serving })),
+  const b = el("button", { type: "button", className: "row" }, el("img", { src: mark[0], alt: mark[1], width: 14, height: 14 }), el("span", { className: "who" }, el("b", { textContent: d.dish }), el("small", { textContent: d.uses ? `${d.serving}, ${d.uses}` : d.serving })),
     el("span", { className: "n", textContent: d.kcal, ariaLabel: `${d.kcal} kcal` }), el("span", { className: "n", textContent: `${d.protein_g} g`, ariaLabel: `${d.protein_g} g protein` }));
   b.dataset.row = d.row; b.setAttribute("aria-expanded", "false");
   const box = el("div", { className: "dish" }, el("h3", {}, b)); let inside = null;
@@ -90,7 +90,7 @@ function dish(d) {
 
 function recipe(d) {
   const swaps = el("div", { className: "instead" }, el("span", { textContent: "Looking for dishes that fit…" }));
-  const facts = (d.contains.length ? `Contains ${d.contains.join(", ").toLowerCase()}. ` : "") + (d.checked ? "Published recipe." : "Weights drafted by AI, not yet checked by a dietitian.");
+  const facts = (d.contains.length ? `Contains ${d.contains.join(", ").toLowerCase()}. ` : "") + (d.checked ? `Published recipe${d.less_oil ? ", made here with less oil" : ""}. ` : "Weights drafted by AI, not yet checked by a dietitian.");
   const left = el("div", {}, el("h4", { textContent: `For ${d.portion}, raw weight` }), el("ul", {}, ...d.ingredients.map(([n, g]) => el("li", {}, el("span", { textContent: n }), el("span", { textContent: `${g} g` })))));
   const right = el("div", { className: "how" }, el("h4", { textContent: "How to make it" }), el("p", { textContent: d.method }), el("p", { className: "small", textContent: facts }));
   const wide = el("div", { className: "wide instead-box" }, el("h4", { textContent: "Or cook this instead" }), swaps);
@@ -163,7 +163,7 @@ new ResizeObserver(stick).observe($("rail")); addEventListener("resize", stick);
     const ticks = (name, list) => $(name).replaceChildren(...list.map(a => el("label", {}, el("input", { type: "checkbox", name, value: a }), a)));
     ticks("allergies", o.allergies); ticks("conditions", o.conditions);
     $("foods").replaceChildren(...foods.map(f => el("option", { value: f })));
-    $("ask-how").textContent = (o.ai ? "Your question and plan are sent to an AI service, and every number in its answer is checked against the library. " : "Answers come straight from the dish library, without AI. ") + "Please don't type health or personal details.";
+    $("ask-how").textContent = (o.ai ? "Your question and plan are sent to an AI service, and every number in its answer is checked against our dish list. " : "Answers come straight from our dish list, without AI. ") + "Please don't type health or personal details.";
     makePlan();
   } catch (e) { refuse([].concat(e)); }
   call("/api/tests").then(r => {
