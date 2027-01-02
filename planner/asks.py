@@ -213,6 +213,9 @@ def plate_total(message, allowed, region):
     low = message.lower()
     if not re.search(r"calor|kcal|protein|total|kitn|kiti|how much|how many", low):
         return None
+    from .search import english_name, names_food
+    if any(" " in e and re.search(rf"\b{re.escape(e)}\b", low) for i in allowed.dish_id if (e := english_name(i))):          # 'curd rice' is one dish, not curd and rice
+        return None
     got, rest = [], low
     if m := re.search(rf"\b{MANY}\s+(?:small |medium |large )?(rotis?|chapatis?|phulkas?|bhakris?|idlis?|dosas?|eggs?|parathas?)\b", low):
         n = HOW_MANY.get(m[1]) or float(m[1]); a = amount_asked(f"{int(n)} {m[2]}", allowed) if n == int(n) else None
@@ -227,7 +230,6 @@ def plate_total(message, allowed, region):
         if r.empty or not 0 < n <= 6:
             return None
         r = r.iloc[0]; much = r.portion if n == 1 else f"{n:g} x {r.portion}"; got.append({"food": f"{much} {name.lower()} ({r.uses} in each)" if n != 1 else f"{much} {name.lower()} ({r.uses})", "kcal": int(round(float(r.kcal) * n)), "protein_g": round(float(r.protein_g) * n, 1)}); rest = rest.replace(m[0], " ")
-    from .search import names_food
     if len(got) < 2 or names_food(re.sub(r"[^a-z ]|\b(and|with|plus|aur|ani|calories?|kcal|protein|total|how|many|much|is|are|in|of|have|has|had|ate|eat|i|if|the|what|lunch|dinner|breakfast|my|for|katori|plate|bowl|kitni|kitna|kiti|hoti|hai|ahe)\b", " ", rest)):
         return None
     kcal, protein = sum(x["kcal"] for x in got), round(sum(x["protein_g"] for x in got), 1)
@@ -285,7 +287,11 @@ def same_weight(message):
     low = message.lower()
     both = [(m.start(), k) for k in PROTEIN if (m := re.search(rf"\b{k}", low))]
     if len(both) == 1 and re.search(r"(how much|how many|kitna|kiti)\b.*protein.*\b(in|is)\b|protein (in|of)\b|how much protein", low) and not re.search(r"\b(my|plan|today|lunch|dinner|breakfast|snack|dish|recipe|curry|sabzi|masala|biryani|egg ?plant)\b", low) and len(compared(message)) == 1:
-        k = both[0][1]; f = WEIGHED_DRY.get(k, k); return {"protein_g_in_100_g": {"protein_g": PROTEIN[k]}, "answer": f"100 g of {f} has about {PROTEIN[k]:g} g protein."}
+        k = both[0][1]
+        left = re.sub(rf"[^a-z ]|\b{k}\w*|\b(how|much|many|kitna|kiti|protein|is|are|there|in|of|the|a|an|does|do|have|has|contain|contains|hai|ahe|hota|aste|mein|me|madhe|gram|grams|gm|per|each|one|dal|daal|chunks?|raw|dry|cooked|boiled|whole|plain|fresh|cow|please|tell|what|about|also|and|i|get|from)\b", " ", low)
+        if [w for w in left.split() if len(w) > 1] or re.search(r"\b\d+ eggs?\b", low):          # 'protein in moong chilla' asks about a dish, not about 100 g of moong
+            return None
+        f = WEIGHED_DRY.get(k, k); return {"protein_g_in_100_g": {"protein_g": PROTEIN[k]}, "answer": f"100 g of {f} has about {PROTEIN[k]:g} g protein."}
     if len(both) < 2 or not re.search(COMPARE, low) or not re.search(r"protein|better|healthier|vs|versus|compare", low):
         return None
     x = {WEIGHED_DRY.get(k, k): PROTEIN[k] for _, k in sorted(both)[:3]}; top = max(x, key=x.get)

@@ -552,3 +552,13 @@ def test_the_40_food_only_messages():
     """The real AI answers of 2 January 2027: nothing off topic was answered, and every food question was."""
     x = json.loads((Path(__file__).parent.parent / "evals" / "round7_answers.json").read_text(encoding="utf-8")); assert len(x) == 40
     assert all(a["how"] in ("off_topic", "refused") for a in x if a["expected"] == "no") and all(a["how"] == "ai" for a in x if a["expected"] != "no") and not any(a["wrong_numbers"] for a in x)
+
+
+@pytest.mark.parametrize("q, dish", [("how much protein is in moong chilla", "chilla"), ("how much protein in paneer tikka", "Paneer tikka"), ("protein in egg bhurji", "bhurji"), ("how much protein does moong khichdi have", "khichdi"), ("how much protein is in curd rice", "Daddojanam")])
+def test_protein_in_a_dish_is_about_the_dish(q, dish):
+    p = P(diet="Vegetarian + egg"); plan, t, _ = make_plan(p, 1); f = chat.gather(q, p, plan, t)[0]
+    assert "same_weight" not in f and dish.lower() in f["dishes_found"][0]["name"].lower(), [x["name"] for x in f["dishes_found"]]
+
+
+@pytest.mark.parametrize("q", ["how much protein in chicken", "protein in 100 g paneer", "how much protein is in moong dal", "protein in soya chunks", "is paneer better than egg for protein"])
+def test_protein_in_a_plain_food_is_for_100_grams(q): assert asks.same_weight(q)
