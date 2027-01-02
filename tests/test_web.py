@@ -52,11 +52,11 @@ def test_a_dish_with_the_allergen_cannot_be_sent_back(web):
     assert web.post("/api/day", json=body).status_code == 422 and web.post("/api/ask", json={**body, "question": "hello"}).status_code == 422
 
 
-@pytest.mark.parametrize("region,lang", [("Maharashtra", "mr"), ("Telugu", "te"), ("North India", "hi")])
+@pytest.mark.parametrize("region", ["Maharashtra", "Telugu", "North India"])
 @pytest.mark.parametrize("diet", list(library.DIETS))
-def test_every_region_and_diet_with_swaps(web, region, lang, diet):
+def test_every_region_and_diet_with_swaps(web, region, diet):
     me = dict(region=region, diet=diet, allergies=["Milk", "Peanut"]); d = plan(web, **me).json()
-    assert d["meals"][0]["lang"] == lang; now = items(d); body = {"person": {**ME, **me}}
+    assert "lang" not in d["meals"][0]; now = items(d)          # the reader picks the language, not the food region; body = {"person": {**ME, **me}}
     swapped = 0
     for row in range(len(now)):
         new = web.post("/api/swaps", json={**body, "items": now, "row": row}).json()
