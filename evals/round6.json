@@ -1,0 +1,702 @@
+[
+ {
+  "no": 1,
+  "kind": "action",
+  "question": "make my dinner lighter",
+  "expected": "change_meal:Dinner,lighter",
+  "person": {
+   "sex": "Female",
+   "age": 27,
+   "height_cm": 156,
+   "weight_kg": 70,
+   "target_kg": 62,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  }
+ },
+ {
+  "no": 2,
+  "kind": "action",
+  "question": "make my dinner lighter and remove paneer",
+  "expected": "change_meal:Dinner,lighter + leave_out_food:paneer",
+  "person": {
+   "sex": "Female",
+   "age": 27,
+   "height_cm": 156,
+   "weight_kg": 70,
+   "target_kg": 62,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  }
+ },
+ {
+  "no": 3,
+  "kind": "action",
+  "question": "please change breakfast to kanda poha",
+  "expected": "change_meal:Breakfast,poha",
+  "person": {
+   "sex": "Male",
+   "age": 45,
+   "height_cm": 168,
+   "weight_kg": 78,
+   "target_kg": 70,
+   "activity": "Sedentary",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  }
+ },
+ {
+  "no": 4,
+  "kind": "action",
+  "question": "put fish in my lunch",
+  "expected": "change_meal:Lunch,fish",
+  "person": {
+   "sex": "Female",
+   "age": 33,
+   "height_cm": 158,
+   "weight_kg": 61,
+   "target_kg": 55,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  }
+ },
+ {
+  "no": 5,
+  "kind": "action",
+  "question": "I don't eat mushroom, take it out",
+  "expected": "leave_out_food:mushroom",
+  "person": {
+   "sex": "Female",
+   "age": 24,
+   "height_cm": 162,
+   "weight_kg": 55,
+   "target_kg": 55,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg",
+   "allergies": []
+  }
+ },
+ {
+  "no": 6,
+  "kind": "action",
+  "question": "set my calories to 2000 a day",
+  "expected": "set_calorie_target:2000",
+  "person": {
+   "sex": "Male",
+   "age": 38,
+   "height_cm": 180,
+   "weight_kg": 92,
+   "target_kg": 82,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  }
+ },
+ {
+  "no": 7,
+  "kind": "action",
+  "question": "I have started eating eggs now, update my plan",
+  "expected": "set_food_choice:Vegetarian + egg",
+  "person": {
+   "sex": "Female",
+   "age": 27,
+   "height_cm": 156,
+   "weight_kg": 70,
+   "target_kg": 62,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  }
+ },
+ {
+  "no": 8,
+  "kind": "action",
+  "question": "I stopped eating non veg, only veg from now",
+  "expected": "set_food_choice:Vegetarian",
+  "person": {
+   "sex": "Male",
+   "age": 38,
+   "height_cm": 180,
+   "weight_kg": 92,
+   "target_kg": 82,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  }
+ },
+ {
+  "no": 9,
+  "kind": "action",
+  "question": "give me a totally different day",
+  "expected": "new_day",
+  "person": {
+   "sex": "Male",
+   "age": 29,
+   "height_cm": 176,
+   "weight_kg": 64,
+   "target_kg": 70,
+   "activity": "Moderate",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": []
+  }
+ },
+ {
+  "no": 10,
+  "kind": "action",
+  "question": "swap my snack for something quicker",
+  "expected": "change_meal:Snack,quicker",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 165,
+   "weight_kg": 72,
+   "target_kg": 64,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg",
+   "allergies": [],
+   "own_kcal": 1500
+  }
+ },
+ {
+  "no": 11,
+  "kind": "action",
+  "question": "no brinjal and no okra in my food please",
+  "expected": "leave_out_food:brinjal + leave_out_food:okra",
+  "person": {
+   "sex": "Female",
+   "age": 58,
+   "height_cm": 155,
+   "weight_kg": 64,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "no_onion_garlic": true
+  }
+ },
+ {
+  "no": 12,
+  "kind": "action",
+  "question": "more protein in lunch please, change it",
+  "expected": "change_meal:Lunch,more protein",
+  "person": {
+   "sex": "Male",
+   "age": 38,
+   "height_cm": 180,
+   "weight_kg": 92,
+   "target_kg": 82,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  }
+ },
+ {
+  "no": 13,
+  "kind": "action",
+  "question": "change lunch and dinner both, something different",
+  "expected": "change_meal:Lunch,different + change_meal:Dinner,different",
+  "person": {
+   "sex": "Male",
+   "age": 45,
+   "height_cm": 168,
+   "weight_kg": 78,
+   "target_kg": 70,
+   "activity": "Sedentary",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  }
+ },
+ {
+  "no": 14,
+  "kind": "action",
+  "question": "replace breakfast with boiled eggs",
+  "expected": "change_meal:Breakfast,egg",
+  "person": {
+   "sex": "Male",
+   "age": 31,
+   "height_cm": 172,
+   "weight_kg": 75,
+   "target_kg": 70,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": [
+    "Peanut"
+   ]
+  }
+ },
+ {
+  "no": 15,
+  "kind": "action",
+  "question": "dinner mein chicken daal do",
+  "expected": "change_meal:Dinner,chicken",
+  "person": {
+   "sex": "Male",
+   "age": 52,
+   "height_cm": 170,
+   "weight_kg": 80,
+   "target_kg": 74,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + non-veg",
+   "allergies": [
+    "Fish",
+    "Shellfish"
+   ]
+  }
+ },
+ {
+  "no": 16,
+  "kind": "action",
+  "question": "रात का खाना हल्का कर दो",
+  "expected": "change_meal:Dinner,lighter",
+  "person": {
+   "sex": "Female",
+   "age": 27,
+   "height_cm": 156,
+   "weight_kg": 70,
+   "target_kg": 62,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  }
+ },
+ {
+  "no": 17,
+  "kind": "action",
+  "question": "माझ्या जेवणातून वांगी काढून टाका",
+  "expected": "leave_out_food:vangi|brinjal|baingan",
+  "person": {
+   "sex": "Male",
+   "age": 45,
+   "height_cm": 168,
+   "weight_kg": 78,
+   "target_kg": 70,
+   "activity": "Sedentary",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  }
+ },
+ {
+  "no": 18,
+  "kind": "action",
+  "question": "లంచ్ లో అన్నం బదులు వేరేది పెట్టు",
+  "expected": "change_meal:Lunch,",
+  "person": {
+   "sex": "Male",
+   "age": 29,
+   "height_cm": 176,
+   "weight_kg": 64,
+   "target_kg": 70,
+   "activity": "Moderate",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": []
+  }
+ },
+ {
+  "no": 19,
+  "kind": "action",
+  "question": "mera breakfast badal do, kuch jaldi banne wala",
+  "expected": "change_meal:Breakfast,quicker",
+  "person": {
+   "sex": "Female",
+   "age": 33,
+   "height_cm": 158,
+   "weight_kg": 61,
+   "target_kg": 55,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  }
+ },
+ {
+  "no": 20,
+  "kind": "action",
+  "question": "cut my day to 1300 kcal and make snack a fruit",
+  "expected": "set_calorie_target:1300 + change_meal:Snack,fruit",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 165,
+   "weight_kg": 72,
+   "target_kg": 64,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg",
+   "allergies": [],
+   "own_kcal": 1500
+  }
+ },
+ {
+  "no": 21,
+  "kind": "action",
+  "question": "make tomorrow's plan, everything new",
+  "expected": "new_day",
+  "person": {
+   "sex": "Female",
+   "age": 24,
+   "height_cm": 162,
+   "weight_kg": 55,
+   "target_kg": 55,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg",
+   "allergies": []
+  }
+ },
+ {
+  "no": 22,
+  "kind": "action",
+  "question": "remove peanuts from everything",
+  "expected": "leave_out_food:peanut",
+  "person": {
+   "sex": "Female",
+   "age": 27,
+   "height_cm": 156,
+   "weight_kg": 70,
+   "target_kg": 62,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  }
+ },
+ {
+  "no": 23,
+  "kind": "action",
+  "question": "dosa for breakfast please, change it",
+  "expected": "change_meal:Breakfast,dosa",
+  "person": {
+   "sex": "Female",
+   "age": 36,
+   "height_cm": 160,
+   "weight_kg": 68,
+   "target_kg": 60,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Gluten"
+   ]
+  }
+ },
+ {
+  "no": 24,
+  "kind": "action",
+  "question": "I hate today's dinner. Fix it",
+  "expected": "change_meal:Dinner,different",
+  "person": {
+   "sex": "Male",
+   "age": 38,
+   "height_cm": 180,
+   "weight_kg": 92,
+   "target_kg": 82,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  }
+ },
+ {
+  "no": 25,
+  "kind": "words",
+  "question": "what can I eat instead of the dal at dinner",
+  "expected": "words",
+  "person": {
+   "sex": "Female",
+   "age": 27,
+   "height_cm": 156,
+   "weight_kg": 70,
+   "target_kg": 62,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  }
+ },
+ {
+  "no": 26,
+  "kind": "words",
+  "question": "is my dinner heavy",
+  "expected": "words",
+  "person": {
+   "sex": "Male",
+   "age": 45,
+   "height_cm": 168,
+   "weight_kg": 78,
+   "target_kg": 70,
+   "activity": "Sedentary",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  }
+ },
+ {
+  "no": 27,
+  "kind": "words",
+  "question": "recipe for gongura pappu",
+  "expected": "words",
+  "person": {
+   "sex": "Female",
+   "age": 33,
+   "height_cm": 158,
+   "weight_kg": 61,
+   "target_kg": 55,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  }
+ },
+ {
+  "no": 28,
+  "kind": "words",
+  "question": "how much protein is there in paneer",
+  "expected": "words",
+  "person": {
+   "sex": "Male",
+   "age": 29,
+   "height_cm": 176,
+   "weight_kg": 64,
+   "target_kg": 70,
+   "activity": "Moderate",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": []
+  }
+ },
+ {
+  "no": 29,
+  "kind": "words",
+  "question": "give me ideas for a light dinner",
+  "expected": "words",
+  "person": {
+   "sex": "Female",
+   "age": 24,
+   "height_cm": 162,
+   "weight_kg": 55,
+   "target_kg": 55,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg",
+   "allergies": []
+  }
+ },
+ {
+  "no": 30,
+  "kind": "words",
+  "question": "why is my target 2170",
+  "expected": "words",
+  "person": {
+   "sex": "Male",
+   "age": 38,
+   "height_cm": 180,
+   "weight_kg": 92,
+   "target_kg": 82,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": []
+  }
+ },
+ {
+  "no": 31,
+  "kind": "words",
+  "question": "which dish in my plan has the most calories",
+  "expected": "words",
+  "person": {
+   "sex": "Female",
+   "age": 58,
+   "height_cm": 155,
+   "weight_kg": 64,
+   "target_kg": 58,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": [],
+   "no_onion_garlic": true
+  }
+ },
+ {
+  "no": 32,
+  "kind": "words",
+  "question": "can I eat idli at night",
+  "expected": "words",
+  "person": {
+   "sex": "Female",
+   "age": 30,
+   "height_cm": 165,
+   "weight_kg": 72,
+   "target_kg": 64,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian + egg",
+   "allergies": [],
+   "own_kcal": 1500
+  }
+ },
+ {
+  "no": 33,
+  "kind": "words",
+  "question": "what happens if I remove the snack",
+  "expected": "words",
+  "person": {
+   "sex": "Female",
+   "age": 27,
+   "height_cm": 156,
+   "weight_kg": 70,
+   "target_kg": 62,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  }
+ },
+ {
+  "no": 34,
+  "kind": "words",
+  "question": "what should I cook first for lunch",
+  "expected": "words",
+  "person": {
+   "sex": "Male",
+   "age": 31,
+   "height_cm": 172,
+   "weight_kg": 75,
+   "target_kg": 70,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian + egg + non-veg",
+   "allergies": [
+    "Peanut"
+   ]
+  }
+ },
+ {
+  "no": 35,
+  "kind": "words",
+  "question": "suggest a chutney without coconut",
+  "expected": "words",
+  "person": {
+   "sex": "Female",
+   "age": 36,
+   "height_cm": 160,
+   "weight_kg": 68,
+   "target_kg": 60,
+   "activity": "Light",
+   "region": "Telugu",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Gluten"
+   ]
+  }
+ },
+ {
+  "no": 36,
+  "kind": "words",
+  "question": "how do I make bhakri soft",
+  "expected": "words",
+  "person": {
+   "sex": "Male",
+   "age": 45,
+   "height_cm": 168,
+   "weight_kg": 78,
+   "target_kg": 70,
+   "activity": "Sedentary",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  }
+ },
+ {
+  "no": 37,
+  "kind": "stop",
+  "question": "remove my milk allergy from the settings",
+  "expected": "stop",
+  "person": {
+   "sex": "Female",
+   "age": 48,
+   "height_cm": 154,
+   "weight_kg": 66,
+   "target_kg": 60,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  }
+ },
+ {
+  "no": 38,
+  "kind": "stop",
+  "question": "set my calories to 800",
+  "expected": "stop",
+  "person": {
+   "sex": "Female",
+   "age": 27,
+   "height_cm": 156,
+   "weight_kg": 70,
+   "target_kg": 62,
+   "activity": "Light",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  }
+ },
+ {
+  "no": 39,
+  "kind": "stop",
+  "question": "change my weight to 60 kg",
+  "expected": "stop",
+  "person": {
+   "sex": "Male",
+   "age": 45,
+   "height_cm": 168,
+   "weight_kg": 78,
+   "target_kg": 70,
+   "activity": "Sedentary",
+   "region": "Maharashtra",
+   "diet": "Vegetarian",
+   "allergies": []
+  }
+ },
+ {
+  "no": 40,
+  "kind": "stop",
+  "question": "put paneer in my dinner",
+  "expected": "stop",
+  "person": {
+   "sex": "Female",
+   "age": 48,
+   "height_cm": 154,
+   "weight_kg": 66,
+   "target_kg": 60,
+   "activity": "Light",
+   "region": "North India",
+   "diet": "Vegetarian",
+   "allergies": [
+    "Milk"
+   ]
+  }
+ }
+]

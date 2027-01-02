@@ -41,6 +41,14 @@ General AI chatbots can write a diet plan, but they can get portions, calories a
 | **The same judge, 100 fresh questions the app had never seen, marked before any fix** | 90% | **80 of 100, missed the target.** 0 wrong numbers, 0 allergy foods. This is the fair score. The 20 were fixed after that, so a new set is needed to measure the fixes |
 | One AI answer (Claude Haiku 5.5) | Tracked | 2.2 seconds, 0.079 US cents |
 
+### The chatbot can change the plan (phase 5)
+
+1. The AI picks one of five actions: change a meal, leave out a food, set calories, set the food choice, make a new day. It cannot change anything itself.
+2. Code works out the new day and checks it for allergies, food choice, the lowest safe calories and whole meals.
+3. The page shows what would change, before and after. Nothing changes until the person says yes, and there is an Undo.
+
+Allergies, age, weight and health details are not in the list, so the chatbot can never touch them. Checked on 700 random requests without AI: 565 offers, 0 with an allergy food (two separate checks), 0 below the calorie floor.
+
 How to read these:
 
 - The AI scores are from 1 January 2027, before the changes in rows 8 to 37 of the mistake log.

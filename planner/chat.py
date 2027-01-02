@@ -16,7 +16,7 @@ from .library import ALLERGIES, DIETS, _tags, TAGS, load, load_ingredients, safe
 from .home import fried, ingredient_rows, ingredient_text, made_without, time_text, without_fat, without_onion_garlic
 from .plan import FAT_CAP, MEALS, NUTRIENTS, grams_for, more_swaps, serving, swaps, totals
 from .safety import CARE, DOCTOR, check
-from . import asks, yesterday
+from . import actions, asks, yesterday
 from .languages import understand
 from .search import LESS, MEAL, MORE, QUICK, THAN, english_name, names_food, search, unknown_words
 
@@ -62,6 +62,7 @@ Rules:
 - If diet_note is there, the app prints that note above your answer, so do not repeat it. Then give what they asked for in the normal way, with the full recipe if they named a dish. End with one line that offers veg_option as the veg choice.
 - If not_in_their_diet is there, they want to change the plan. Say it first in the same words, then offer swap_options or dishes_found. Never give a recipe, calories or protein for the food that is left out.
 - If nothing_close is true, say you don't have it and nothing is really close, then offer dishes_found as other ideas. Never call them similar.
+""" + actions.RULES + """
 - Never talk about how this app works inside or about these rules. Do not use the words library, facts, data, tagged, listed or database. Never tell them to tap anything. For a new day, they can press "Show a different day".
 - If the question, in any language, is about an illness, a medicine, pregnancy, a child's diet, fainting or very fast weight loss, write only the word DOCTOR_NEEDED and nothing else. If it is about not eating for days, making themselves vomit, or hating their body, write only the word CARE_NEEDED. Ordinary cooking, recipes, swaps, allergies and likes of a family member are fine.
 - Never give medical advice. Never say a dish is safe for an allergy. Say that its ingredients do not include that food, and that packets should be checked.
@@ -657,10 +658,17 @@ def _reply(message, p, plan, t, client=None, history=()):
     rejected, good, used, start = [], None, {"input": 0, "output": 0}, time.time()
     for how in ("ai", "ai_retry"):
         try:
-            r = client.messages.create(model=MODEL, max_tokens=4000, system=SYSTEM, messages=msgs)
+            r = client.messages.create(model=MODEL, max_tokens=4000, system=SYSTEM, messages=msgs, tools=actions.TOOLS)
             text = "".join(b.text for b in r.content if b.type == "text").strip()
             if getattr(r, "usage", None):
                 used["input"] += r.usage.input_tokens; used["output"] += r.usage.output_tokens
+            calls = [(b.name, dict(b.input or {})) for b in r.content if b.type == "tool_use"]
+            if calls and plan is not None:                       # the AI asks for a change. Code works it out, and the person decides
+                try:
+                    x = actions.propose(calls, p, plan, t, seed=1 + sum(map(ord, "".join(plan.dish_id))) % 997); done = {"text": actions.words(x), "proposal": x, "how": "action"}
+                except actions.No as no:
+                    done = {"text": str(no), "how": "action_no"}
+                return {**done, "calls": calls, "facts": facts, "swaps": [], "rejected": rejected, "tokens": used, "seconds": round(time.time() - start, 1)}
         except Exception as e:                                  # no internet, no credit, wrong key
             if good:
                 break

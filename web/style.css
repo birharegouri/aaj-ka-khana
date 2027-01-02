@@ -95,6 +95,11 @@ h2{font-weight:700;font-size:1.5rem;line-height:1.2;letter-spacing:-.01em;scroll
 button.plain,.actions button,.ask button,.instead button{min-height:2.75rem;padding:.25rem 1rem;background:var(--paper);border:1px solid var(--ink);border-radius:3px;cursor:pointer;text-align:left}
 .change{margin-top:1rem}.change h4{margin:0 0 .5rem}
 .instead button{line-height:1.25;padding:.375rem .875rem}.instead button b{display:block;font-weight:500}.instead button small{font-size:.875rem;color:var(--soft)}
+.offer{border:2px solid var(--ink);border-radius:3px;padding:1rem 1.125rem;max-width:44rem}.offer h4{margin:0 0 .75rem;font-size:1.0625rem}.offer dl{margin:0}
+.offer dl>div{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.25rem 1rem;padding:.5rem 0;border-top:1px solid var(--line)}.offer dt{font-weight:700}.offer dd{margin:0}
+.offer del,.offer ins{display:block;text-decoration:none}.offer del{color:var(--soft);text-decoration:line-through}.offer ins{font-weight:500}.offer dd small{color:var(--soft);font-size:.875rem}
+.offer .total{border-top:2px solid var(--ink)}.offer .small{margin-top:.5rem}.offer .choose{display:flex;flex-wrap:wrap;gap:.625rem;margin-top:1rem}.ask .offer button.yes{background:var(--haldi);font-weight:700}.ask .offer button.yes:hover{background:#ffd65c}.offer [role=status]+button{margin-top:.75rem}
+@media (max-width:30rem){.offer dl>div{grid-template-columns:minmax(0,1fr)}}
 .actions button:hover,.instead button:hover,.ask button:hover{background:var(--haldi)}
 button:active{transform:translateY(1px)}
 button:disabled{opacity:.55;cursor:not-allowed}

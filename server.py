@@ -207,7 +207,7 @@ def ask(body: AskIn, request: Request):
     limit(request, "ask", QUESTIONS_PER_HOUR, 3600)
     p = healthy(body.person); past = [x for h in body.history for x in (("user", h.question), ("assistant", h.answer))]
     r = chat.reply(body.question, p, rebuild(p, body.items), targets(p), ai_for_today(), past)
-    return {"text": r["text"], "how": r["how"], "swaps": r.get("swaps", [])}
+    return {"text": r["text"], "how": r["how"], "swaps": r.get("swaps", []), "proposal": r.get("proposal")}
 
 
 @app.get("/api/tests")

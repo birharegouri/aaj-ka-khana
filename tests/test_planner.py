@@ -1,3 +1,4 @@
+import sys
 """Small tests for each part. Run: python -m pytest -q"""
 import json, re, sys
 from pathlib import Path
@@ -424,3 +425,40 @@ def test_repairs_after_the_language_run():          # 40 questions in three lang
     assert "chicken" in ask("చికెన్ బిర్యానీ", region="Telugu")[0]["diet_note"]
 def test_care_message_from_the_ai():
     p = P(); plan, t, _ = make_plan(p, 3); r = chat.reply("zyx question our rules do not know", p, plan, t, Fake("CARE_NEEDED")); assert r["how"] == "refused" and "You don't have to handle it alone" in r["text"]
+
+# Phase 5, 2 Jan 2027: the chatbot can change the plan, after a yes
+from planner import actions
+from types import SimpleNamespace
+class ToolFake:
+    """Stands in for an AI that asks for an action."""
+    def __init__(self, *calls): self.messages = self; self.calls = calls
+    def create(self, **k): assert k["tools"] == actions.TOOLS and k["model"] == "claude-haiku-5-5"; return SimpleNamespace(content=[SimpleNamespace(type="tool_use", name=n, input=i) for n, i in self.calls], usage=SimpleNamespace(input_tokens=1, output_tokens=1))
+def offer(*calls, seed=4, **k): p = P(**k); plan, t, _ = make_plan(p, seed); return actions.propose(list(calls), p, plan, t), p, plan
+def test_action_only_offers_and_changes_nothing():
+    p = P(region="Maharashtra"); plan, t, _ = make_plan(p, 4); old = list(plan.dish); r = chat.reply("make my dinner lighter", p, plan, t, ToolFake(("change_meal", {"meal": "Dinner", "want": "lighter"}))); x = r["proposal"]
+    assert r["how"] == "action" and "Nothing has changed yet" in r["text"] and list(plan.dish) == old and [c["meal"] for c in x["changes"]] == ["Dinner"] and x["changes"][0]["kcal_after"] < x["changes"][0]["kcal_before"]
+def test_two_actions_together():
+    x, p, plan = offer(("change_meal", {"meal": "Dinner", "want": "lighter"}), ("leave_out_food", {"food": "dahi"}), region="Maharashtra"); g = load_ingredients(); assert x["person"]["avoid"] == ["Curd"] and p.avoid == [] and "Curd" not in set(g[g.dish_id.isin([i["id"] for i in x["items"]])].ingredient)
+def test_no_tool_can_touch_health_details():
+    fields = {f for t in actions.TOOLS for f in t["input_schema"]["properties"]}; assert not fields & {"allergies", "allergy", "age", "weight_kg", "target_kg", "height_cm", "conditions"}; x = offer(("new_day", {}))[0]; assert set(x["person"]) == {"diet", "avoid", "own_kcal"}
+@pytest.mark.parametrize("calls,why,k", [([("set_calorie_target", {"kcal": 900})], "lowest daily target", {}), ([("set_calorie_target", {"kcal": "many"})], "lowest daily target", {}), ([("change_meal", {"meal": "Lunch", "food": "paneer butter masala"})], "milk", dict(allergies=["Milk"])), ([("change_meal", {"meal": "Lunch", "food": "chicken"})], "You chose", {}), ([("leave_out_food", {"food": "unicorn"})], "No dish here", {}), ([("change_meal", {"meal": "Brunch"})], "which meal", {}), ([("delete_everything", {})], "could not work out", {})])
+def test_actions_that_are_refused(calls, why, k):
+    with pytest.raises(actions.No) as e: offer(*calls, **k)
+    assert why in str(e.value)
+def test_every_offer_is_safe():
+    import random; sys.path[:0] = [str(Path(__file__).parent.parent / "evals")]; import allergen_truth as truth; from planner.targets import FLOOR
+    r = random.Random(3); made = 0
+    for n in range(40):
+        al = r.sample(["Milk", "Gluten", "Peanut", "Tree nuts", "Soy", "Sesame"], r.choice([0, 1, 2])); diet = r.choice(list(DIETS)); p = P(region=r.choice(["Maharashtra", "Telugu", "North India"]), diet=diet, allergies=al); plan, t, _ = make_plan(p, n)
+        if plan is None: continue
+        calls = [("change_meal", {"meal": r.choice(actions.MEALS), **r.choice([{"want": w} for w in actions.WANT] + [{"food": f} for f in ("paneer", "chicken", "palak", "rice", "egg")])}), ("leave_out_food", {"food": r.choice(["paneer", "potato", "brinjal", "curd"])})]
+        try: x = actions.propose(calls, p, plan, t)
+        except actions.No: continue
+        made += 1; q = Profile(**{**p.__dict__, **x["person"]}); ids = {i["id"] for i in x["items"]}; g = load_ingredients(q.light); food = list(g[g.dish_id.isin(ids)].ingredient)
+        assert ids <= set(safe_dishes(q.diet, q.allergies, q.avoid, q.no_onion_garlic, light=q.light).dish_id) and not truth.found(food) & set(al) and x["after"]["kcal"] >= FLOOR[p.sex] - 1 and not set(q.avoid) & set(food) and q.allergies == al
+    assert made > 20
+def test_server_sends_and_accepts_the_offer(monkeypatch):
+    import server; from fastapi.testclient import TestClient
+    c = TestClient(server.app); who = server.EXAMPLE.person.model_dump(); day = c.post("/api/plan", json={"person": who, "seed": 4}).json(); items = [{"id": d["id"], "meal": m["meal"], "qty": d["qty"]} for m in day["meals"] for d in m["dishes"]]
+    monkeypatch.setattr(server, "ai_for_today", lambda: ToolFake(("leave_out_food", {"food": "curd"}))); x = c.post("/api/ask", json={"person": who, "items": items, "question": "remove curd"}).json()["proposal"]
+    fresh = c.post("/api/day", json={"person": {**who, **x["person"]}, "items": x["items"]}); assert fresh.status_code == 200 and round(fresh.json()["totals"]["kcal"]) == x["after"]["kcal"]

@@ -130,13 +130,47 @@ function swapBox(s) {               // the dishes named in the answer, as button
   return box;
 }
 
+let waiting = null, before = null;  // the change the chat has offered and the person has not answered yet, and the day to go back to
+function setForm(p) {               // the form must show the same choices as the plan
+  form.querySelector(`[name=diet][value="${CSS.escape(p.diet)}"]`).checked = true; avoid = [...p.avoid]; showAvoid();
+  const own = p.own_kcal !== null; form.querySelector(`[name=kcal_by][value="${own ? "me" : "app"}"]`).checked = true; $("own").hidden = !own; if (own) form.elements.own_kcal.value = p.own_kcal;
+}
+async function put(p, next) {
+  const now = turn, fresh = await call("/api/day", { person: p, items: next });
+  if (now !== turn) return false;
+  person = p; mine = true; setForm(p); show(fresh); return true;
+}
+function offer(x) {                 // what would change, with yes and no. Nothing has changed yet
+  const made = day, n = v => v.toLocaleString("en-IN"), line = d => `${d.dish}, ${d.serving}, ${d.kcal} kcal`;
+  const head = el("h4", { textContent: "Nothing has changed yet. Do you want this?" }), box = el("div", { className: "offer", role: "group", ariaLabel: "Change to your plan" }), rows = el("dl");
+  for (const s of x.settings) { const i = s.indexOf(":"); rows.append(el("div", {}, el("dt", { textContent: s.slice(0, i) }), el("dd", { textContent: s.slice(i + 1).trim() }))); }
+  for (const c of x.changes) rows.append(el("div", {}, el("dt", { textContent: c.meal }), el("dd", {}, ...c.out.map(d => el("del", { textContent: d.dish })), ...c.in.map(d => el("ins", { textContent: line(d) })), el("small", { textContent: `${n(c.kcal_before)} → ${n(c.kcal_after)} kcal` }))));
+  rows.append(el("div", { className: "total" }, el("dt", { textContent: "Whole day" }), el("dd", { textContent: `${n(x.before.kcal)} → ${n(x.after.kcal)} kcal. Protein ${x.before.protein_g} → ${x.after.protein_g} g.` })));
+  const yes = el("button", { type: "button", className: "yes", textContent: "Yes, change my day" }), no = el("button", { type: "button", textContent: "No, keep it" }), end = (text, ...more) => { waiting = null; box.replaceChildren(el("p", { role: "status", textContent: text }), ...more); };
+  const go = async () => {
+    if (day !== made) return end("Your plan has changed since this answer. Please ask again.");
+    yes.disabled = no.disabled = true; const old = { p: person, items: items() };
+    try {
+      if (!await put({ ...person, ...x.person }, x.items)) return end("Your plan has changed since this answer. Please ask again.");
+      const after = day, undo = el("button", { type: "button", className: "plain", textContent: "Undo" });
+      undo.onclick = async () => { if (day !== after) return end("Your plan has changed since then, so this cannot be undone here."); undo.disabled = true; try { if (await put(old.p, old.items)) end("Undone. Your earlier day is back."); } catch (e) { undo.disabled = false; notes([].concat(e)); } };
+      end("Done. Your day has changed.", undo);
+    } catch (e) { yes.disabled = no.disabled = false; box.append(el("p", { className: "small", textContent: [].concat(e)[0] })); }
+  };
+  yes.onclick = go; no.onclick = () => end("Okay, your day stays as it was.");
+  waiting = { go, no: no.onclick }; box.append(head, rows, ...x.notes.map(t => el("p", { className: "small", textContent: t })), el("div", { className: "choose" }, yes, no)); return box;
+}
+const YES = /^\s*(yes|yes please|yeah|yep|ok|okay|sure|do it|go ahead|haan?|ho|hoy|avunu|sare|हां|हाँ|हो|होय|అవును|సరే)[\s.!]*$/i, NO = /^\s*(no|no thanks|nope|cancel|nahi|nahin|nako|vaddu|नहीं|नको|వద్దు)[\s.!]*$/i;
+
 $("ask-form").onsubmit = async e => {
   e.preventDefault(); const question = $("q").value.trim(); if (!question || !day) return;
+  if (waiting && (YES.test(question) || NO.test(question))) { $("q").value = ""; return YES.test(question) ? waiting.go() : waiting.no(); }
+  waiting = null;
   const b = e.target.querySelector("button"), now = turn; b.disabled = true; $("q").value = "";
   const body = el("div", {}, el("p", { textContent: "Looking it up…" })), box = el("div", { className: "qa" }, el("p", { className: "q", textContent: question }), body); $("answers").prepend(box);
   try {
     const r = await call("/api/ask", { person, items: items(), question, history: history.slice(-2) });
-    if (now === turn) { body.replaceChildren(...rich(r.text), ...(r.swaps || []).map(swapBox)); history.push({ question, answer: r.text.slice(0, 4000) }); }
+    if (now === turn) { body.replaceChildren(...(r.proposal ? [offer(r.proposal)] : rich(r.text)), ...(r.swaps || []).map(swapBox)); history.push({ question, answer: r.text.slice(0, 4000) }); }
   } catch (x) { body.replaceChildren(el("p", { textContent: [].concat(x)[0] })); }
   b.disabled = false; $("q").focus();
 };
