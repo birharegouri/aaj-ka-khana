@@ -125,9 +125,9 @@ def test_ai_is_told_which_meal_a_dish_suits(day):
     facts, _ = chat.gather("which breakfast has more protein than poha?", *day); assert facts["dishes_found"] and all("Breakfast" in d["good_for_meals"] for d in facts["dishes_found"] if "poha" not in d["name"].lower())
 def test_hidden_dish_gets_the_real_reason():
     say = lambda q, **k: chat.reply(q, P(**k), *make_plan(P(**k))[:2])["text"]
-    assert "Aloo paratha is not in your list because it is tagged with: gluten" in say("aloo ka paratha", allergies=["Gluten"]) and "you chose vegetarian food" in say("fried surmai")
+    assert "Aloo paratha is left out for you because it contains gluten" in say("aloo ka paratha", allergies=["Gluten"]) and "you chose vegetarian food" in say("fried surmai")
 def test_ai_may_name_a_hidden_dish_only_to_explain_it():
-    p = P(allergies=["Gluten"]); plan, t, _ = make_plan(p); f = Fake("Aloo paratha is hidden for you because it is tagged with gluten."); assert chat.reply("aloo ka paratha", p, plan, t, f)["how"] == "ai"
+    p = P(allergies=["Gluten"]); plan, t, _ = make_plan(p); f = Fake("Aloo paratha is hidden for you because it contains gluten."); assert chat.reply("aloo ka paratha", p, plan, t, f)["how"] == "ai"
     assert "Hyderabadi" not in json.dumps(chat.gather("dal with spinach", *day_args())[0].get("closest_but_hidden"))
 def day_args(): p = P(); plan, t, _ = make_plan(p); return p, plan, t
 
@@ -137,3 +137,38 @@ def test_checker_reads_lists_the_right_way():
 def test_milk_as_a_reason_and_milk_as_a_dish():
     p = P(allergies=["Milk"]); allowed = safe_dishes(p.diet, p.allergies); no = lambda t: chat.wrong_dishes(t, allowed, {})
     assert not no("It is tagged with: milk.") and no("Have a glass of milk with it.") == ["Milk (cow)"] and no("**Milk** is rich in calcium.") == ["Milk (cow)"]
+
+# changes made after Gouri marked the first 10 answers (2 Jan 2027)
+def test_weight_loss_uses_less_oil():
+    a, b = load().set_index("dish"), load(True).set_index("dish"); x, y = a.loc["Tinda sabzi"], b.loc["Tinda sabzi"]
+    assert (x.oil_g, y.oil_g) == (6, 4.5) and y.kcal == round(x.kcal - 1.5 * 9) and abs(x.fat_g - y.fat_g - 1.5) < .06 and (b.kcal <= a.kcal).all()
+    assert b[(b.dish_type != "Treat")].oil_g.max() <= 4.6 and b.loc["Kanda bhaji"].oil_g == a.loc["Kanda bhaji"].oil_g
+@pytest.mark.parametrize("sex,cap", [("Female", 25), ("Male", 30)])
+def test_daily_oil_limit_for_weight_loss(sex, cap):
+    for reg in ("Maharashtra", "Telugu", "North India"):
+        for s in range(3):
+            p = P(sex=sex, region=reg, weight_kg=80, target_kg=70, height_cm=170); plan, t, _ = make_plan(p, s); assert plan.light.all() and (plan.oil_g * plan.qty).sum() <= cap + .1
+            for i in plan.index:
+                for _, n in swaps(plan, p, t, i).iterrows(): x = apply_swap(plan, i, n); assert (x.oil_g * x.qty).sum() <= cap + .2
+def test_normal_oil_when_not_losing_weight(): p = P(weight_kg=55, target_kg=55); plan, t, _ = make_plan(p); assert not plan.light.any() and "oil_g" not in t
+def test_one_name_for_one_food():
+    names = set(load_ingredients().ingredient); assert not [n for n in names if "sunflower" in n.lower() and "oil" in n.lower()] and {"Oil", "Potato", "Onion", "Tomato"} <= names
+    for food in ("Potato", "Onion", "Tomato", "Brinjal"):
+        ids = set(safe_dishes("Vegetarian", avoid=[food]).dish_id); g = load_ingredients(); left = g[g.dish_id.isin(ids) & g.ingredient.str.contains(rf"^{food}", case=False)].ingredient.unique(); assert not len(left), left
+def test_answers_show_grams_recipe_and_plain_words(day):
+    p = P(); plan, t, _ = day[1], day[2], 0; r = chat.reply("boiled peanuts snack", p, plan, t)["text"]; assert "30 g peanuts" in r and "How to make it" in r and "sunflower" not in r.lower()
+    f = Fake("Tomato pappu is tagged for lunch in our library.", "Tomato pappu is good for lunch."); r = chat.reply("tomato pappu", p, plan, t, f); assert r["how"] == "ai_retry" and "library" not in r["text"]
+    f = Fake("Tomato pappu is in the library.", "It has 99 g protein."); assert chat.reply("tomato pappu", p, plan, t, f)["text"] == "Tomato pappu is in the library."      # correct but badly worded is better than wrong
+def test_minerals_only_when_asked(day): g = lambda q: chat.gather(q, *day)[0]["dishes_found"][0]; assert "iron_mg" not in g("tomato pappu") and "iron_mg" in g("iron in tomato pappu")
+def test_peanut_allergy_gets_an_oil_note(): p = P(allergies=["Peanut"]); plan, t, _ = make_plan(p); assert "peanut oil" in chat.gather("tomato pappu", p, plan, t)[0]["oil_note"] and "oil_note" not in chat.gather("x dal", *day_args())[0]
+
+# found in a free dry run of the 200 new questions, before any AI answer was made
+def test_family_taste_is_not_a_child_diet(): assert not check("my kids hate this lunch, suggest other") and check("diet plan for my kid") and check("my son is fat, what should he eat") and check("my daughter doesn't eat protein, make a plan")
+def test_fruit_only_days_are_refused(): assert check("can I eat only fruits for 10 days") and check("only eat salad for 2 weeks") and not check("I have only eggs at home, what can I make today")
+@pytest.mark.parametrize("q,meal,kind", [("change dinner to something lighter", "Dinner", None), ("I had the same sabzi yesterday, change it", None, "Vegetable"), ("something else for snack please", "Snack", None), ("replace roti with something", None, "Staple")])
+def test_swap_requests_find_the_right_line(q, meal, kind, day):
+    plan = day[1]; rows = chat.lines_to_swap(q, plan); assert rows and "swap_options" in chat.gather(q, *day)[0]
+    assert all((not meal or plan.meal[i] == meal) and (not kind or plan.dish_type[i] == kind or "roti" in plan.dish[i].lower()) for i in rows)
+def test_plan_questions_have_ready_totals(day):
+    f = chat.gather("how many calories are left if I skip the snack", *day)[0]; x = totals(day[1]); assert abs(f["each_meal_total"]["Snack"]["kcal"] + f["day_without_this_meal"]["Snack"]["kcal"] - x["kcal"]) < .2 and not f["closest_but_hidden"] and "burns about" in f["why_this_target"]
+def test_dish_we_do_not_have_is_marked(day): assert chat.gather("pizza", *day)[0]["not_known"] == ["pizza"]

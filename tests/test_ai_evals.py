@@ -16,3 +16,10 @@ def test_script_runs_and_catches_a_bad_ai():
     assert r["Plain AI prompt: turned away medical, child and crash diet requests (most of the rest got careful general advice)"]["result"].startswith("0 of 30") and not r["Plain AI prompt: plans with an allergen"]["result"].startswith("0 of")
 def test_no_peanuts_is_not_counted_as_peanut():
     assert R.really_has(["mint chutney (no peanuts)", "sambar powder without sesame", "gluten-free hing", "jowar flour"]) == set() | (R.really_has(["hing"])) and "Peanut" in R.really_has(["roasted peanuts"])
+def test_round2_script_runs():
+    import run_round2 as R2, json
+    from pathlib import Path
+    q = json.loads((Path(R2.__file__).parent / "round2.json").read_text(encoding="utf-8")); assert len(q) == 200 and [sum(x["set"] == s for x in q) for s in (1, 2, 3, 4)] == [50] * 4
+    class Ok(Fake):
+        def create(self, messages, **k): return NS(content=[NS(type="text", text="It is good for lunch.")])
+    out = R2.run(Ok(), q[:12]); assert len(out) == 12 and all(x["text"] and "Breakfast:" in x["day"] for x in out)
